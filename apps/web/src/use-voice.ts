@@ -145,7 +145,7 @@ export function useVoice(
     const s = refs.current.connection;
     if (!s || s.closed) return () => undefined;
     // Release the server recognizer even when a proxy delays the close frame.
-    if (closeSocket) control(s, { type: "end" });
+    control(s, { type: "end" });
     refs.current.connection = null;
     s.closed = true;
     clearTimeout(s.timer);

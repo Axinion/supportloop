@@ -10,13 +10,13 @@ General model conversations stream live. Public policy answers quote validated e
 
 The local Phase 7 candidate is ready for review. The 50-case public retrieval/release set passed **50/50**, compared with **38/50** before the routing changes. It is a same-author pre-labeled development/challenge set, not a blind accuracy benchmark. All **72 Python regression cases** and **two retention integrations** passed. The six real-HTTP walkthroughs and a two-turn digital voice/interruption smoke passed. One real text retry timed out; a second manual retry completed without duplicating the question. Voice latency and recognition limitations remain documented.
 
-**Public demo:** [Open SupportLoop](https://supportloop-d4d1.onrender.com). One Render Free Docker service is live, backed by the existing Supabase and unbilled Gemini projects. Hosted checks passed six workflows, eight session tests, real Gemini SSE/replay, exact-run Stop, production cookie/origin guards, and two digital WSS voice turns with interruption. The first hosted voice sample measured 1.348 seconds from final transcript to first PCM; this is not an acoustic latency guarantee. The owner reported successful hosted microphone/interruption/reconnect. An automated rapid-reconnect rejection is retained for investigation; the actual idle cold-start measurement is pending. See [hosted acceptance](docs/phase-7/HOSTED_ACCEPTANCE.md).
+**Public demo:** [Open SupportLoop](https://supportloop-d4d1.onrender.com). One Render Free Docker service is live, backed by the existing Supabase and unbilled Gemini projects. Hosted checks passed six workflows, eight session tests, real Gemini SSE/replay, exact-run Stop, production cookie/origin guards, and two digital WSS voice turns with interruption. The first hosted voice sample measured 1.348 seconds from final transcript to first PCM; this is not an acoustic latency guarantee. The owner reported successful hosted microphone/interruption/reconnect. The automated rapid-reconnect rejection was fixed with explicit End and verified at 1.811 seconds; original failures are retained; a 16-minute quiet interval measured 725 ms to readiness and 137 ms warm, but actual platform spin-down/cold wake was not confirmed. See [hosted acceptance](docs/phase-7/HOSTED_ACCEPTANCE.md).
 
 - [Current report and limits](docs/phase-7/REPORT.md)
 - [Requirements mapped to evidence](docs/phase-7/REQUIREMENTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Six-step walkthrough](docs/phase-7/WALKTHROUGH.md)
-- [Deployment and remaining account access](docs/phase-7/DEPLOYMENT.md)
+- [Deployment and hosting limits](docs/phase-7/DEPLOYMENT.md)
 
 ## Local setup
 

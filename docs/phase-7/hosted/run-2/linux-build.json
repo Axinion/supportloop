@@ -1,0 +1,11 @@
+{
+  "platform": "linux",
+  "recognizer": "Vosk small-en-us-0.15",
+  "synthesizer": "eSpeak NG",
+  "model_load_ms": 365,
+  "sample_rate": 22050,
+  "pcm_bytes": 144398,
+  "max_rss_mib": 189.5,
+  "elapsed_ms": 580,
+  "note": "Container asset smoke only; hosted concurrent API capacity remains unverified."
+}

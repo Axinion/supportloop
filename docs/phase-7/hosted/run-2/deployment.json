@@ -1,0 +1,26 @@
+{
+  "url": "https://supportloop-d4d1.onrender.com",
+  "service_id": "srv-dc7024afngtc73abeq10",
+  "deploy_id": "dep-dc70b1l9fdbs738eh7r0",
+  "source_commit": "fe87002fcdf4f87be8cdf08405263da7d754c658",
+  "state": "live",
+  "compute_plan": "free",
+  "region": "oregon",
+  "auto_deploy": "off",
+  "runtime": "Docker",
+  "health_path": "/health",
+  "client_asset": "/assets/index-CVR_6Iby.js",
+  "change": "Explicit End control releases the voice slot before proxy close propagation; cancellation and all authorization/evidence guards remain intact.",
+  "prior_deploy_id": "dep-dc7024ifngtc73aber3g",
+  "postfix_digital_voice": "digital-smoke.json",
+  "postfix_protocol_guards": "voice-guards.json",
+  "reconnect_timing_evidence": "../run-2-timing/voice-guards.json",
+  "full_local_regression": {
+    "cases": 73,
+    "seconds": 822.2,
+    "status": "passed",
+    "path": "local-python-regression.txt"
+  },
+  "actual_cold_start": "16-minute quiet interval running; idle-start.json",
+  "owned_local_api_stopped": true
+}

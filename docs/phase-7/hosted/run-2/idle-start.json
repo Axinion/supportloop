@@ -1,0 +1,6 @@
+{
+  "base_url": "https://supportloop-d4d1.onrender.com",
+  "quiet_period_started_at": "2026-11-30T23:28:31.527004+00:00",
+  "requested_idle_seconds": 960,
+  "note": "No agent application requests during this interval. Other public visitors cannot be excluded; verify platform sleep separately."
+}

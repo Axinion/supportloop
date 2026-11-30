@@ -1,0 +1,14 @@
+{
+  "base_url": "https://supportloop-d4d1.onrender.com",
+  "second_recognizer_status": 403,
+  "first_connection_survived_rejection": true,
+  "foreign_voice_origin_status": 403,
+  "missing_owner_voice_status": 403,
+  "reconnect_ready": true,
+  "reconnect_after_full_interrupt_acknowledgement": true,
+  "explicit_end_control": true,
+  "old_event_audio_replayed_within_500ms": false,
+  "saved_marker_preserved": true,
+  "provider_calls": 0,
+  "scope": "Protocol/reconnect marker checks; actual two-turn speech and physical device evidence are separate."
+}

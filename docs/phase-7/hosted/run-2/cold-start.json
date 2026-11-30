@@ -1,0 +1,20 @@
+{
+  "base_url": "https://supportloop-d4d1.onrender.com",
+  "checked_at": "2026-11-30T23:44:32.394850+00:00",
+  "agent_quiet_period_seconds": 960.0,
+  "wake_attempts": [
+    {
+      "status": 200,
+      "content_type": "application/json",
+      "elapsed_ms": 629,
+      "ready": true
+    }
+  ],
+  "first_request_to_ready_ms": 725,
+  "ready_after_idle": true,
+  "warm_ready_status": 200,
+  "warm_ready_ms": 137,
+  "platform_sleep_verified": false,
+  "classification": "After-idle readiness; actual platform spin-down/cold wake not observed",
+  "platform_evidence": "No new shutdown/startup observed in Render live logs during the quiet interval. Do not classify the 725 ms result as a confirmed cold-start time."
+}

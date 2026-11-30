@@ -6,3 +6,7 @@ node_modules/
 dist/
 .local/
 *.tsbuildinfo
+artifacts/
+.DS_Store
+.aws/
+.codex/

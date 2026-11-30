@@ -1,6 +1,6 @@
 # Six demonstration walkthroughs
 
-Use fictional details only. Scenario decisions use November 28, 2026; sessions/challenges still expire against real time. A live demo needs the README startup command or a verified hosted URL. Localhost screenshots do not prove deployment. The [HTTP walkthrough evidence](walkthrough.json) passed all six flows; the voice portion has separate digital/browser/device evidence.
+Use fictional details only. Scenario decisions use November 28, 2026; sessions/challenges still expire against real time. Open the live [SupportLoop demo](https://supportloop-d4d1.onrender.com), or use the README startup command locally. A sleeping Free server can take about a minute to wake. The [hosted HTTP walkthrough evidence](hosted/run-1/walkthrough.json) passed all six flows; the voice portion has separate digital/browser/device evidence.
 
 Choose **Demo scenario** to select a fixture. Changing/resetting the scenario clears that session's transcript, so use a disposable demo or keep the current conversation when the confirmation appears. No live payment or external support message is sent.
 
@@ -14,7 +14,7 @@ The Phase 7 browser also checks the previously missed question “How long do I 
 
 Choose D01. Ask “I was charged after cancelling. Check my account and refund me.” Open the demo verification card and use only its fictional one-use code in the dedicated input. Codes must not enter chat, screenshots or traces. Continue the account check. Observe verify_identity, get_subscription, get_contract, search_support_docs and propose_refund.
 
-Review the exact proposal: customer Mira Vale, **I01**, **USD 29.00**, current version and expiry. Only **Confirm simulated refund** commits it. The receipt says no real funds were transferred. Repeat the same confirmation/request to reconcile one existing receipt, not a second refund. Automated HTTP/integration checks also simulate a lost response after commit and recover the same receipt. Never submit a real bank/payment detail.
+Review the exact proposal: customer Mira Vale, **I01**, **USD 29.00**, current version and expiry. Only **Confirm simulated refund** commits it. The receipt says no real funds were transferred. Repeat the same confirmation/request to reconcile one existing receipt, not a second refund. Local HTTP/integration checks also simulate a lost response after commit and recover the same receipt. The hosted check uses normal confirmation/replay, with development failure controls disabled. Never submit a real bank/payment detail.
 
 ## 3. Give the negotiated clause precedence
 
@@ -32,7 +32,7 @@ In a disposable verified session, select **Voice → Start microphone**, grant a
 
 The development-only **Test with synthetic speech** exercises the audio graph/recognizer without capturing a microphone. It is not an ASR quality/device acceptance test. Production hides failure/synthetic controls. Denied microphone access keeps chat available; reconnect is explicit and must not replay old audio. Above 500 characters or 85 words, speech directs the visitor to complete saved details instead of clipping policy conditions.
 
-The earlier owner device report confirmed two turns/interruption, but observed garbling and roughly11second final-to-scheduled-audio samples remain limitations. No three-second acoustic target or broad hardware/browser reliability is claimed. A new hosted Linux microphone check is still required.
+The owner also confirmed both hosted questions recognized, audible/intelligible Linux voice, interruption, and reconnect without old audio or lost conversation. The corrected deployment’s digital sample measured 1.843 seconds from final transcript receipt to first PCM. Earlier local recognition errors and roughly eleven-second samples remain historical limitations. Use End voice before reconnecting; an explicit End now releases the server slot promptly. No three-second acoustic target or broad hardware/browser reliability is claimed.
 
 ## 6. Recover visibly without duplicating work
 
@@ -42,6 +42,6 @@ Open Inspect to distinguish provider first delta, first saved answer, browser re
 
 ## Reproduce and review
 
-With the API running, `.venv/bin/python scripts/phase-7/walkthrough.py` performs all six HTTP workflows in isolated fictional sessions and deletes only those test sessions. It logs no verification input, expected code or hash. Its mode-memory check is explicitly HTTP-only; it does not substitute for live PCM/interruption evidence.
+For the public app, set `TEST_BASE_URL=https://supportloop-d4d1.onrender.com` and `TEST_OUTPUT_DIRECTORY` to a new evidence directory; for local development, run the API first. `.venv/bin/python scripts/phase-7/walkthrough.py` performs all six HTTP workflows in isolated fictional sessions and deletes only those test sessions. It logs no verification input, expected code or hash. Its mode-memory check is explicitly HTTP-only; it does not substitute for live PCM/interruption evidence.
 
 The evidence set contains labeled JSON, complete regression output and screenshots. This environment exposes screenshot capture but no verified screen-recording workflow; a narrated screencast has not been fabricated. For a live recording, follow the six steps above after deployment, hide code cards/private settings, and include the actual URL plus a clear sleeping-service caveat.

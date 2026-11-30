@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from uuid import uuid4
 
 import httpx
@@ -89,8 +90,8 @@ async def main():
                 assert event["type"] == "session"
                 response = await client.get("/ready")
                 assert response.status_code == 200
+                ended_at = time.monotonic()
                 await ws.send(json.dumps({"type": "end"}))
-                await asyncio.wait_for(ws.wait_closed(), timeout=5)
             # Allow the normal server close path to release the singleton slot.
             await asyncio.sleep(0.2)
             stage = "foreign-origin"
@@ -103,6 +104,7 @@ async def main():
             ) as ws:
                 ready = json.loads(await ws.recv())
                 assert ready["type"] == "ready"
+                reconnect_ms = round((time.monotonic() - ended_at) * 1000)
                 try:
                     event = await asyncio.wait_for(ws.recv(), timeout=0.5)
                 except TimeoutError:
@@ -112,7 +114,6 @@ async def main():
                         "Unexpected old event/audio on fresh connection"
                     )
                 await ws.send(json.dumps({"type": "end"}))
-                await asyncio.wait_for(ws.wait_closed(), timeout=5)
             state = (await client.get(f"/api/sessions/{ident}")).json()
             assert state["messages"] == messages
             result = {
@@ -124,6 +125,7 @@ async def main():
                 "reconnect_ready": True,
                 "reconnect_after_full_interrupt_acknowledgement": True,
                 "explicit_end_control": True,
+                "end_to_reconnect_ready_ms": reconnect_ms,
                 "old_event_audio_replayed_within_500ms": False,
                 "saved_marker_preserved": True,
                 "provider_calls": 0,

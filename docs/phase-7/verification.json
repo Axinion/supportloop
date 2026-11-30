@@ -1,13 +1,14 @@
 {
   "date": "2026-11-30",
-  "status": "local delivery candidate ready; public delivery pending account connections and hosted acceptance",
+  "status": "Public Free app live; hosted workflows, speech and guards passed; 73 local regressions passed; final frontend mode-switch cleanup prepared",
   "source_api_version": "0.7.0",
   "python": {
-    "full_suite": 72,
-    "full_suite_seconds": 820.259,
+    "full_suite": 73,
+    "full_suite_seconds": 822.2,
     "retention_integrations": 2,
     "retention_seconds": 66.596,
-    "distinct_passed": 74
+    "distinct_passed": 75,
+    "retention_note": "Two retention integrations passed before the voice-only correction; retained, not re-run."
   },
   "evaluation": {
     "baseline_passed": 38,
@@ -41,9 +42,9 @@
     "explanation": "Intentionally private schema with browser schema/function access revoked",
     "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
   },
-  "public_deployment_verified": false,
-  "docker_linux_executed": false,
-  "physical_microphone_retested": false,
+  "public_deployment_verified": true,
+  "docker_linux_executed": true,
+  "physical_microphone_retested": true,
   "narrated_screencast_created": false,
   "new_paid_resource_created": false,
   "source_artifacts": [
@@ -51,10 +52,51 @@
     "../../artifacts/source-manifest.json"
   ],
   "remaining": [
-    "GitHub/Render connection and private source publishing",
-    "Free/no-overage account verification",
-    "Actual Linux speech and simultaneous capacity",
-    "Hosted HTTPS/SSE/WSS/cookies/origins/replay/voice",
-    "Actual cold start, warm timing and recovery"
+    "Deploy tested frontend End control on mode-switch cleanup"
+  ],
+  "physical_microphone_evidence_source": "Owner report; acoustic timing not independently recorded",
+  "public_url": "https://supportloop-d4d1.onrender.com",
+  "deployed_source_commit": "fe87002fcdf4f87be8cdf08405263da7d754c658",
+  "current_deploy_id": "dep-dc70b1l9fdbs738eh7r0",
+  "hosted_evidence": "HOSTED_ACCEPTANCE.md",
+  "hosted_workflows": {
+    "passed": 6,
+    "total": 6,
+    "path": "hosted/run-1/walkthrough.json"
+  },
+  "hosted_session_tests": {
+    "passed": 8,
+    "seconds": 14.071,
+    "path": "hosted/run-1/session-acceptance.txt"
+  },
+  "postfix_digital_voice_evidence": "hosted/run-2/digital-smoke.json",
+  "postfix_reconnect_ms": 1811,
+  "postfix_reconnect_evidence": "hosted/run-2-timing/voice-guards.json",
+  "runtime_capacity_scope": "One recognizer plus responsive HTTP; runtime CPU/RAM charts unavailable on Free, no upgrade",
+  "postfix_python_regression": {
+    "status": "passed",
+    "cases": 73,
+    "seconds": 822.2,
+    "environment": "Local API/TestClient + real isolated demo database, not a hosted load test",
+    "path": "hosted/run-2/local-python-regression.txt"
+  },
+  "original_python_verification": {
+    "full_suite": 72,
+    "full_suite_seconds": 820.259,
+    "retention_integrations": 2,
+    "retention_seconds": 66.596,
+    "distinct_passed": 74
+  },
+  "after_idle_measurement": {
+    "agent_quiet_seconds": 960,
+    "first_request_to_ready_ms": 725,
+    "warm_ready_ms": 137,
+    "confirmed_platform_cold_start": false,
+    "path": "hosted/run-2/cold-start.json"
+  },
+  "limits": [
+    "Actual Render spin-down/cold wake not observed during 16-minute agent quiet interval",
+    "Runtime CPU/RAM charts unavailable on Free; capacity evidence scoped to one voice connection plus HTTP",
+    "No narrated screencast or exhaustive hosted provider/database/process fault drill"
   ]
 }
