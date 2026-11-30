@@ -1,0 +1,1 @@
+Live smoke failed (AssertionError); inspect the safe run status through the application.

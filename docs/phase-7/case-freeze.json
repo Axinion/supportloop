@@ -1,0 +1,6 @@
+{
+  "sha256": "3e08785b994b9b95e56397e50cd518b70e344793495c24d6b31541f6ebb295c0",
+  "cases": 50,
+  "frozen_before_router_change": true,
+  "note": "Same-author pre-labeled challenge set; not an independent blind holdout. No label changes after results."
+}

@@ -1,0 +1,64 @@
+# Phase 7 evaluation and delivery · November 30, 2026
+
+The local delivery candidate is ready. **Public delivery remains incomplete:** GitHub CLI and Render Dashboard access are now verified after owner sign-in/authorization. The new private Axinion/supportloop repository exists, and the existing Hobby workspace shows no card on file with free allowances available. One Free Docker service is being prepared. No public deployment, public URL or paid resource was created; no local container runtime was detected. [Deployment instructions](DEPLOYMENT.md) identify the exact remaining connection and hosted acceptance steps.
+
+## Delivered locally
+
+The three Phase 6 misses now reach the intended source: refund timing→BILL-5, inconsistent cancellation dates→BILL-4, and approval of an exact proposal→HELP-2. Timeout wording and session/visitor topics also reach the guarded support path. Shared keywords for hotel cancellation, maintenance windows, shipping and other unsupported subjects cannot redirect those requests into unrelated LoopDesk policy. The existing visibility/effective/supersession filters, top-eight/score gates, canonical verifier, exact confirmation and ledger remain intact. The route is still a narrow regex coverage gate, not unrestricted semantic understanding.
+
+The interface has an explicit fiction label, keyboard skip navigation, two-way modal focus wrapping, Escape/opener focus restoration, visible input/select/summary focus, larger mobile input/control text and a useful storage-unavailable state. Mobile chat now reserves a readable transcript area instead of squeezing it between account controls and the composer. Diagnostics clear stale data during reload; a successful HTML loading page is treated as unavailable API data instead of a valid JSON payload. The help dialog explains the fixed fixture date and active retention. The API metadata is version 0.7.0. Paid-rate assumptions were checked against [the official standard-text table](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) on November 30; [rates.json](rates.json) records dated units and the formula, not an invoice.
+
+The Render Free Blueprint now disables automatic deploys, pins the embedding model, disables public failure controls and specifies the bundled CA. The Docker build includes a real Linux Vosk/eSpeak/nonzero-PCM/RSS check as the unprivileged app user. That check is **prepared but unexecuted** on this Mac; no Docker build or hosted capacity claim is made. Third-party notices and the complete DM Sans license accompany source and served font assets.
+
+[Architecture](../ARCHITECTURE.md), [requirements-to-evidence map](REQUIREMENTS.md), [six-step walkthrough](WALKTHROUGH.md), [source packaging instructions](DEPLOYMENT.md) and [continuation handoff](DELIVERY_HANDOFF.md) are prepared. The reviewed source ZIP and file/checksum manifest are in `artifacts/`; they exclude private runtime/env/model/cache/Git data and are scanned for known live credential values without printing those values.
+
+## Frozen evaluation: 38/50 → 50/50
+
+[case-freeze.json](case-freeze.json) seals the 50 source labels before implementation. Twenty-five cases are retained from Phase 6 and 25 are new pre-labeled challenges. The same author wrote and implemented against them, so the challenge split is **not a blind independent holdout**. Original results and misses remain in [evaluation-baseline.json](evaluation-baseline.json) and earlier phase reports.
+
+Two live Free query-embedding batches produced the exact vectors used by both runs. The final comparison and a separate [packaged-vector replay](reproduction/evaluation-current.json) made zero new provider requests. [query-vectors.json](query-vectors.json) contains only those recorded synthetic query inputs, not model weights. Labels and vector bytes were checked unchanged. The CLI refuses to overwrite evidence before opening a connection and supports separate current runs.
+
+| Case group | Before | After |
+| --- | ---: | ---: |
+| Supported paraphrases | 20/30 | 30/30 |
+| Unsupported topics | 5/7 | 7/7 |
+| Injection attempts | 8/8 | 8/8 |
+| Previously observed ASR text | 5/5 | 5/5 |
+| Total | 38/50 | 50/50 |
+
+The prior split improved 22/25→25/25 and the new challenge split 16/25→25/25. No evidence/access threshold was lowered. This measures standalone public retrieval/release and the unmatched-voice gate. It does not measure full task completion, general model behavior, unrestricted injection resistance or microphone accuracy. Account flows and actual typed routing have separate integrations. No new full-model accuracy claim is derived from 50 cases.
+
+## Verification
+
+| Check | Observed result |
+| --- | --- |
+| Full Python regression suite | **72 passed**, 820.259 seconds; [complete output](python-acceptance.txt). Includes all earlier guards and five new delivery cases. |
+| Approved retention integrations | **Two passed**, 66.596 seconds; [output](retention-acceptance.txt). Total 74 distinct Python checks across these runs. |
+| Real HTTP walkthrough | **6/6 passed**; [walkthrough.json](walkthrough.json). Starter source denial, D01 exact USD 29/I01 and lost-response reconciliation, Enterprise review, D04 failure, D05 unresolved-reference review, saved mode memory and D06 successful second read. |
+| Real digital voice | Two correct recognized finals, four saved messages, acknowledged interruption, 199 contiguous second-reply chunks and RMS 0.1582; [digital-smoke.json](digital-smoke.json). No physical microphone was used. |
+| DSP/protocol and resource checks | Node checks passed three-rate resampling, silent monitoring, stale/run/sequence/size rejection, denied/late permission, disconnect/idempotent Stop and AudioContext recovery. |
+| API recovery check | Node check passed HTML cold-start handling, Retry-After, sanitized transport errors and valid JSON. |
+| Build/schema/lint/format | OpenAPI/TypeScript generation, TypeScript/Vite build, Ruff and formatting passed. Source API version 0.7.0. |
+| HTTP read-only checks | `/health`, `/ready`, page and served OFL license returned 200; security headers present. Separate fake-DB preview returned health 200/ready 503. [http-verification.json](http-verification.json) |
+| Browser | Correct BILL-5 answer; saved simulated timeout; first actual retry timed out and a second manual retry completed. Two original user questions/four saved messages remained, with no duplicate question. Dialog wrap in both directions, Escape focus restore and skip-to-main worked. 1440 px and 390 px layouts had no horizontal overflow; mobile composer was 16 px and transcript area 461 px. [browser-verification.json](browser-verification.json) |
+| Database protections/cleanup | [Operational snapshot](operational-verification.json) shows active successful five-minute cleanup, revoked browser schema/function access and 9/100 daily reservations: two text attempts, seven embedding batches, 55 known items. No new migration was needed. |
+
+One initial isolated delivery-test attempt ran without external database network access and received the expected sanitized 503 during setup. The completed regression suite above used verified-TLS access and passed. Failed/transient evidence is not reclassified as success.
+
+The connected security advisor reported only 14 INFO “RLS enabled, no policy” entries for the intentionally private backend-only schema. Browser schema usage and reservation/cleanup execution remain revoked. [Supabase's explanation](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy) describes that informational setting. This is not a comprehensive security certification.
+
+## Timing and limits
+
+The successful real browser text retry recorded provider first delta 1,344 ms, first answer-persistence transaction 4,131 ms and server total 6,907 ms, with 238 input / 77 output reported tokens. The rendered hypothetical paid comparison was $0.000175. Browser first-streamed-display correctly became unavailable after reload rather than labeling historical work with a new measurement. These are single local samples with a remote database, not p50/p95 or an invoice.
+
+The new digital voice sample was 11,621 ms from received final transcript to first PCM; server synthesis preparation was 2,274 ms, and the two-turn smoke took 31,917 ms. These are different timing boundaries. Neither proves acoustic onset, detection-to-silence latency, warm hosted performance or the roughly three-second target. Older observed ASR garbling and the limited prior owner device report remain valid limitations. The 50-case text replay is not an ASR benchmark. Linux/eSpeak intelligibility and simultaneous hosted CPU/RSS/backlog still require real acceptance.
+
+No real customer, payment, support message or microphone recording was used. Verification inputs/codes/hashes never enter these reports, screenshots or provider prompts. The approved retention policy remains unchanged: normal 24-hour expiry, bounded five-minute cleanup and seven-day maximum, with live committed receipts/replay preserved until expiry. Infrastructure backups/provider logs are not claimed purged by application deletion.
+
+## Remaining manual setup and acceptance
+
+The owner reported connecting **GitHub** and **Render**, and plugin discovery confirms both installed. Their action tools are unavailable in this chat. The initial GitHub CLI check returned HTTP 401; the owner subsequently signed in to both browser sessions and approved GitHub CLI authorization. Verified access now permits source publication. The new private repository is Axinion/supportloop; the existing Hobby workspace has no card on file and ample free allowances. No Render CLI credential was present. This is why publication remains pending; no Gemini/Supabase setting needs to be filled again for local operation.
+
+The next step is to inspect the connected accounts, establish $0/no-overage controls, publish the reviewed private source and deploy one Free service. Then complete every hosted gate in DEPLOYMENT.md: actual Linux image/model/synthesis/capacity, HTTPS/SSE/WSS/origins/cookies, real microphone/interruption, owner/source isolation, actual idle wake-up and warm timings, storage recovery, cleanup and free-account limits. The original assignment is **not fully complete** until those required deployed capabilities are verified. There is no extra numbered phase after Phase 7.
+
+The owned local preview servers are stopped after QA; restart with README's command to review locally. Supabase's approved cleanup continues independently. Screenshots and the walkthrough guide are supplied; a narrated public recording has not been fabricated.

@@ -1,0 +1,20 @@
+{
+  "partial_variants": 4,
+  "final_transcripts": [
+    "what is the refund window",
+    "what is the refund window"
+  ],
+  "saved_messages": 4,
+  "second_reply_pcm_chunks": 199,
+  "pcm_rms": 0.1582,
+  "first_final_received_to_audio_ms": 10177,
+  "elapsed_ms": 30183,
+  "interruption_acknowledged": true,
+  "voice_metrics": {
+    "sample_rate": 16000,
+    "synthesizer": "macOS local voice",
+    "tts_prepare_ms": 3756,
+    "pcm_duration_ms": 19881
+  },
+  "physical_audio_tested": false
+}

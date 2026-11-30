@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "note": "One local synthetic Free text request. Delta receipt timestamps may tie; they are not screen paint measurements.",
+  "create_status": 201,
+  "stream_status": 200,
+  "replay_status": 200,
+  "status": "completed",
+  "error_code": null,
+  "model": "gemini-3.1-flash-lite",
+  "provider_ttft_ms": 512,
+  "release_ms": 3483,
+  "total_ms": 8922,
+  "input_tokens": 165,
+  "output_tokens": 174,
+  "usage_source": "provider",
+  "finish_reason": "STOP",
+  "delta_arrivals_ms": [
+    5149,
+    5149,
+    5873,
+    6647,
+    7343,
+    8105,
+    8796,
+    9478
+  ],
+  "delta_count": 8,
+  "separate_delta_receipts": true,
+  "replay_contiguous": true,
+  "saved_messages": 2,
+  "text_matches_saved": true
+}

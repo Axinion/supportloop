@@ -1,0 +1,36 @@
+{
+  "desktopWidth": 1440,
+  "mobileWidth": 390,
+  "mobileScrollWidth": 390,
+  "mobileComposerFont": "16px",
+  "mobileMessagesHeight": 461,
+  "userQuestionsAfterRetry": 2,
+  "savedMessages": 4,
+  "timeoutSequence": [
+    "simulated timeout",
+    "actual provider timeout",
+    "successful second manual retry"
+  ],
+  "specificPolicySource": "BILL-5 v1",
+  "dialogBackwardWrap": true,
+  "dialogForwardWrap": true,
+  "escapeRestoredKnowledgeFocus": true,
+  "skipLinkFocusedMain": true,
+  "isolatedUnavailableState": true,
+  "metricsAfterReload": {
+    "First saved answer": "4131 ms",
+    "First streamed display": "Unavailable",
+    "Last session change": "Unavailable",
+    "Lease reconciliation": "healthy",
+    "Model usage": "238 in / 77 out",
+    "Paid-rate estimate": "$0.000175",
+    "Provider first token": "1344 ms",
+    "Run status": "completed",
+    "Session version": "8",
+    "Shared daily reservations": "9 / 100",
+    "Total run time": "6907 ms",
+    "Transcript cleanup": "Enabled"
+  },
+  "physicalMicrophoneRetested": false,
+  "scope": "In-app browser, localhost; focused accessibility/transport checks, not full assistive-technology or public deployment certification."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "supportloop",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @supportloop/web",
+    "build": "npm run build -w @supportloop/web",
+    "types": "openapi-typescript packages/shared/openapi.json -o packages/shared/api.d.ts",
+    "schema": ".venv/bin/python scripts/phase-1/export-schema.py && npm run types",
+    "lint": "npm run build -w @supportloop/web && .venv/bin/ruff check apps/api scripts/phase-1 scripts/phase-2 scripts/phase-3 scripts/phase-5 scripts/phase-6 scripts/phase-7",
+    "format:check": "prettier --check apps/web/src apps/web/vite.config.ts apps/web/tsconfig.json apps/web/index.html package.json apps/web/package.json fixtures/customers.json && .venv/bin/ruff format --check apps/api scripts/phase-1 scripts/phase-2 scripts/phase-3 scripts/phase-5 scripts/phase-6 scripts/phase-7"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "playwright-core": "1.65.1",
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

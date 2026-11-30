@@ -1,0 +1,5 @@
+[
+  {"id":"BILL-1","version":1,"section":"Post-cancellation charges","tier":"public","text":"A verified account may request one full simulated refund of a settled invoice charged after effective cancellation if requested within seven days of the charge. An active contract review clause takes precedence."},
+  {"id":"GUIDE-1","version":1,"section":"Workspace exports","tier":"public","text":"The Starter tier includes CSV export of the current workspace view. Scheduled exports require the Pro or Enterprise tier."},
+  {"id":"CONTRACT-1","version":1,"section":"Manual review","tier":"Enterprise","text":"An active enterprise contract with a billing-review clause sends refund requests to a simulated specialist queue. Do not issue a self-service refund."}
+]

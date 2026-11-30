@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-11-30T16:33:54.272510+00:00",
+  "migrations": [
+    "enable_pgvector_for_supportloop",
+    "phase1_foundation",
+    "preserve_creation_scenario",
+    "streaming_runs",
+    "grounding",
+    "tools",
+    "voice",
+    "resilience",
+    "retention_policy"
+  ],
+  "browser_schema_access": false,
+  "dispatch_tables": [
+    {
+      "tablename": "dispatch_budget",
+      "rowsecurity": true
+    },
+    {
+      "tablename": "dispatch_minutes",
+      "rowsecurity": true
+    }
+  ],
+  "browser_reservation_execute": false,
+  "browser_cleanup_execute": false,
+  "cleanup_job": {
+    "jobname": "supportloop-retention",
+    "schedule": "*/5 * * * *",
+    "active": true
+  },
+  "cleanup_last_execution": {
+    "status": "succeeded",
+    "start_time": "2026-11-30 16:30:00.061783+00:00",
+    "end_time": "2026-11-30 16:30:00.076624+00:00"
+  },
+  "combined_usage": {
+    "day": "2026-11-30",
+    "total_calls": 9,
+    "text_calls": 2,
+    "embedding_calls": 7,
+    "embedding_items_known": 55,
+    "legacy_embedding_calls": 0
+  }
+}

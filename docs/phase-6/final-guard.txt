@@ -1,0 +1,6 @@
+test_global_session_cap_and_maximum_age_before_scheduled_cleanup (test_resilience.RecoveryAcceptance.test_global_session_cap_and_maximum_age_before_scheduled_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.600s
+
+OK

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: supportloop
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_FREE_CONFIRMED
+        sync: false
+      - key: GEMINI_TEXT_MODEL
+        value: gemini-3.1-flash-lite
+      - key: MODEL_REQUESTS_PER_DAY
+        value: "100"
+      - key: GEMINI_EMBED_MODEL
+        value: gemini-embedding-001
+      - key: ENABLE_DEMO_FAILURES
+        value: "no"
+      - key: PGSSLROOTCERT
+        value: /app/scripts/phase-0/supabase-prod-ca-2021.crt

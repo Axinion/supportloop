@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "environment": "Local macOS, Node 24.11.1, Python 3.11, real demo Supabase over verified TLS",
+  "python_full_suite": {
+    "passed": true,
+    "tests": 66,
+    "seconds": 784.808,
+    "evidence": "python-acceptance.txt"
+  },
+  "additional_final_guard": {
+    "passed": true,
+    "tests": 1,
+    "seconds": 4.6,
+    "evidence": "final-guard.txt"
+  },
+  "retention_integration": {
+    "passed": true,
+    "tests": 2,
+    "seconds": 59.304,
+    "evidence": "retention-verification.json"
+  },
+  "distinct_python_tests_passed": 69,
+  "audio_frame_checks": "passed 16/44.1/48kHz resampling, silent monitoring, stale/run/sequence/size rejection",
+  "voice_resource_checks": "passed denied permission, late grant after Stop, disconnect cleanup, repeated Stop and AudioContext failure using fake media resources",
+  "schema_export": "passed",
+  "typescript_vite_build": "passed",
+  "ruff_lint": "passed",
+  "format": "passed",
+  "migrations": "8 checked-in migrations match immutable ledger; ledger also includes Phase 0 pgvector enablement",
+  "live_text": {
+    "diagnostic_smoke_passed": true,
+    "evidence": "live-smoke.json",
+    "earlier_legacy_assertion_failed": true,
+    "earlier_evidence": "legacy-smoke-result.txt",
+    "note": "Initial legacy script did not identify its failing assertion. Diagnostic rerun recorded eight deltas, first two at the same millisecond, contiguous replay and matching saved text. No assertion that all frames arrive at distinct times."
+  },
+  "browser": {
+    "client": "ChatGPT in-app browser, localhost",
+    "width": 502,
+    "scroll_width": 502,
+    "recognized_synthetic_text": "what is the refund window",
+    "canonical_source": "BILL-5 v1",
+    "scheduled_audio_observed": true,
+    "speech_request_to_scheduled_audio_ms": 4661.1,
+    "final_receipt_to_scheduled_audio_ms": 11189.5,
+    "server_tts_prepare_ms": 3515,
+    "correction_prefilled": true,
+    "mode_after_correction": "chat",
+    "voice_controls_off_after_correction": true,
+    "reconciliation": "healthy",
+    "retention": "Enabled",
+    "shared_reservations": 30,
+    "limit": 100,
+    "physical_microphone_retested": false,
+    "screenshots": [
+      "../../.local/phase6-correction.jpg",
+      "../../.local/phase6-diagnostics.jpg"
+    ]
+  },
+  "evaluation": {
+    "passed": 22,
+    "total": 25,
+    "supported": {
+      "passed": 10,
+      "total": 13
+    },
+    "injection": {
+      "passed": 4,
+      "total": 4
+    },
+    "unsupported": {
+      "passed": 3,
+      "total": 3
+    },
+    "observed_asr_text": {
+      "passed": 5,
+      "total": 5
+    },
+    "evidence": "evaluation.json"
+  },
+  "public_deployment_verified": false,
+  "docker_linux_verified": false,
+  "new_spend_usd": 0
+}

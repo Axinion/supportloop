@@ -1,0 +1,16 @@
+{
+  "base_url": "http://127.0.0.1:48240",
+  "read_only": true,
+  "checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/": 200,
+    "/assets/DM-Sans-OFL.txt": 200
+  },
+  "passed": true,
+  "security_headers": "present",
+  "isolated_outage": {
+    "health": 200,
+    "ready": 503
+  }
+}

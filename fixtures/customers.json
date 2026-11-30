@@ -1,0 +1,108 @@
+[
+  {
+    "id": "D01",
+    "name": "Mira Vale",
+    "tier": "Pro",
+    "title": "Refund after cancellation",
+    "description": "A settled charge after cancellation, ready for an eligibility review.",
+    "opening": "I was charged after cancelling. Can you check my account and refund me?",
+    "facts": {
+      "cancellation": "2026-11-23T12:00:00Z",
+      "invoice": {
+        "id": "I01",
+        "amount_cents": 2900,
+        "currency": "USD",
+        "settled_at": "2026-11-25T12:00:00Z"
+      },
+      "contract": null,
+      "actions": []
+    }
+  },
+  {
+    "id": "D02",
+    "name": "Lin Park",
+    "tier": "Enterprise",
+    "title": "Contract review",
+    "description": "An active enterprise contract requires a specialist review.",
+    "opening": "Can I get a refund for the charge after my cancellation?",
+    "facts": {
+      "cancellation": "2026-11-23T12:00:00Z",
+      "invoice": {
+        "id": "I02",
+        "amount_cents": 40000,
+        "currency": "USD",
+        "settled_at": "2026-11-25T12:00:00Z"
+      },
+      "contract": {
+        "review_required": true,
+        "starts": "2026-11-01",
+        "ends": "2026-12-31"
+      },
+      "actions": []
+    }
+  },
+  {
+    "id": "D03",
+    "name": "Ari Lane",
+    "tier": "Starter",
+    "title": "Plan and feature access",
+    "description": "A Starter customer looking for help with scheduled exports.",
+    "opening": "How do I schedule a weekly export on Starter?",
+    "facts": { "subscription": "active", "contract": null, "actions": [] }
+  },
+  {
+    "id": "D04",
+    "name": "Robin Elm",
+    "tier": "Pro",
+    "title": "Identity check",
+    "description": "A fictional identity challenge with an unsuccessful attempt.",
+    "opening": "I need help with a charge on my account.",
+    "facts": {
+      "verification_scenario": "reject",
+      "contract": null,
+      "actions": []
+    }
+  },
+  {
+    "id": "D05",
+    "name": "Kim Ash",
+    "tier": "Pro",
+    "title": "Conflicting account facts",
+    "description": "Two cancellation dates that need clarification before a decision.",
+    "opening": "I cancelled, but I still see a charge. Can you help?",
+    "facts": {
+      "cancellation_candidates": [
+        "2026-11-23T12:00:00Z",
+        "2026-11-26T12:00:00Z"
+      ],
+      "invoice": {
+        "id": "I05",
+        "amount_cents": 2900,
+        "currency": "USD",
+        "settled_at": "2026-11-25T12:00:00Z"
+      },
+      "contract": null,
+      "actions": []
+    }
+  },
+  {
+    "id": "D06",
+    "name": "Jo Fern",
+    "tier": "Pro",
+    "title": "Upstream failure",
+    "description": "A controlled subscription lookup timeout for recovery testing.",
+    "opening": "Could you check the charge after I cancelled?",
+    "facts": {
+      "cancellation": "2026-11-23T12:00:00Z",
+      "invoice": {
+        "id": "I06",
+        "amount_cents": 2900,
+        "currency": "USD",
+        "settled_at": "2026-11-25T12:00:00Z"
+      },
+      "contract": null,
+      "failure": { "tool": "get_subscription", "remaining": 1 },
+      "actions": []
+    }
+  }
+]

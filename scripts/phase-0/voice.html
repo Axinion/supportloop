@@ -1,0 +1,123 @@
+<!doctype html>
+<meta charset="utf-8"><title>SupportLoop local audio probe</title>
+<h1>Local audio probe</h1>
+<p>Use headphones. Say a fictional support question, pause for a reply, then speak over it. The reply is fixed test audio. Capture stops after one minute.</p>
+<button id="start">Start microphone</button> <button id="stop" disabled>Stop</button>
+<p>Microphone <meter id="inputLevel" max=".3"></meter> Playback <meter id="outputLevel" max=".3"></meter></p>
+<p id="partial" aria-live="polite"></p><pre id="log"></pre>
+<script type="module">
+const el = id => document.getElementById(id);
+const log = text => el("log").textContent += text + "\n";
+const synthetic = new URLSearchParams(location.search).get("input") === "fixture";
+if (synthetic) {
+  el("start").textContent = "Start synthetic input";
+  document.querySelector("p").textContent = "Synthetic browser input. This mode repeats the fixture WAV through Web Audio without opening the microphone.";
+}
+let session;
+function interrupt(s) {
+  if (s.playing) {
+    s.playing.stop();
+    s.playing.disconnect();
+    s.playing = null;
+    log("Playback stopped on incoming speech");
+  }
+}
+function stop(s) {
+  if (!s || s !== session) return;
+  session = null;
+  clearTimeout(s.timer);
+  s.playing?.stop();
+  if (s.ready) s.fixture?.stop();
+  cancelAnimationFrame(s.frame);
+  s.mic?.getTracks().forEach(track => track.stop());
+  s.work?.disconnect();
+  s.socket?.close();
+  s.context?.close();
+  el("inputLevel").value = el("outputLevel").value = 0;
+  el("partial").textContent = "";
+  el("start").disabled = false;
+  el("stop").disabled = true;
+  log("Capture closed");
+}
+el("stop").onclick = () => stop(session);
+window.addEventListener("pagehide", () => stop(session));
+el("start").onclick = async () => {
+  const s = session = {ready: false};
+  el("start").disabled = true;
+  el("stop").disabled = false;
+  s.timer = setTimeout(() => stop(s), 60000);
+  try {
+    const ac = s.context = new AudioContext({sampleRate: 16000});
+    await ac.resume();
+    if (!synthetic) {
+      const mic = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, channelCount: 1}});
+      if (session !== s) { mic.getTracks().forEach(track => track.stop()); return; }
+      s.mic = mic;
+    }
+    const response = await fetch("reply.wav");
+    if (!response.ok) throw Error();
+    const reply = await ac.decodeAudioData(await response.arrayBuffer());
+    if (!reply.length || !reply.getChannelData(0).some(x => x !== 0)) throw Error();
+    await ac.audioWorklet.addModule("capture.js");
+    if (session !== s) return;
+    const work = s.work = new AudioWorkletNode(ac, "mic-capture");
+    if (synthetic) {
+      // Alternate the known sentence and silence so the recognizer can detect endpoints.
+      const gap = Math.round(1.8 * ac.sampleRate);
+      const loop = ac.createBuffer(1, reply.length + gap, ac.sampleRate);
+      loop.copyToChannel(reply.getChannelData(0), 0);
+      s.fixture = ac.createBufferSource();
+      s.fixture.buffer = loop;
+      s.fixture.loop = true;
+      s.fixture.connect(work);
+    } else {
+      ac.createMediaStreamSource(s.mic).connect(work);
+    }
+    work.connect(ac.destination); // processor leaves its output silent
+    const analyser = ac.createAnalyser();
+    analyser.connect(ac.destination);
+    const samples = new Float32Array(analyser.fftSize);
+    function meter() {
+      analyser.getFloatTimeDomainData(samples);
+      el("outputLevel").value = Math.sqrt(samples.reduce((a, x) => a + x*x, 0) / samples.length);
+      s.frame = requestAnimationFrame(meter);
+    }
+    meter();
+    const ws = s.socket = new WebSocket("ws://" + location.host + "/voice");
+    ws.onclose = () => stop(s);
+    ws.onerror = () => { log("Speech connection failed"); stop(s); };
+    let talking = false;
+    work.port.onmessage = ({data}) => {
+      if (session !== s) return;
+      el("inputLevel").value = data.rms;
+      if (data.rms > .025 && !talking) interrupt(s);
+      talking = data.rms > .025;
+      if (s.ready && ws.readyState === WebSocket.OPEN) {
+        if (ws.bufferedAmount > 64000) { log("Audio backpressure"); stop(s); return; }
+        ws.send(data.pcm.buffer);
+      }
+    };
+    ws.onmessage = ({data}) => {
+      if (session !== s) return;
+      const msg = JSON.parse(data);
+      if (msg.state === "ready") { s.ready = true; s.fixture?.start(); log("Listening"); return; }
+      el("partial").textContent = msg.kind === "partial" ? msg.text : "";
+      if (msg.kind !== "final") return;
+      log("Final: " + msg.text);
+      if (talking || s.playing) return;
+      const source = s.playing = ac.createBufferSource();
+      source.buffer = reply;
+      source.connect(analyser);
+      source.onended = () => {
+        source.disconnect();
+        if (source === s.playing) s.playing = null;
+      };
+      source.start();
+      log("Playing fixed reply");
+    };
+  } catch (error) {
+    log("Audio setup: " + error.name);
+    stop(s);
+  }
+};
+</script>

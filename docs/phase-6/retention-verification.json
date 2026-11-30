@@ -1,0 +1,7 @@
+{
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "policy": "Explicitly owner-approved 2026-11-29; actual function tested, plus one committed owned-session expiry deletion."
+}

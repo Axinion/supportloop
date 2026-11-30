@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29",
+  "environment": "Local API logic with real Supabase; synthetic fixtures; controlled text provider",
+  "cases": [
+    {
+      "test": "test_refund_chain_exact_confirmation_concurrency_and_replay",
+      "passed": true
+    },
+    {
+      "test": "test_enterprise_review_overrides_refund",
+      "passed": true
+    },
+    {
+      "test": "test_failed_verification_code_never_enters_trace",
+      "passed": true
+    },
+    {
+      "test": "test_conflicting_dates_clarify_then_create_one_review",
+      "passed": true
+    },
+    {
+      "test": "test_scoped_read_timeout_retry_then_success",
+      "passed": true
+    },
+    {
+      "test": "test_persistent_timeout_and_rate_limit_escalate_without_refund",
+      "passed": true
+    },
+    {
+      "test": "test_tamper_expiry_fact_change_and_mode_change_reject_confirmation",
+      "passed": true
+    },
+    {
+      "test": "test_ownership_generation_and_one_use_challenge",
+      "passed": true
+    },
+    {
+      "test": "test_restricted_reads_depend_on_verified_backend_tier",
+      "passed": true
+    },
+    {
+      "test": "test_stop_reset_and_mode_prevent_late_proposal",
+      "passed": true
+    },
+    {
+      "test": "test_reset_invalidates_old_challenge_and_proposal",
+      "passed": true
+    },
+    {
+      "test": "test_private_retrieval_is_verified_and_policy_rechecked_at_commit",
+      "passed": true
+    },
+    {
+      "test": "test_response_lost_after_commit_reconciles_same_receipt",
+      "passed": true
+    },
+    {
+      "test": "test_inclusive_window_settlement_contract_and_prior_action",
+      "passed": true
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "note": "Ten account cases passed together, three added account cases passed together, and one eligibility-boundary case passed. Targeted final runs checked the transaction guard and trace changes. These checks use fictional fixtures and are not a general model-quality benchmark."
+}

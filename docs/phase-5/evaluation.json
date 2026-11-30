@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "python_voice_cases": [
+    {
+      "test": "test_worklet_asset_and_development_fixture_gate",
+      "passed": true
+    },
+    {
+      "test": "test_socket_rejects_origin_missing_owner_and_chat_mode",
+      "passed": true
+    },
+    {
+      "test": "test_single_recognizer_and_malformed_audio_close",
+      "passed": true
+    },
+    {
+      "test": "test_voice_final_commits_once_and_only_verified_audio_is_emitted",
+      "passed": true
+    },
+    {
+      "test": "test_unmatched_speech_clarifies_without_model_or_embedding",
+      "passed": true
+    },
+    {
+      "test": "test_stale_socket_epoch_cannot_reserve_after_mode_roundtrip",
+      "passed": true
+    },
+    {
+      "test": "test_pending_proposal_and_verified_facts_survive_mode_switch",
+      "passed": true
+    },
+    {
+      "test": "test_reset_revokes_live_socket_and_clears_only_its_generation",
+      "passed": true
+    },
+    {
+      "test": "test_disconnect_during_reservation_reconciles_cancelled_run",
+      "passed": true
+    },
+    {
+      "test": "test_pcm_format_epoch_and_binary_header",
+      "passed": true
+    },
+    {
+      "test": "test_unreleased_and_general_model_text_never_enter_policy_audio",
+      "passed": true
+    },
+    {
+      "test": "test_real_local_synthesis_produces_pcm",
+      "passed": true
+    }
+  ],
+  "voice_case_count": 12,
+  "earlier_python_cases_passed": 42,
+  "client_audio_checks": "Passed native 16/44.1/48 kHz resampling, silent monitor output, PCM/endian conversion and stale/run/sequence/size rejection.",
+  "human_device_report": "Both turns and interruption worked",
+  "observed_limits": [
+    "Several refund-window utterances were misrecognized.",
+    "A speech-unavailable notice remained visible after the user check.",
+    "Unknown voice topics now clarify without model/embedding dispatch; deterministic regression passed after the human check."
+  ],
+  "note": "Passing results were collected across a nine-case voice suite, targeted additions, and the earlier broad 42-case suite. Device evidence is limited and does not establish recognition accuracy or latency distributions."
+}
