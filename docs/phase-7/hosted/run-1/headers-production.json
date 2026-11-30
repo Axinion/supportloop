@@ -1,0 +1,10 @@
+{
+  "cookie_flags": {
+    "secure": true,
+    "httponly": true,
+    "samesite=lax": true
+  },
+  "foreign_mutation_origin_status": 403,
+  "production_failure_control_status": 403,
+  "private_cookie_value_logged": false
+}

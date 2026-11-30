@@ -29,6 +29,7 @@ async function harness(media, brokenAudio = false) {
     worklets: 0,
     sockets: 0,
     timers: 0,
+    sent: [],
   };
   const effects = [];
   let socket;
@@ -80,7 +81,9 @@ async function harness(media, brokenAudio = false) {
     close() {
       audit.sockets++;
     }
-    send() {}
+    send(value) {
+      audit.sent.push(JSON.parse(value));
+    }
     addEventListener() {}
   }
   const context = vm.createContext({
@@ -201,6 +204,7 @@ h = await harness(async () => ({ getTracks: () => [track] }));
 await h.hook.start();
 h.socket.onmessage({ data: JSON.stringify({ type: "ready", epoch: 0 }) });
 assert.equal(h.audit.state.active, true);
+h.socket.readyState = 3;
 h.socket.onclose();
 assert.equal(h.audit.state.active, false);
 assert.match(h.audit.state.error, /Reconnect/);
@@ -211,6 +215,14 @@ assert.equal(h.audit.sockets, 1);
 assert.equal(h.audit.timers, 0);
 h.hook.stop();
 assert.equal(h.audit.contexts, 1, "Repeated cleanup is idempotent");
+h = await harness(async () => ({ getTracks: () => [track] }));
+await h.hook.start();
+h.socket.onmessage({ data: JSON.stringify({ type: "ready", epoch: 0 }) });
+h.hook.stop();
+assert.deepEqual(h.audit.sent, [{ type: "end" }]);
+h.hook.stop();
+assert.equal(h.audit.sent.length, 1, "End is sent once before socket cleanup");
+assert.equal(h.audit.sockets, 1);
 h = await harness(async () => ({ getTracks: () => [track] }), true);
 await h.hook.start();
 assert.match(h.audit.state.error, /Audio could not open/);

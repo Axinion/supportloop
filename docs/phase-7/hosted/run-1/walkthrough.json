@@ -1,0 +1,60 @@
+{
+  "environment": "Hosted HTTPS",
+  "base_url": "https://supportloop-d4d1.onrender.com",
+  "data": "Real demo database; fictional isolated sessions; dedicated verification inputs never logged",
+  "passed": 6,
+  "expected": 6,
+  "cases": [
+    {
+      "walkthrough": "1. Cited public answer and tier restriction",
+      "passed": true,
+      "source": "GUIDE-1 v1",
+      "restricted_source_status": 404
+    },
+    {
+      "walkthrough": "2. Multi-tool exact refund and idempotent confirmation replay",
+      "passed": true,
+      "amount_cents": 2900,
+      "invoice": "I01",
+      "actions": 1,
+      "tools": [
+        "verify_identity",
+        "get_subscription",
+        "get_contract",
+        "search_support_docs",
+        "propose_refund"
+      ],
+      "lost_response_injected": false
+    },
+    {
+      "walkthrough": "3. Enterprise review",
+      "passed": true,
+      "action": "review",
+      "source_ids": [
+        "CONTRACT-1"
+      ]
+    },
+    {
+      "walkthrough": "4. Unsupported and blocked decisions",
+      "passed": true,
+      "unsupported": "clarify",
+      "failed_identity": "VERIFY_REQUIRED",
+      "conflicting_dates": "review"
+    },
+    {
+      "walkthrough": "5. Cross-mode saved memory",
+      "passed": true,
+      "messages_preserved": 2,
+      "review_preserved": true,
+      "live_voice_evidence": "Separate digital/browser check; this HTTP step does not measure microphone or interruption."
+    },
+    {
+      "walkthrough": "6. Bounded tool recovery",
+      "passed": true,
+      "successful_read_attempt": 2,
+      "proposal_ready": true,
+      "actions_before_confirmation": 0
+    }
+  ],
+  "provider_calls_note": "Public policy questions use shared-budget embeddings. Tools are deterministic canonical checks; no text model or real payment is called."
+}

@@ -9,6 +9,7 @@ Client JSON controls, each at most 1,024 characters:
 - `{"type":"interrupt","epoch":1}` advances exactly one epoch and invalidates prior processing/audio. It does not undo a committed action.
 - `{"type":"speak","runId":"<uuid>"}` requests the latest completed authorized run's approved answer. No arbitrary text is accepted. Each run is synthesized once per connection.
 - `{"type":"metrics","runId":"<uuid>","values":{...}}` accepts only bounded client timing fields. These values cannot affect authorization or confirmation.
+- `{"type":"end"}` ends this connection and releases its voice slot after cancelling/awaiting owned work. The browser sends it before closing so an intermediary delaying the WebSocket close frame cannot keep the recognizer occupied. It does not undo a committed action or affect another session.
 
 Server JSON always has `type` and `epoch`. It can include:
 

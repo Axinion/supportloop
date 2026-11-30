@@ -1,0 +1,21 @@
+{
+  "url": "https://supportloop-d4d1.onrender.com",
+  "dashboard_url": "https://dashboard.render.com/web/srv-dc7024afngtc73abeq10/deploys/dep-dc7024ifngtc73aber3g",
+  "service_id": "srv-dc7024afngtc73abeq10",
+  "deploy_id": "dep-dc7024ifngtc73aber3g",
+  "source_commit": "7adcbbd27d70468307c7611640ce4609996a69b6",
+  "state": "live",
+  "render_region": "oregon",
+  "compute_plan": "free",
+  "auto_deploy": "off",
+  "runtime": "Docker",
+  "health_path": "/health",
+  "instance_count": 1,
+  "additional_render_resources_created": 0,
+  "owner_approved_secret_import": true,
+  "runtime_settings_count": 9,
+  "local_import_copy_removed": true,
+  "build_duration_seconds": 52.9,
+  "runtime_cpu_memory_dashboard": "Unavailable on Free; no upgrade attempted",
+  "capacity_scope": "Digital WSS two-turn/interruption passed while four readiness samples returned 200. Build RSS is recorded separately and does not establish runtime peak RSS or production capacity."
+}

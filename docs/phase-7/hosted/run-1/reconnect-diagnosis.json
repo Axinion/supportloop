@@ -1,0 +1,14 @@
+{
+  "scope": "Fresh owner, no overload/origin probes, no provider calls",
+  "attempts": [
+    {
+      "elapsed_after_close_ms": 2448,
+      "ready": false,
+      "status": 403
+    },
+    {
+      "elapsed_after_close_ms": 15250,
+      "ready": true
+    }
+  ]
+}

@@ -374,7 +374,9 @@ class VoiceConnection:
                         if len(raw) > 1024 or self.controls > 120:
                             raise ValueError("Control size exceeded")
                         data = json.loads(raw)
-                        if data.get("type") == "interrupt":
+                        if data.get("type") == "end":
+                            break
+                        elif data.get("type") == "interrupt":
                             await self.interrupt(int(data["epoch"]))
                         elif data.get("type") == "speak":
                             run_id = UUID(data["runId"])

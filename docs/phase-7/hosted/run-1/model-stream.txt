@@ -1,0 +1,1 @@
+{"model": "gemini-3.1-flash-lite", "firstTwoDeltaArrivalMs": [3451, 3452], "replayContiguous": true, "savedMessageCount": 2, "providerTTFTMs": 3137, "firstServerReleaseMs": 3261, "totalMs": 3980, "inputTokens": 165, "outputTokens": 162, "totalTokens": 327, "usageSource": "provider", "paidRateEstimateUsd": 0.00028425, "finishReason": "STOP"}

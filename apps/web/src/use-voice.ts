@@ -144,6 +144,8 @@ export function useVoice(
   function cleanup(closeSocket = true): () => void {
     const s = refs.current.connection;
     if (!s || s.closed) return () => undefined;
+    // Release the server recognizer even when a proxy delays the close frame.
+    if (closeSocket) control(s, { type: "end" });
     refs.current.connection = null;
     s.closed = true;
     clearTimeout(s.timer);
@@ -479,7 +481,7 @@ export function useVoice(
         stop();
         update({
           error:
-            "Voice connection ended. Reconnect to continue with saved context.",
+            "Voice connection ended. Reconnect after a few seconds to continue with saved context.",
         });
         void api<Session>("/api/sessions/" + s.sessionId)
           .then(apply)
@@ -488,7 +490,8 @@ export function useVoice(
       socket.onerror = () => {
         if (current())
           update({
-            error: "Voice could not connect. Return to chat or reconnect.",
+            error:
+              "Voice could not connect. Wait a few seconds and reconnect, or continue in chat.",
           });
       };
     } catch (problem) {

@@ -90,6 +90,23 @@ class VoiceAcceptance(unittest.TestCase):
             ws.send_bytes(b"bad")
             self.assertEqual(ws.receive_json()["type"], "error")
 
+    def test_end_control_releases_recognizer_for_fresh_connection(self):
+        self.mode("voice")
+        self.app.state.voice.recognizer_factory = FakeRecognizer
+        before = self.load()["messages"]
+        with self.socket() as ws:
+            self.assertEqual(ws.receive_json()["type"], "ready")
+            ws.send_json({"type": "end"})
+            with self.assertRaises(WebSocketDisconnect):
+                ws.receive_json()
+        with self.socket() as fresh:
+            ready = fresh.receive_json()
+            self.assertEqual(ready["type"], "ready")
+            self.assertEqual(ready["session"]["messages"], before)
+            fresh.send_json({"type": "end"})
+            with self.assertRaises(WebSocketDisconnect):
+                fresh.receive_json()
+
     def test_voice_final_commits_once_and_only_verified_audio_is_emitted(self):
         s = self.mode("voice")
         self.app.state.voice.recognizer_factory = FakeRecognizer

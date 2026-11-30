@@ -1,0 +1,13 @@
+test_creation_retries (test_sessions.SessionAcceptance.test_creation_retries) ... ok
+test_creation_retry_after_switch_and_expiry (test_sessions.SessionAcceptance.test_creation_retry_after_switch_and_expiry) ... ok
+test_message_retry_and_concurrent_requests (test_sessions.SessionAcceptance.test_message_retry_and_concurrent_requests) ... ok
+test_mode_change_keeps_memory (test_sessions.SessionAcceptance.test_mode_change_keeps_memory) ... ok
+test_owner_isolation_all_routes (test_sessions.SessionAcceptance.test_owner_isolation_all_routes) ... ok
+test_persistence_and_cookie (test_sessions.SessionAcceptance.test_persistence_and_cookie) ... ok
+test_reset_retry_preserves_later_messages_and_other_visitor (test_sessions.SessionAcceptance.test_reset_retry_preserves_later_messages_and_other_visitor) ... ok
+test_validation_csrf_and_sources (test_sessions.SessionAcceptance.test_validation_csrf_and_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 14.071s
+
+OK

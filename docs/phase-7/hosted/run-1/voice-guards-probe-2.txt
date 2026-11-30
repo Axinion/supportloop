@@ -1,0 +1,2 @@
+{"stage": "reconnect", "passed": false, "error_type": "InvalidStatus", "http_status": 403}
+Hosted voice guards failed (InvalidStatus); private details withheld.

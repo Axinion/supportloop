@@ -1,0 +1,25 @@
+{
+  "purpose": "Readiness samples during the separate digital WSS probe; not a load benchmark",
+  "samples": [
+    {
+      "sample": 1,
+      "status": 200,
+      "elapsed_ms": 181
+    },
+    {
+      "sample": 2,
+      "status": 200,
+      "elapsed_ms": 157
+    },
+    {
+      "sample": 3,
+      "status": 200,
+      "elapsed_ms": 106
+    },
+    {
+      "sample": 4,
+      "status": 200,
+      "elapsed_ms": 108
+    }
+  ]
+}
