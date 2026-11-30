@@ -27,6 +27,10 @@ BASE = os.getenv("TEST_BASE_URL", "http://127.0.0.1:48240").rstrip("/")
 
 
 async def main():
+    output_directory = Path(os.getenv("TEST_OUTPUT_DIRECTORY", ROOT / "docs/phase-7"))
+    output_path = output_directory / "digital-smoke.json"
+    if BASE.startswith("https://") and output_path.exists():
+        raise RuntimeError("Refusing to overwrite hosted or local voice evidence")
     rate, pcm = await synthesize("What is the refund window?")
     if rate != 16000:
         import audioop
@@ -137,6 +141,7 @@ async def main():
                 assert all(m["mode"] == "voice" for m in state["messages"])
                 assert sequences == list(range(len(sequences))) and energy > 0
                 result = {
+                    "base_url": BASE,
                     "partial_variants": len(partials),
                     "final_transcripts": finals,
                     "saved_messages": len(state["messages"]),
@@ -148,10 +153,8 @@ async def main():
                     "voice_metrics": state["last_run"]["voice_metrics"],
                     "physical_audio_tested": False,
                 }
-                Path("docs/phase-7").mkdir(exist_ok=True)
-                Path("docs/phase-7/digital-smoke.json").write_text(
-                    json.dumps(result, indent=2) + "\n"
-                )
+                output_directory.mkdir(parents=True, exist_ok=True)
+                output_path.write_text(json.dumps(result, indent=2) + "\n")
                 print(json.dumps(result))
         finally:
             pool = make_pool()

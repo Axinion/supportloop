@@ -81,7 +81,7 @@ The database credential is privileged and stays on the server. Browser code rece
 
 `Dockerfile` builds React with Node 24 and serves it with FastAPI in one Python container. `render.yaml` declares a single **Free** web service. This keeps frontend and API on the same origin.
 
-Publication still needs a source repository and an authorized Render workspace. In a **Free/Hobby workspace with no payment method**, connect the source repository and use the Blueprint, or create a Docker web service using the root Dockerfile and Free instance plan.
+The private source repository is Axinion/supportloop and the Render Dashboard workspace is verified; service creation and hosted acceptance are pending. In a **Free/Hobby workspace with no payment method**, connect the source repository and use the Blueprint, or create a Docker web service using the root Dockerfile and Free instance plan.
 
 Set `DATABASE_URL` as a server secret in Render. The image contains the public CA and the backend selects its bundled path automatically. Leave the Mac-specific `PGSSLROOTCERT` value out of the hosted environment. `APP_ENV=production` is supplied by the image and Blueprint. Render supplies `RENDER_EXTERNAL_URL`, which establishes the allowed browser origin. If using a custom host later, set `APP_ORIGIN` to that exact HTTPS origin.
 
@@ -209,7 +209,7 @@ With the API running, the focused real-HTTP and digital checks are:
 .venv/bin/python scripts/phase-7/status.py
 ```
 
-Walkthrough/voice checks create and clean up only their own fictional sessions; they can consume existing Free embedding reservations. `TEST_BASE_URL` selects the intended verified deployment for walkthrough/voice checks; read the hosted acceptance gate first. Keep provider-backed probes separate from the admission suite that intentionally fills the two-run ceiling.
+Walkthrough/voice checks create and clean up only their own fictional sessions; they can consume existing Free embedding reservations. `TEST_BASE_URL` selects the intended verified deployment for walkthrough/voice checks. For HTTPS, also set `TEST_OUTPUT_DIRECTORY` to a new evidence directory; existing evidence cannot be overwritten and the walkthrough uses normal confirmation/replay with production failure controls disabled. Read the hosted acceptance gate first. Keep provider-backed probes separate from the admission suite that intentionally fills the two-run ceiling.
 
 Build the reviewed source ZIP without publishing or including private runtime files:
 

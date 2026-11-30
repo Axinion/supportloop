@@ -1,6 +1,6 @@
 # Publish the prepared SupportLoop app
 
-Status on November 30, 2026: local source, evaluation and a Render Free configuration are prepared. GitHub CLI and Render Dashboard access are verified after owner sign-in/authorization; the new private repository is Axinion/supportloop. The existing Hobby workspace shows no card on file and available free allowances. One Free Docker service is being prepared. No local Docker/Podman runtime is available. No public URL or deployed pass is claimed.
+Status on November 30, 2026: local source, evaluation and a Render Free configuration are prepared. GitHub CLI and Render Dashboard access are verified after owner sign-in/authorization; the new private repository is Axinion/supportloop. The existing Hobby workspace shows no card on file and available free allowances. The reviewed 150-file source was pushed to the private repository and verified against every remote Git blob. One Free Docker service is being prepared; the owner has been asked to approve transfer of the existing DATABASE_URL and GEMINI_API_KEY through Render’s environment import. No local Docker/Podman runtime is available. No public URL or deployed pass is claimed.
 
 ## Smallest remaining setup
 
@@ -31,6 +31,8 @@ For an empty private GitHub repository, upload the reviewed source or push from 
 The current project already has eight checked-in migrations applied, 24 policy sections and the explicitly owner-approved retention schedule. A read-only status check is `python scripts/phase-7/status.py`. No new schema migration is required by Phase 7. Keep applied SQL immutable.
 
 A fresh project needs verified TLS Session-pooler credentials and the same private schema privileges. The migration set includes permanent recurring retention; apply it only with the project's owner's approval of that policy. Run `scripts/phase-1/migrate.py`, then `scripts/phase-3/ingest.py` with the verified Free embedding configuration. Ingestion consumes shared budget only for changed documents. Confirm public/restricted visibility and exact corpus checksums. Fixture snapshots are created on demand per session; there are no real customer seeds.
+
+For hosted walkthrough and digital voice probes, set `TEST_BASE_URL` to the verified HTTPS origin and `TEST_OUTPUT_DIRECTORY` to a new evidence directory (for example, `docs/phase-7/hosted/run-1`). HTTPS walkthroughs use normal exact confirmation plus duplicate replay; they never enable or request the development-only lost-response injection. Both hosted probes refuse to overwrite existing evidence before opening a network/database connection. The original local failure-injection evidence remains unchanged.
 
 ## Hosted acceptance gate
 

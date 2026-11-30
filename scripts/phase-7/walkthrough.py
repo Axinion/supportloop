@@ -16,10 +16,16 @@ QUESTION = "I was charged after cancelling. Check my account and refund me."
 
 
 def main():
+    base = os.getenv("TEST_BASE_URL", "http://127.0.0.1:48240").rstrip("/")
+    hosted = base.startswith("https://")
+    output_directory = Path(os.getenv("TEST_OUTPUT_DIRECTORY", ROOT / "docs/phase-7"))
+    output_path = output_directory / "walkthrough.json"
+    if hosted and output_path.exists():
+        raise RuntimeError("Refusing to overwrite hosted or local walkthrough evidence")
     ids = []
     results = []
     client = httpx.Client(
-        base_url=os.getenv("TEST_BASE_URL", "http://127.0.0.1:48240").rstrip("/"),
+        base_url=base,
         headers={"X-SupportLoop-Client": "web"},
         timeout=60,
     )
@@ -107,20 +113,27 @@ def main():
             "request_id": str(uuid4()),
             "expected_version": s["version"],
             "proposal": p,
-            "failure_mode": "lost_response",
         }
-        request("POST", f"/api/sessions/{s['id']}/confirm", body, status=503)
+        if not hosted:
+            body["failure_mode"] = "lost_response"
+        request(
+            "POST",
+            f"/api/sessions/{s['id']}/confirm",
+            body,
+            status=200 if hosted else 503,
+        )
         request("POST", f"/api/sessions/{s['id']}/confirm", body)
         s = load(s)
         assert len(s["actions"]) == 1
         names = [e["payload"]["name"] for e in events if e["type"] == "tool.completed"]
         assert len(names) >= 5
         record(
-            "2. Multi-tool exact refund and uncertain-response reconciliation",
+            "2. Multi-tool exact refund and idempotent confirmation replay",
             amount_cents=2900,
             invoice="I01",
             actions=1,
             tools=names,
+            lost_response_injected=not hosted,
         )
         # 3: active negotiated clause supersedes automatic refund.
         s = verify(create("D02"))
@@ -204,15 +217,16 @@ def main():
         finally:
             pool.close()
         output = {
-            "environment": "Local real HTTP + real demo database; fictional isolated sessions; dedicated verification inputs never logged",
+            "environment": "Hosted HTTPS" if hosted else "Local real HTTP",
+            "base_url": base,
+            "data": "Real demo database; fictional isolated sessions; dedicated verification inputs never logged",
             "passed": sum(r["passed"] for r in results),
             "expected": 6,
             "cases": results,
             "provider_calls_note": "Public policy questions use shared-budget embeddings. Tools are deterministic canonical checks; no text model or real payment is called.",
         }
-        (ROOT / "docs/phase-7/walkthrough.json").write_text(
-            json.dumps(output, indent=2) + "\n"
-        )
+        output_directory.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(json.dumps(output, indent=2) + "\n")
         print(json.dumps(output))
     return output["passed"] == 6
 
