@@ -10,11 +10,11 @@ React/TypeScript provides streaming chat, cited policies, inspectable tool execu
 
 | Deliverable | Link/status |
 | --- | --- |
-| Full source and environment example | [Private GitHub repository](https://github.com/Axinion/supportloop), [.env.example](.env.example) |
+| Full source and environment example | [Public GitHub repository](https://github.com/Axinion/supportloop), [.env.example](.env.example) |
 | Working deployed demo | [Open SupportLoop](https://supportloop-d4d1.onrender.com) |
 | 5–8 minute screen + webcam Loom | Recording pending; [timed narration and screen actions](docs/phase-7/LOOM_SCRIPT.md) are ready. Replace this status with the actual viewable recording link before submission. |
 
-The repository is private. Grant the intended evaluator access before submitting; a repository URL alone does not grant access.
+The source repository is public, so evaluators can review it without an invitation. Private runtime settings remain excluded.
 
 ## Architecture and chunking choices
 
@@ -107,7 +107,7 @@ The database credential is privileged and stays on the server. Browser code rece
 
 `Dockerfile` builds React with Node 24 and serves it with FastAPI in one Python container. `render.yaml` declares a single **Free** web service. This keeps frontend and API on the same origin.
 
-This workspace is connected to the private source repository Axinion/supportloop. The Free Docker service is live; its deployed source commit and measured checks are recorded in docs/phase-7/hosted/run-1/deployment.json. In a **Free/Hobby workspace with no payment method**, connect the source repository and use the Blueprint, or create a Docker web service using the root Dockerfile and Free instance plan.
+This workspace is connected to the public source repository Axinion/supportloop. The Free Docker service is live; its deployed source commit and measured checks are recorded in docs/phase-7/hosted/run-1/deployment.json. In a **Free/Hobby workspace with no payment method**, connect the source repository and use the Blueprint, or create a Docker web service using the root Dockerfile and Free instance plan.
 
 Set `DATABASE_URL` as a server secret in Render. The image contains the public CA and the backend selects its bundled path automatically. Leave the Mac-specific `PGSSLROOTCERT` value out of the hosted environment. `APP_ENV=production` is supplied by the image and Blueprint. Render supplies `RENDER_EXTERNAL_URL`, which establishes the allowed browser origin. If using a custom host later, set `APP_ORIGIN` to that exact HTTPS origin.
 

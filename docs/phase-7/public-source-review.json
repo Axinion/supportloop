@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Axinion/supportloop",
+  "owner_explicitly_requested_visibility": "public",
+  "historical_blobs_scanned_before_publication": 243,
+  "known_credentials_scan": "passed",
+  "credential_token_patterns_scan": "passed",
+  "pem_private_key_scan": "passed",
+  "private_environment_paths_scan": "passed",
+  "credential_values_logged": false,
+  "loom_recording": "owner confirmed not yet recorded"
+}

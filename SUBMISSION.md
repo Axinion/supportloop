@@ -7,7 +7,7 @@
 - Loom (5–8 minutes, screen + webcam): **Pending actual recording URL**
 - Recording script: [Timed narration and screen actions](docs/phase-7/LOOM_SCRIPT.md)
 
-The source repository is private. Evaluator access must be arranged before submission; its URL does not grant access. Do not publish credentials or change repository visibility without the owner's explicit choice.
+The source repository is public at the owner's explicit request. Evaluators can review it without an invitation. Private runtime settings are excluded.
 
 ## Project description
 
@@ -31,7 +31,7 @@ Policy chunks follow 24 authored semantic sections with version/tier/effective-d
 - [ ] Record a real 5–8 minute Loom with screen and webcam; verify microphone and application playback are both audible.
 - [ ] Set recording access for the intended reviewer and supply the actual viewable URL.
 - [ ] Add that URL to this packet and the README deliverables table.
-- [ ] Arrange evaluator access to the private repository, or explicitly choose to publish its reviewed source.
+- [x] Public source repository accessible to evaluators.
 - [ ] Submit the repository, application and Loom links to the intended submission destination.
 
 ## Evidence and limits

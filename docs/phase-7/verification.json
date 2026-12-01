@@ -110,14 +110,14 @@
   "workspace_git_origin": "https://github.com/Axinion/supportloop",
   "submission_deliverables": {
     "github": "https://github.com/Axinion/supportloop",
-    "repository_visibility": "private; evaluator access must be arranged",
+    "repository_visibility": "public; owner explicitly approved",
     "live_demo": "https://supportloop-d4d1.onrender.com",
     "loom": {
       "status": "pending actual user screen-and-webcam recording and viewable URL",
       "script": "LOOM_SCRIPT.md",
       "target_minutes": "5\u20138"
     },
-    "status": "Engineering complete; awaiting actual Loom URL and evaluator access choice",
+    "status": "Engineering and public repository complete; actual Loom recording/viewable URL pending",
     "packet": "../../SUBMISSION.md"
   },
   "final_live_recheck": {
