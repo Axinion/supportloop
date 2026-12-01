@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-30T23:50:17.368050+00:00",
+  "usage": {
+    "day": "2026-11-30",
+    "total_calls": 19,
+    "text_calls": 4,
+    "embedding_calls": 15,
+    "embedding_items_known": 63
+  },
+  "retention": {
+    "schedule": "*/5 * * * *",
+    "active": true,
+    "status": "succeeded",
+    "start_time": "2026-11-30 23:50:00.029556+00:00"
+  },
+  "canonical_sections": 24,
+  "schema_changes_in_phase_7": 0
+}

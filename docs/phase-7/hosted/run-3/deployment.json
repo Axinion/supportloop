@@ -1,0 +1,27 @@
+{
+  "url": "https://supportloop-d4d1.onrender.com",
+  "state": "live",
+  "service_id": "srv-dc7024afngtc73abeq10",
+  "deploy_id": "dep-dc70m73l550s73aa4t1g",
+  "source_commit": "78fdf5e61a190c4836026d1e2cd3822657474649",
+  "compute_plan": "free",
+  "region": "oregon",
+  "auto_deploy": "off",
+  "workers": 1,
+  "health_path": "/health",
+  "frontend_cleanup": "Explicit End on Stop and deferred mode-switch cleanup",
+  "client_asset": "/assets/index-_ZRNzG6r.js",
+  "known_client_credential_scan": "passed",
+  "end_to_reconnect_ready_ms": 1922,
+  "python_regression_cases": 73,
+  "python_regression_seconds": 822.2,
+  "daily_provider_dispatches": 19,
+  "retention_last_status": "succeeded",
+  "manual_setup_remaining": [],
+  "new_paid_resources": 0,
+  "measurement_limits": [
+    "After 960 seconds without agent app requests: readiness 725 ms, warm 137 ms; actual platform sleep/cold wake not confirmed",
+    "Runtime CPU/RAM charts unavailable on Free; one-voice/HTTP evidence is not sustained-load capacity",
+    "Physical device result is owner reported; no independent acoustic timing or narrated screencast"
+  ]
+}

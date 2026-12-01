@@ -1,0 +1,11 @@
+{
+  "url": "https://supportloop-d4d1.onrender.com",
+  "readiness_status": 200,
+  "page_status": 200,
+  "client_asset": "/assets/index-_ZRNzG6r.js",
+  "client_sha256": "c0c76af4f028c900ecbc43e6dd6544f06b362944135c75704f3de43947790435",
+  "client_matches_tested_local_build": true,
+  "deployed_source_commit": "78fdf5e61a190c4836026d1e2cd3822657474649",
+  "deploy_id": "dep-dc70m73l550s73aa4t1g",
+  "known_live_credential_scan": "passed against exact served client bytes; values never logged"
+}

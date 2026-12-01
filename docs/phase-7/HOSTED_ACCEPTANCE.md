@@ -1,6 +1,6 @@
 # Hosted acceptance · November 30, 2026
 
-Public app: [SupportLoop](https://supportloop-d4d1.onrender.com). Private source: [Axinion/supportloop](https://github.com/Axinion/supportloop). One Free Docker service in Oregon, one worker, automatic deployments off. Current live deployment `dep-dc70b1l9fdbs738eh7r0` uses source `fe87002fcdf4f87be8cdf08405263da7d754c658`. The initial deployment/evidence used source `7adcbbd27d70468307c7611640ce4609996a69b6`; all original evidence is retained.
+Public app: [SupportLoop](https://supportloop-d4d1.onrender.com). Private source: [Axinion/supportloop](https://github.com/Axinion/supportloop). One Free Docker service in Oregon, one worker, automatic deployments off. Current live deployment `dep-dc70m73l550s73aa4t1g` uses source `78fdf5e61a190c4836026d1e2cd3822657474649`. The first End correction used `fe87002fcdf4f87be8cdf08405263da7d754c658`. The initial deployment/evidence used source `7adcbbd27d70468307c7611640ce4609996a69b6`; all original evidence is retained.
 
 The owner approved importing the existing Supabase Session-pooler connection and Gemini key to this service. The temporary local import copy was removed afterward. The Hobby workspace showed no card on file, $0 accrued charges, 0.53/750 free hours, 1/500 pipeline minutes and 0/5 GB bandwidth before deployment. No payment method, billing activation, paid compute, extra service, disk or database was added. Existing Gemini/Supabase Free settings remain in use. Free allowances are shared with other apps and service suspension remains possible.
 
@@ -29,7 +29,7 @@ The browser now sends `{"type":"end"}` before closing the socket. The server fin
 
 A second real digital voice run against the corrected deployment passed both finals, interruption, four saved messages and 271 contiguous chunks. Final-transcript-to-first-PCM was 1843 ms, synthesis preparation 422 ms and total probe time 11,283 ms. These are single synthetic samples, not acoustic benchmarks. [Post-fix evidence](hosted/run-2/deployment.json) and [reconnect timing](hosted/run-2-timing/voice-guards.json) are separate from the initial results.
 
-The frontend mode-switch suspension path also sends End before deferred socket closure. Its fake browser resource check and build passed; final deployment is pending.
+The frontend mode-switch suspension path also sends End before deferred socket closure. Its fake browser resource check and build passed, and it is deployed. Final hosted guards passed again: End-to-ready 1922 ms, invalid second recognizer/foreign Origin/missing owner all 403, preserved saved memory and no old audio/event within 500 ms. The served JavaScript bytes match the tested local build and contain no known live database URI/password or Gemini key. [Final deployment and checks](hosted/run-3/deployment.json) record the exact identity. The corpus remains 24 canonical sections, the approved cleanup succeeded, and the final daily counter is 19/100 dispatches (four text, fifteen embedding batches, 63 known embedding items). The final billing check still shows Hobby/no card, two total services including the pre-existing unrelated service, two pipeline minutes and $0 accrued/projected charges. No further manual setup is required.
 
 ## Remaining measurements and limits
 

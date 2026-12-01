@@ -1,6 +1,6 @@
 # Publish the prepared SupportLoop app
 
-Status on November 30, 2026: the public app is live at [SupportLoop](https://supportloop-d4d1.onrender.com). The private source repository is Axinion/supportloop. Render service `srv-dc7024afngtc73abeq10`, deploy `dep-dc7024ifngtc73aber3g`, source `7adcbbd27d70468307c7611640ce4609996a69b6`. One Free Docker instance in Oregon, `/health`, automatic deploys off. The Hobby workspace has no card on file and available free allowances. The owner approved importing the existing DATABASE_URL/GEMINI_API_KEY through Render’s environment UI. The temporary local import copy was removed; secrets remain out of source/output. [Hosted acceptance](HOSTED_ACCEPTANCE.md) records completed and pending checks.
+Status on November 30, 2026: the public app is live at [SupportLoop](https://supportloop-d4d1.onrender.com). The private source repository is Axinion/supportloop. Render service `srv-dc7024afngtc73abeq10`, current deploy `dep-dc70m73l550s73aa4t1g`, source `78fdf5e61a190c4836026d1e2cd3822657474649`. One Free Docker instance in Oregon, `/health`, automatic deploys off. The Hobby workspace has no card on file and available free allowances. The owner approved importing the existing DATABASE_URL/GEMINI_API_KEY through Render’s environment UI. The temporary local import copy was removed; secrets remain out of source/output. [Hosted acceptance](HOSTED_ACCEPTANCE.md) records completed and pending checks.
 
 ## Verified access and operating conditions
 

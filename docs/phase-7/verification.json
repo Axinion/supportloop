@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "status": "Public Free app live; hosted workflows, speech and guards passed; 73 local regressions passed; final frontend mode-switch cleanup prepared",
+  "status": "Public demo deployed and verified with disclosed measurement limits",
   "source_api_version": "0.7.0",
   "python": {
     "full_suite": 73,
@@ -51,13 +51,11 @@
     "../../artifacts/supportloop-source.zip",
     "../../artifacts/source-manifest.json"
   ],
-  "remaining": [
-    "Deploy tested frontend End control on mode-switch cleanup"
-  ],
+  "remaining": [],
   "physical_microphone_evidence_source": "Owner report; acoustic timing not independently recorded",
   "public_url": "https://supportloop-d4d1.onrender.com",
-  "deployed_source_commit": "fe87002fcdf4f87be8cdf08405263da7d754c658",
-  "current_deploy_id": "dep-dc70b1l9fdbs738eh7r0",
+  "deployed_source_commit": "78fdf5e61a190c4836026d1e2cd3822657474649",
+  "current_deploy_id": "dep-dc70m73l550s73aa4t1g",
   "hosted_evidence": "HOSTED_ACCEPTANCE.md",
   "hosted_workflows": {
     "passed": 6,
@@ -70,8 +68,8 @@
     "path": "hosted/run-1/session-acceptance.txt"
   },
   "postfix_digital_voice_evidence": "hosted/run-2/digital-smoke.json",
-  "postfix_reconnect_ms": 1811,
-  "postfix_reconnect_evidence": "hosted/run-2-timing/voice-guards.json",
+  "postfix_reconnect_ms": 1922,
+  "postfix_reconnect_evidence": "hosted/run-3/voice-guards.json",
   "runtime_capacity_scope": "One recognizer plus responsive HTTP; runtime CPU/RAM charts unavailable on Free, no upgrade",
   "postfix_python_regression": {
     "status": "passed",
@@ -98,5 +96,16 @@
     "Actual Render spin-down/cold wake not observed during 16-minute agent quiet interval",
     "Runtime CPU/RAM charts unavailable on Free; capacity evidence scoped to one voice connection plus HTTP",
     "No narrated screencast or exhaustive hosted provider/database/process fault drill"
-  ]
+  ],
+  "manual_setup_remaining": [],
+  "daily_dispatches": {
+    "day": "2026-11-30",
+    "total_calls": 19,
+    "text_calls": 4,
+    "embedding_calls": 15,
+    "embedding_items_known": 63
+  },
+  "final_hosted_evidence": "hosted/run-3/deployment.json",
+  "owned_local_servers_stopped": true,
+  "workspace_git_origin": "https://github.com/Axinion/supportloop"
 }
