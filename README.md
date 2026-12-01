@@ -6,6 +6,8 @@ React/TypeScript provides streaming chat, cited policies, inspectable tool execu
 
 ## Submission deliverables
 
+[Submission packet and final checklist](SUBMISSION.md).
+
 | Deliverable | Link/status |
 | --- | --- |
 | Full source and environment example | [Private GitHub repository](https://github.com/Axinion/supportloop), [.env.example](.env.example) |

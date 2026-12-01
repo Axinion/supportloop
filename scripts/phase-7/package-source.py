@@ -20,6 +20,7 @@ ROOT_FILES = {
     "package-lock.json",
     "render.yaml",
     "README.md",
+    "SUBMISSION.md",
     "PROJECT_HANDOFF.md",
     "PHASE_0_PROMPT.md",
     "THIRD_PARTY_NOTICES.md",

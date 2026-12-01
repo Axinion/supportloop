@@ -116,6 +116,16 @@
       "status": "pending actual user screen-and-webcam recording and viewable URL",
       "script": "LOOM_SCRIPT.md",
       "target_minutes": "5\u20138"
-    }
+    },
+    "status": "Engineering complete; awaiting actual Loom URL and evaluator access choice",
+    "packet": "../../SUBMISSION.md"
+  },
+  "final_live_recheck": {
+    "page": 200,
+    "health": 200,
+    "ready": 200,
+    "render_native_deploy_status": "live",
+    "repo_verified_via": "authorized GitHub CLI; private connector returned 404",
+    "runtime_metrics_api": "empty CPU/memory/instance series; no new capacity claim"
   }
 }
