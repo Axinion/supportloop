@@ -2,13 +2,37 @@
 
 A customer support assistant demo for fictional software company LoopDesk.
 
-Phase 5 adds live voice to verified fictional account workflows and simulated refunds/reviews to the React support workspace, alongside cited policies, live Gemini chat and a FastAPI service backed by Supabase Postgres. Messages, selected fictional accounts and conversation mode survive reload and process restart. Each browser owns its sessions through an HttpOnly cookie. The interface includes six scenarios, public policy previews, reset confirmation, live English voice and session diagnostics.
+React/TypeScript provides streaming chat, cited policies, inspectable tool execution and interruptible voice. A single FastAPI service uses private Supabase Postgres for durable sessions, events, account fixtures and simulated receipts. General chat uses Gemini; support policy and action decisions pass backend evidence and authorization gates. Voice uses hosted Vosk and eSpeak with shared chat memory.
 
-General model conversations stream live. Public policy answers quote validated evidence with saved citations. Fictional account tools and exact simulated-action confirmation are live. Voice capture, approved speech and interruption are implemented locally; a limited user device check passed, with recognition errors and latency documented. See [the project handoff](PROJECT_HANDOFF.md), [Phase 1 results](docs/phase-1/REPORT.md), [Phase 2 results](docs/phase-2/REPORT.md) and [Phase 3 results](docs/phase-3/REPORT.md) and [Phase 4 results](docs/phase-4/REPORT.md) and [Phase 5 results](docs/phase-5/REPORT.md) and [Phase 6 results](docs/phase-6/REPORT.md).
+## Submission deliverables
+
+| Deliverable | Link/status |
+| --- | --- |
+| Full source and environment example | [Private GitHub repository](https://github.com/Axinion/supportloop), [.env.example](.env.example) |
+| Working deployed demo | [Open SupportLoop](https://supportloop-d4d1.onrender.com) |
+| 5–8 minute screen + webcam Loom | Recording pending; [timed narration and screen actions](docs/phase-7/LOOM_SCRIPT.md) are ready. Replace this status with the actual viewable recording link before submission. |
+
+The repository is private. Grant the intended evaluator access before submitting; a repository URL alone does not grant access.
+
+## Architecture and chunking choices
+
+The React client and FastAPI API share one origin for cookies, SSE and WSS. The server owns identity checks, session versions, evidence access and action authorization. Postgres is the source of truth across reload, reconnect and process restart. [Architecture diagram and details](docs/ARCHITECTURE.md).
+
+The curated corpus has **24 semantic policy-section chunks**, each **10–1,600 characters**. Boundaries follow authored clauses, preserving conditions and exceptions together. Each chunk carries an ID, title, section, version, tier, effective dates and precedence. There is no automatic sliding-window overlap. Embeddings combine title, section, keywords and text using **768 dimensions**. Ingestion validates the complete manifest, reuses unchanged checksums and atomically replaces obsolete records.
+
+Retrieval applies visibility/effective-version filters before vector/English-keyword reciprocal-rank fusion. A narrow topic router and top-eight/score gates select candidates; scores are heuristic. Release revalidates the exact canonical passage and checksum. Unsupported requests clarify or escalate. This is designed for a small authored policy corpus, not general PDF ingestion.
+
+## Key trade-offs
+
+- **Grounding:** exact canonical passages give inspectable citations and preserve conditions; wording is less conversational than generated policy summaries.
+- **Tools:** a bounded adaptive state machine enforces prerequisites, exact confirmation and idempotent receipts; it is less flexible than unrestricted model-planned actions.
+- **Voice:** offline Vosk/eSpeak avoids a paid speech dependency; the small English recognizer can mishear speech, and one recognizer limits concurrency.
+- **Hosting:** one Free Docker service simplifies transport and deployment; free allowances, possible sleep and limited resource observability constrain reliability/capacity claims.
+- **Persistence:** private Postgres stores canonical state and replay; database round trips add latency. Anonymous sessions expire normally after 24 hours, with owner-approved bounded cleanup and a seven-day maximum.
 
 ## Delivery status · November 30, 2026
 
-The local Phase 7 candidate is ready for review. The 50-case public retrieval/release set passed **50/50**, compared with **38/50** before the routing changes. It is a same-author pre-labeled development/challenge set, not a blind accuracy benchmark. All **72 Python regression cases** and **two retention integrations** passed. The six real-HTTP walkthroughs and a two-turn digital voice/interruption smoke passed. One real text retry timed out; a second manual retry completed without duplicating the question. Voice latency and recognition limitations remain documented.
+The deployed Phase 7 prototype is ready for review. The 50-case public retrieval/release set passed **50/50**, compared with **38/50** before the routing changes. It is a same-author pre-labeled development/challenge set, not a blind accuracy benchmark. The final **73 Python regression cases** passed; **two earlier retention integrations** are retained separately. The six real-HTTP walkthroughs and a two-turn digital voice/interruption smoke passed. One real text retry timed out; a second manual retry completed without duplicating the question. Voice latency and recognition limitations remain documented.
 
 **Public demo:** [Open SupportLoop](https://supportloop-d4d1.onrender.com). One Render Free Docker service is live, backed by the existing Supabase and unbilled Gemini projects. Hosted checks passed six workflows, eight session tests, real Gemini SSE/replay, exact-run Stop, production cookie/origin guards, and two digital WSS voice turns with interruption. The hosted voice samples measured 1.348 and 1.843 seconds from final transcript to first PCM; this is not an acoustic latency guarantee. The owner reported successful hosted microphone/interruption/reconnect. The automated rapid-reconnect rejection was fixed with explicit End and verified at 1.811 seconds; original failures are retained; a 16-minute quiet interval measured 725 ms to readiness and 137 ms warm, but actual platform spin-down/cold wake was not confirmed. See [hosted acceptance](docs/phase-7/HOSTED_ACCEPTANCE.md).
 

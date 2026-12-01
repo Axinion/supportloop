@@ -37,3 +37,7 @@ README covers setup, migration/seed checks, tests and launch. Use Node24 under .
 Generate the source ZIP and checksum manifest with scripts/phase-7/package-source.py after source/doc changes; verify membership/file/archive hashes and known credential scan. Commit only manifest-allowlisted source/evidence, never .env, .local, auth screenshots, installed runtime/models, Git data or generated archives. Preserve user work and never force-push.
 
 CUA is the only browser-control path. Final tabs: tab14 public app and tab12 current Render deploy, both deliverables. Other owned temporary tabs were closed. Final CUA completion summary was submitted. Do not recreate account setup steps or claim a pending deployment. No active local server, regression, voice probe or idle timer remains.
+
+## Requested Loom submission
+
+The owner explicitly requests a 5–8 minute screen + webcam Loom. LOOM_SCRIPT.md provides timed word-for-word narration, screen actions and safe code-entry pauses. README now has architecture/chunking/trade-offs and a deliverables table. Actual recording/viewable Loom URL remains pending the owner; do not treat the script or screenshots as the recording. The repository is private: evaluator access must be arranged with a specified recipient and appropriate approval before granting security-sensitive access. Do not change visibility or invent a Loom URL. Once a real URL is supplied, verify its intended sharing/access and update the README submission table.
