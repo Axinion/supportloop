@@ -1,90 +1,99 @@
-# Loom walkthrough script · target 7 minutes
+# Loom walkthrough · five-minute cap
 
-Record your screen and webcam. Read the quoted narration naturally; do not read the action directions. Keep the app visible for most of the video. The timings include clicks, waiting, and speech playback.
+Target: 4:50, leaving ten seconds before the five-minute limit. Read only quoted narration and the specified prompts. Screen actions and real response waits are included in the timings. Rehearse once with a stopwatch; shorten commentary rather than rushing the live voice demonstration.
 
-## Before recording
+## Prepare before recording
 
-Open https://supportloop-d4d1.onrender.com and wait until Session loaded. Use headphones, allow the microphone, and make one rehearsal. Open the repository README and docs/ARCHITECTURE.md in separate tabs. Close email, notifications, password managers, environment files and provider dashboards. Show only fictional details. Pause Loom before opening/entering a verification code, then resume after the card is closed. Do not show keys, cookies or verification inputs. Keep the webcam bubble clear of the composer, citations and tool inspector. Use a clean disposable demo session.
+- Warm the public app until Session loaded. Use headphones, webcam and a short audio check that captures both your microphone and app playback.
+- Keep the webcam bubble clear of the composer, citation and inspector.
+- Have the README architecture section open in another tab.
+- Prepare completed D02 Enterprise review and D06 retry results in separate tabs during rehearsal. At 4:15, identify them as prepared results, not live execution.
+- Start the main demonstration with a fresh D01 session. Copy the prompts below somewhere outside the recorded window.
+- Pause recording for verification-card/code entry and tab setup; resume with the code card closed. Never show .env, keys or cookies.
+- While the app microphone is active, say only the two voice prompts. Narrate before starting it and after ending it so narration is not treated as a support question.
 
-## 0:00–0:35 · Introduce the deployed product
+## 0:00–0:20 · Introduction
 
-Screen: show the live URL and app; briefly point to Chat, Voice, scenario selector and Inspect.
+Screen: show the live app and URL.
 
-“Hi, I’m Mihir. This is SupportLoop, a deployed customer-support assistant for a fictional software company called LoopDesk. It combines live model chat, cited policy answers, multi-step account workflows and interruptible voice in one support workspace.
+“Hi, I’m Mihir. This is SupportLoop, a deployed customer-support assistant combining streaming chat, cited policies, multi-step tools and interruptible voice. All accounts and actions are fictional. A simulated refund records a receipt; it never moves real money.”
 
-All accounts and actions in this demo are fictional. A refund here creates a simulated receipt; it never moves real money. I’ll show the working experience first, then explain the retrieval and guardrails behind it.”
+## 0:20–0:45 · Live model chat
 
-## 0:35–1:15 · Prove real model streaming
+Send: Explain in 40 words how a paper airplane stays in the air.
 
-Screen: stay in Chat. Send: Explain in about 80 words how a paper airplane stays in the air. Let the response stream. Open Inspect and show available latency/token/usage fields.
+Screen: show streaming text, then briefly open Inspect.
 
-“This first question demonstrates the live Gemini text path. The response arrives through server-sent events, and the inspector shows recorded timing and provider-reported usage when available. The paid-rate figure is a hypothetical comparison, not a bill.
+“This is a live Gemini response streamed through server-sent events. Inspect shows recorded latency and provider-reported usage. Sequence numbers support replay after disconnect, and request IDs prevent duplicate submissions. The paid-rate estimate is a hypothetical comparison.”
 
-The server saves events with sequence numbers. If a reader disconnects, it can resume from its last cursor, while request IDs prevent a retry from duplicating the original question. The completed answer is stored in Postgres.”
+## 0:45–1:25 · RAG and guardrails
 
-## 1:15–2:15 · Show RAG and an unsupported request
+Send: How long do I have to ask for a refund?
+Open BILL-5 v1, show its passage, then close it.
+Send: Does LoopDesk charge for shipping?
 
-Screen: send How long do I have to ask for a refund? Open BILL-5 v1; show the canonical seven-day passage. Close it. Send Does LoopDesk charge for shipping?
+“Policy answers use approved evidence. This citation opens the exact versioned passage defining the seven-day inclusive refund window.
 
-“Policy questions use a different, grounded path. This answer cites BILL-5, version one, and opening the citation reveals the exact approved passage. The standard refund window is seven days from the settled charge, inclusive.
+Retrieval combines vector and keyword search after permission and version filters. Release checks canonical text, checksums and access. Shipping is outside the corpus, so the assistant clarifies instead of inventing a rule.”
 
-The corpus contains twenty-four versioned policy sections. Retrieval combines vector similarity with English keyword search, after filtering visibility and applicable versions. Before release, the backend checks the canonical text, checksum, version and access permissions. Policy answers quote validated evidence rather than asking the model to invent policy wording.
+## 1:25–2:35 · Multi-step tools and explicit confirmation
 
-Shipping is outside this fictional policy set. The assistant asks for clarification instead of inventing a shipping rule. The topic router and retrieval thresholds are intentionally limited heuristics; a retrieval score is not a calibrated probability of correctness.”
+Stay in D01. Send: I was charged after cancelling. Check my account and refund me.
+Pause recording for the dedicated verification field; close the code card, resume, and continue the account check. Show tool steps in Inspect, confirm the exact proposal, and show the receipt.
 
-## 2:15–3:50 · Show the multi-step simulated refund
+“This account workflow requires verification through a dedicated field; codes stay out of chat and model prompts.
 
-Screen: choose D01, Refund after cancellation. Confirm the scenario change if asked. Send I was charged after cancelling. Check my account and refund me. Pause recording for the dedicated verification card/input. Close the card and resume. Continue the account check. Open Inspect to show recorded tool steps. Review the proposal before clicking Confirm simulated refund. Show the receipt and reload once.
+The backend checks identity, subscription and invoice facts, the contract, and support policies before proposing an action. These are bounded tool steps with enforced prerequisites.
 
-“Now I’ll demonstrate an account workflow. The assistant needs a fictional verification step before it can use private account facts. I’m completing that in the dedicated field; verification codes do not belong in chat or model prompts.
+The proposal identifies Mira Vale, invoice I01, twenty-nine US dollars, a version and an expiry. I explicitly confirm it here.
 
-The workflow now checks identity, subscription and invoice facts, the contract, and the relevant support policies before proposing a refund. These are bounded, backend-enforced tool steps. The model cannot grant itself permission or authorize an action through prose.
+The server rechecks the proposal and commits one simulated receipt atomically. Retrying the same confirmation reconciles that receipt instead of issuing another refund.”
 
-Here is the exact proposal: Mira Vale, invoice I01, twenty-nine US dollars, with a version and an expiry. Nothing is committed until I explicitly confirm this proposal.
+Do not reload here if it would consume the voice segment's time. Saved state is shown after voice.
 
-This creates one simulated receipt. Confirmation rechecks the facts and evidence, then commits the action, messages and events atomically. Retrying the same confirmation reconciles the existing receipt. It does not create another refund. Reloading preserves the result.”
+## 2:35–3:35 · Real voice and interruption
 
-If tool steps complete quickly, explain their recorded sequence in Inspect; do not pretend to be watching a slower live run.
+Before starting the app microphone, say:
 
-## 3:50–5:05 · Demonstrate genuine voice and interruption
+“Now I’ll demonstrate microphone capture, transcription and interruption using the same saved session.”
 
-Screen: choose Voice → Start microphone. Say What is the refund window? Wait until speech is audible; while it is speaking, say What about the cancellation reference? Let the second turn finish or show its saved result. End voice, reconnect briefly, then End voice and return to Chat. Show saved turns and retained account context.
+Choose Voice → Start microphone. While the app microphone is active, say only:
 
-“Voice uses real microphone capture, streaming speech recognition and speech synthesis. Watch the partial and final transcripts and the input and playback waveforms.
+1. “What is the refund window?”
+2. Once its reply is audible, speak over it: “What about the cancellation reference?”
 
-I’m interrupting the spoken reply with another question. Playback stops, obsolete output is cancelled, and the next turn uses the same saved session. Interruption does not reverse an action that already committed.
+Let the second transcript and reply appear. End voice, return to Chat, and show the saved turns. Do not spend the segment listening to an entire long spoken answer.
 
-The server only speaks approved, current policy or tool output. Voice cannot replace the visible refund-confirmation button. Ending voice releases local audio resources and explicitly asks the server to release its voice slot. A reconnect gets a fresh connection without replaying old audio. Returning to chat preserves the conversation.”
+After ending the app microphone, say:
 
-Allow real response time. If recognition is wrong, use Correct in chat and explain the limitation honestly. Do not claim an interruption before playback actually stops.
+“Speaking over the reply stopped playback and cancelled obsolete output. Both turns remain in chat with the account context. Voice speaks approved policy or tool output and cannot replace explicit action confirmation.”
 
-## 5:05–6:15 · Explain architecture, chunking and trade-offs
+Only say playback stopped if you actually observed it. If recognition fails, briefly show Correct in chat rather than claiming success. Preserve real response time; pause between segments if needed.
 
-Screen: show README architecture/chunking sections and the architecture diagram, then return to the app.
+## 3:35–4:15 · Architecture, chunking and trade-offs
 
-“The frontend is React and TypeScript. One FastAPI service serves the client and API on the same origin, and Supabase Postgres stores sessions, receipts, events and pgvector embeddings. Gemini handles general text and embeddings; Vosk and eSpeak provide the hosted speech path.
+Screen: README architecture and chunking sections.
 
-Chunk boundaries follow authored policy sections, each capped at sixteen hundred characters. A clause stays together with its title, version, tier, effective dates and precedence. I embed the title, section, keywords and text at seven hundred sixty-eight dimensions. Checksums let ingestion reuse unchanged embeddings and replace the corpus atomically. This fits a small curated policy set; it is not a general document-ingestion system.
+“React and TypeScript connect to FastAPI on one origin. Supabase Postgres stores sessions, receipts, events and pgvector embeddings. Gemini handles text and embeddings; Vosk and eSpeak handle speech.
 
-The main trade-off is control versus flexibility. Exact policy passages and a bounded tool state machine make citations and action permissions easier to inspect, but they limit open-ended policy conversations. Offline speech supports the zero-cost constraint, with recognition and compute limitations. Free hosting keeps the demo inexpensive, with shared quotas and possible sleep.”
+The corpus has twenty-four authored policy-section chunks, capped at sixteen hundred characters, with version, tier and effective-date metadata. Embeddings use seven hundred sixty-eight dimensions; checksums reuse unchanged chunks.
 
-## 6:15–7:05 · Recovery, validation and close
+Exact evidence and bounded tools improve inspectability, with less conversational flexibility. Offline speech and free hosting bring recognition, concurrency and availability limits.”
 
-Screen: optionally show D06, verify off-record, then ask the same account question and show its recorded failed first read/successful second read. If time is short, show the tested evidence in README instead. Finish on the public app and repository links.
+## 4:15–4:35 · Escalation and recovery
 
-“D06 demonstrates bounded recovery: the first account read fails, a second attempt succeeds, and an action still requires confirmation. Development-only failure controls remain disabled in the public deployment.
+Screen: prepared D02 review and D06 tool retry results, clearly identified as completed rehearsal runs. Do not open their code cards on camera.
 
-The final Python regression suite passed seventy-three tests. Hosted checks also covered six workflows, owner isolation, streaming replay, Stop, voice interruption and reconnect. The fifty-case retrieval set passed fifty out of fifty after the changes, but it is a same-author development set, not an independent accuracy benchmark.
+“These are completed rehearsal runs. D02’s Enterprise contract routes the case to specialist review instead of an automatic refund. D06 records a failed first read and a successful bounded retry. Neither path bypasses the confirmation and authorization rules.”
 
-The limitations are documented: a small English recognizer, one simultaneous voice connection, free-tier limits, and no acoustic-latency or production-capacity guarantee. A sixteen-minute after-idle check succeeded, but actual platform spin-down was not confirmed, so I do not label that a measured cold start.
+## 4:35–4:50 · Validation and close
 
-The repository includes the source, environment example, architecture, setup and evaluation evidence. The live URL is ready to try. Thanks for watching.”
+Screen: public repository and live-demo links.
 
-## Recording and submission checklist
+“Seventy-three Python tests passed. The fifty-case retrieval set is a development benchmark, not independent accuracy evidence. The public repository contains source, setup, architecture and documented limits. The live demo is ready to try. Thanks for watching.”
 
-- Keep the finished video between five and eight minutes; aim for roughly seven.
-- Show screen plus webcam and capture both your microphone and the app's audible output. Review playback to verify both are audible.
-- Show an actual streamed response, citation opener, multi-tool proposal/explicit confirmation, audible interruption and saved cross-mode context.
-- Pause recording for code entry. Never display .env, keys, cookies or private dashboards.
-- Review the full recording before sharing. Ensure its sharing setting lets the intended reviewer watch it.
-- Add the real Loom URL to the README deliverables table and submit it with the repository and live app links. A script is not the recording.
+## Timing fallback
+
+If behind schedule, shorten the architecture narration and show the README diagram. Preserve actual streaming, the citation opener, the tool proposal/confirmation, and audible interruption. Omit extra reload/reconnect demonstrations and long Inspector tours. Keep prepared escalation/recovery outcomes labelled as prepared results. Never imply an unshown or failed action succeeded.
+
+Review the final video: screen plus webcam visible, your voice and app audio audible, no code/credential exposure, and duration under the five-minute cap. Provide its viewable Loom URL to finish the README and submission packet.

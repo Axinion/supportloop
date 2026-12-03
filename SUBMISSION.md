@@ -5,7 +5,7 @@
 - Source: https://github.com/Axinion/supportloop
 - Live application: https://supportloop-d4d1.onrender.com
 - Loom (5–8 minutes, screen + webcam): **Pending actual recording URL**
-- Recording script: [Timed narration and screen actions](docs/phase-7/LOOM_SCRIPT.md)
+- Recording script: [Five-minute-cap narration and screen actions](docs/phase-7/LOOM_SCRIPT.md). Target 4:50 with a ten-second buffer.
 
 The source repository is public at the owner's explicit request. Evaluators can review it without an invitation. Private runtime settings are excluded.
 

@@ -115,7 +115,9 @@
     "loom": {
       "status": "pending actual user screen-and-webcam recording and viewable URL",
       "script": "LOOM_SCRIPT.md",
-      "target_minutes": "5\u20138"
+      "target_minutes": "5\u20138",
+      "recording_cap_minutes": 5,
+      "script_target": "4:50 plus ten-second buffer"
     },
     "status": "Engineering and public repository complete; actual Loom recording/viewable URL pending",
     "packet": "../../SUBMISSION.md"
