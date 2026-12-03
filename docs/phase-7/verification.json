@@ -54,8 +54,8 @@
   "remaining": [],
   "physical_microphone_evidence_source": "Owner report; acoustic timing not independently recorded",
   "public_url": "https://supportloop-d4d1.onrender.com",
-  "deployed_source_commit": "78fdf5e61a190c4836026d1e2cd3822657474649",
-  "current_deploy_id": "dep-dc70m73l550s73aa4t1g",
+  "deployed_source_commit": "f687a7a5f55980c12602daca0c7c2517d0082c63",
+  "current_deploy_id": "dep-dc8c0d0m7kps73dogg0g",
   "hosted_evidence": "HOSTED_ACCEPTANCE.md",
   "hosted_workflows": {
     "passed": 6,
@@ -129,5 +129,6 @@
     "render_native_deploy_status": "live",
     "repo_verified_via": "authorized GitHub CLI; private connector returned 404",
     "runtime_metrics_api": "empty CPU/memory/instance series; no new capacity claim"
-  }
+  },
+  "inspect_visibility_fix": "inspect-fix/verification.json"
 }

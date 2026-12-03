@@ -29,6 +29,42 @@
     "typescript_vite_build": "passed",
     "formatting": "passed"
   },
-  "hosted_verification": "pending deployment",
-  "backend_changed": false
+  "hosted_verification": {
+    "status": "passed",
+    "url": "https://supportloop-d4d1.onrender.com",
+    "deploy_id": "dep-dc8c0d0m7kps73dogg0g",
+    "deployed_source_commit": "f687a7a5f55980c12602daca0c7c2517d0082c63",
+    "desktop_panel_bounds": [
+      90,
+      702
+    ],
+    "desktop_viewport_height": 720,
+    "opens_with_focus": true,
+    "scrollable_with_sticky_close_header": true,
+    "escape_closes_and_restores_focus": true,
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "mobile_bounds": [
+      12,
+      76,
+      378,
+      832
+    ],
+    "mobile_document_width": 390,
+    "mobile_close_button": "passed",
+    "real_model_run_status": "completed",
+    "provider_ttft_ms": 844,
+    "input_tokens": 159,
+    "output_tokens": 32,
+    "paid_comparison_usd": 8.8e-05,
+    "provider_dispatches_used_for_check": 1,
+    "screenshots": [
+      "desktop.jpg",
+      "mobile.jpg"
+    ]
+  },
+  "backend_changed": false,
+  "owned_local_preview_stopped": true
 }

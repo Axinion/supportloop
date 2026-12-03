@@ -22,7 +22,7 @@ Screen: show the live app and URL.
 
 Send: Explain in 40 words how a paper airplane stays in the air.
 
-Screen: show streaming text, then briefly open Inspect.
+Screen: show streaming text, then briefly open Inspect. Close it with × or Escape before the next question.
 
 “This is a live Gemini response streamed through server-sent events. Inspect shows recorded latency and provider-reported usage. Sequence numbers support replay after disconnect, and request IDs prevent duplicate submissions. The paid-rate estimate is a hypothetical comparison.”
 
@@ -39,7 +39,7 @@ Retrieval combines vector and keyword search after permission and version filter
 ## 1:25–2:35 · Multi-step tools and explicit confirmation
 
 Stay in D01. Send: I was charged after cancelling. Check my account and refund me.
-Pause recording for the dedicated verification field; close the code card, resume, and continue the account check. Show tool steps in Inspect, confirm the exact proposal, and show the receipt.
+Pause recording for the dedicated verification field; close the code card, resume, and continue the account check. Show tool steps in Inspect, close Inspect, confirm the exact proposal, and show the receipt.
 
 “This account workflow requires verification through a dedicated field; codes stay out of chat and model prompts.
 
