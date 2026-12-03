@@ -161,6 +161,7 @@ function App() {
   const lock = useRef(false);
   const messageList = useRef<HTMLDivElement>(null);
   const inspectButton = useRef<HTMLButtonElement>(null);
+  const diagnosticsPanel = useRef<HTMLElement>(null);
 
   function accept(value: Session) {
     setSession(value);
@@ -235,6 +236,19 @@ function App() {
         : "smooth",
     });
   }, [session?.messages.length, chat.live?.text]);
+  useEffect(() => {
+    if (!diagnostics) return;
+    diagnosticsPanel.current?.focus({ preventScroll: true });
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      setDiagnostics(false);
+      inspectButton.current?.focus();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [diagnostics]);
   useEffect(() => {
     if (!diagnostics || !session) return;
     let current = true;
@@ -1100,6 +1114,8 @@ function App() {
 
         {diagnostics && (
           <section
+            ref={diagnosticsPanel}
+            tabIndex={-1}
             className="diagnostics"
             id="session-diagnostics"
             aria-label="Session diagnostics"

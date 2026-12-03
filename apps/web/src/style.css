@@ -862,13 +862,23 @@ h1 {
   padding: 6px;
 }
 .diagnostics {
-  margin: 0 38px 30px;
+  position: fixed;
+  inset: 90px 18px 18px auto;
+  width: min(560px, calc(100vw - 36px));
+  margin: 0;
+  z-index: 40;
   border: 1px solid #dfe4ef;
   background: white;
   border-radius: 10px;
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 16px 60px #141f3b30;
 }
 .diagnostics-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -884,7 +894,7 @@ h1 {
 }
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 22px;
   gap: 24px;
 }
@@ -1178,8 +1188,7 @@ h1 {
     font-size: 12px;
   }
   .diagnostics {
-    margin-left: 25px;
-    margin-right: 25px;
+    margin: 0;
   }
   .composer-footnote {
     font-size: 12px;
@@ -1362,7 +1371,9 @@ h1 {
     font-size: 12px;
   }
   .diagnostics {
-    margin: 0 12px 20px;
+    inset: 76px 12px 12px;
+    width: auto;
+    margin: 0;
   }
   .metric-grid {
     gap: 22px;

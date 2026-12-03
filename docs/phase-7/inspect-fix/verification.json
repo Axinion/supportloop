@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-02",
+  "problem": "Inspect toggled an inline diagnostics section below the viewport, making the click appear ineffective.",
+  "reproduction": {
+    "old_panel_top_px": 1079.09375,
+    "viewport_height_px": 720,
+    "button_expanded": true
+  },
+  "fix": "Fixed-position nonmodal, independently scrolling diagnostics panel; sticky close header, open focus, Escape close and opener focus return.",
+  "local_checks": {
+    "desktop_panel_top_px": 90,
+    "desktop_panel_bottom_px": 702,
+    "viewport_height_px": 720,
+    "panel_receives_focus": true,
+    "escape_closes": true,
+    "focus_returns_to_inspect": true,
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "mobile_panel_bounds": [
+      12,
+      76,
+      378,
+      832
+    ],
+    "mobile_document_width_px": 390,
+    "close_button_works": true,
+    "typescript_vite_build": "passed",
+    "formatting": "passed"
+  },
+  "hosted_verification": "pending deployment",
+  "backend_changed": false
+}
