@@ -1,0 +1,14 @@
+test_access_and_citation_override_high_features (test_uncertainty.UncertaintyContracts.test_access_and_citation_override_high_features) ... ok
+test_conflict_and_provider_failure_escalate_without_action (test_uncertainty.UncertaintyContracts.test_conflict_and_provider_failure_escalate_without_action) ... ok
+test_empty_evidence_and_scores_are_bounded (test_uncertainty.UncertaintyContracts.test_empty_evidence_and_scores_are_bounded) ... ok
+test_existing_clarification_is_not_promoted (test_uncertainty.UncertaintyContracts.test_existing_clarification_is_not_promoted) ... ok
+test_feature_inputs_have_no_labels_and_no_raw_text_output (test_uncertainty.UncertaintyContracts.test_feature_inputs_have_no_labels_and_no_raw_text_output) ... ok
+test_invalid_numeric_values_are_rejected (test_uncertainty.UncertaintyContracts.test_invalid_numeric_values_are_rejected) ... ok
+test_low_evidence_escalates_and_high_evidence_answers (test_uncertainty.UncertaintyContracts.test_low_evidence_escalates_and_high_evidence_answers) ... ok
+test_missing_ood_features_use_unchanged_heuristic_after_veto (test_uncertainty.UncertaintyContracts.test_missing_ood_features_use_unchanged_heuristic_after_veto) ... ok
+test_unavailable_policy_abstains (test_uncertainty.UncertaintyContracts.test_unavailable_policy_abstains) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK

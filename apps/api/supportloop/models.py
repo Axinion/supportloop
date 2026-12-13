@@ -4,6 +4,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .trace_models import TraceStamp
+
 Mode = Literal["chat", "voice"]
 
 
@@ -55,6 +57,7 @@ class Citation(Model):
 
 
 class Message(Model):
+    author_kind: Literal["customer", "ai", "human"] | None = None
     citations: list[Citation] = Field(default_factory=list)
     run_id: UUID | None = None
     id: UUID
@@ -131,7 +134,90 @@ class StartRun(SaveMessage):
     failure_mode: Literal["timeout", "rate_limit"] | None = None
 
 
+class TicketAudit(Model):
+    sequence: int
+    version: int
+    kind: str
+    actor: Literal["customer", "demo_agent", "system"]
+    detail: str
+    created_at: datetime
+
+
+class Handoff(Model):
+    issue: str
+    verified: bool
+    evidence_ids: list[str]
+    attempted_steps: list[str]
+    unresolved_questions: list[str]
+    reason: str
+    provenance: Literal["synthetic_demo"] = "synthetic_demo"
+
+
+class Ticket(Model):
+    id: UUID
+    session_id: UUID
+    generation: int
+    version: int
+    status: Literal["open", "queued", "assigned", "in_progress", "resolved", "reopened"]
+    priority: Literal["low", "normal", "high"]
+    reason: str
+    assignee: Literal["demo_agent"] | None
+    handoff: Handoff
+    resolution: str | None
+    feedback: Literal["helpful", "unhelpful"] | None
+    created_at: datetime
+    updated_at: datetime
+    resolved_at: datetime | None
+    history: list[TicketAudit] = Field(default_factory=list)
+    simulated: Literal[True] = True
+
+
+class TicketNote(Model):
+    id: UUID
+    text: str
+    created_at: datetime
+
+
+class AgentTicket(Ticket):
+    internal_notes: list[TicketNote] = Field(default_factory=list)
+
+
+class RequestHandoff(Mutation):
+    issue: str = Field(min_length=1, max_length=500)
+
+
+class AgentAccessRequest(Mutation):
+    accept_simulated_role: Literal[True]
+
+
+class AgentAccess(Model):
+    session_id: UUID
+    role: Literal["demo_agent"] = "demo_agent"
+    expires_at: datetime
+
+
+class TicketCommand(Mutation):
+    expected_ticket_version: int = Field(ge=1)
+    action: Literal[
+        "assign",
+        "takeover",
+        "return_ai",
+        "resolve",
+        "reopen",
+        "priority",
+        "note",
+        "reply",
+        "message",
+        "feedback",
+    ]
+    text: str | None = Field(default=None, min_length=1, max_length=4000)
+    priority: Literal["low", "normal", "high"] | None = None
+    feedback: Literal["helpful", "unhelpful"] | None = None
+
+
 class Session(Model):
+    control_mode: Literal["ai", "human"] = "ai"
+    ticket: Ticket | None = None
     verified: bool = False
     proposal: Proposal | None = None
     actions: list[dict] = Field(default_factory=list)
@@ -148,11 +234,19 @@ class Session(Model):
 
 
 class Capabilities(Model):
+    recorded_traces: bool = True
+    human_handoff: bool = True
     persistence: bool = True
     assistant: bool = True
     failure_controls: bool = False
     voice: bool = False
     speech_engine: str | None = None
+
+
+class AgentWorkspace(Model):
+    session: Session
+    tickets: list[AgentTicket]
+    access: AgentAccess
 
 
 class Trace(Model):
@@ -174,6 +268,7 @@ class Trace(Model):
 
 
 class EventEnvelope(Model):
+    trace: TraceStamp | None = None
     schemaVersion: Literal[1] = 1
     sessionId: UUID
     runId: UUID

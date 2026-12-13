@@ -1,0 +1,1 @@
+47 browser assertions passed; 8 responsive/theme screenshots; zero API calls.

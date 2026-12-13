@@ -290,6 +290,7 @@ class Workflow:
             if (
                 not s
                 or not r
+                or s["control_mode"] != "ai"
                 or r["status"] != "running"
                 or s["generation"] != r["generation"]
                 or s["version"] != r["version"]
@@ -592,6 +593,7 @@ def confirm(engine, session_id, owner, body):
         ).fetchone()
         if (
             proposal["status"] != "pending"
+            or s["control_mode"] != "ai"
             or proposal["expires_at"] <= datetime.now(timezone.utc)
             or not origin
             or origin["status"] != "completed"
@@ -632,6 +634,7 @@ def confirm(engine, session_id, owner, body):
                 s["mode"],
             ),
         ).fetchone()
+        run["trace_execution_mode"] = engine.trace_execution_mode
         event(db, run, "run.started", {"detail": None})
         event(
             db,

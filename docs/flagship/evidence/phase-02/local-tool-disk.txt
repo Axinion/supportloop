@@ -1,0 +1,3 @@
+338100	.local/postgres
+69276	.local/speech
+181260	.local/toolchain

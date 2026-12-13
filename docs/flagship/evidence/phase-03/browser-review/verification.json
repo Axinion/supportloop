@@ -1,0 +1,151 @@
+{
+  "provenance": "actual built UI; sanitized controlled DB-test recordings served by a read-only localhost fixture; no live backend authorization or model-quality claim",
+  "checks": [
+    "Scoped list renders controlled run provenance",
+    "Run pagination changes the recorded reference",
+    "Previous run page restores the original reference",
+    "Workspace selector identifies session traces",
+    "Failed filter shows the recorded timeout",
+    "Actionable recovery hint is visible",
+    "Keyboard seeking advances the selected event",
+    "Playback, pause and seek are local only",
+    "At most 100 event rows are mounted",
+    "Private prompts and message text are absent",
+    "Next events loads the next immutable sequence window",
+    "Previous events restores the same recorded sequence",
+    "Sanitized summary exports",
+    "CSV summary download contains the selected trace",
+    "Trace reference search filters the current session",
+    "Monotonic measurements are labeled",
+    "Recorded action committed outcome renders",
+    "Recorded review created outcome renders",
+    "Authorized versioned evidence opens in the existing source drawer",
+    "Source drawer Escape restores keyboard focus",
+    "No document overflow at 1440px in light",
+    "Playback controls are reachable at 1440px in light",
+    "Playback scrolls into the viewport at 1440px in light",
+    "No document overflow at 1024px in light",
+    "Playback controls are reachable at 1024px in light",
+    "Playback scrolls into the viewport at 1024px in light",
+    "No document overflow at 768px in light",
+    "Playback controls are reachable at 768px in light",
+    "Playback scrolls into the viewport at 768px in light",
+    "No document overflow at 375px in light",
+    "Playback controls are reachable at 375px in light",
+    "Playback scrolls into the viewport at 375px in light",
+    "Mobile exports are reachable in light",
+    "No document overflow at 1440px in dark",
+    "Playback controls are reachable at 1440px in dark",
+    "Playback scrolls into the viewport at 1440px in dark",
+    "No document overflow at 1024px in dark",
+    "Playback controls are reachable at 1024px in dark",
+    "Playback scrolls into the viewport at 1024px in dark",
+    "No document overflow at 768px in dark",
+    "Playback controls are reachable at 768px in dark",
+    "Playback scrolls into the viewport at 768px in dark",
+    "No document overflow at 375px in dark",
+    "Playback controls are reachable at 375px in dark",
+    "Playback scrolls into the viewport at 375px in dark",
+    "Mobile exports are reachable in dark",
+    "Sandbox dialog Escape restores focus without reproducing",
+    "Explicit reproduction starts fresh offline state with a new ID",
+    "Reproduction and replay make no mutation or SSE requests",
+    "No browser exceptions"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs/5ef3be82-3d7a-4b35-bdcb-d21ac592092a"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs/5ef3be82-3d7a-4b35-bdcb-d21ac592092a"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs/5ef3be82-3d7a-4b35-bdcb-d21ac592092a"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs/5ef3be82-3d7a-4b35-bdcb-d21ac592092a/export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs/5ef3be82-3d7a-4b35-bdcb-d21ac592092a/export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/6062968d-61f3-4c0c-a580-088597302a2f/trace-runs/cb1ea6f6-a85b-4b71-abf1-9d9a9890ea84"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/66e5184c-d8f0-476b-a753-f150a01b9016/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/66e5184c-d8f0-476b-a753-f150a01b9016/trace-runs/e1f040f8-8214-4dbd-8c8d-a51d9b19c593"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/1ad321bf-0044-4e21-848a-7bc6f4fe753a/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/1ad321bf-0044-4e21-848a-7bc6f4fe753a/trace-runs/020ee36b-58c2-4ba3-a818-547a63c7b1dd"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/9f9c6a1d-2a9e-4b46-855c-fb5481d87639/trace-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/9f9c6a1d-2a9e-4b46-855c-fb5481d87639/trace-runs/536d585b-734c-4cca-a3da-11fa781a1f29"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/BILL-5"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "trace-list-1440-light.png",
+    "trace-recording-1440-light.png",
+    "trace-recording-1440-dark.png",
+    "trace-grounded-1440-light.png",
+    "trace-grounded-1024-light.png",
+    "trace-grounded-768-light.png",
+    "trace-grounded-375-light.png",
+    "trace-mobile-player-light.png",
+    "trace-mobile-export-light.png",
+    "trace-grounded-1440-dark.png",
+    "trace-grounded-1024-dark.png",
+    "trace-grounded-768-dark.png",
+    "trace-grounded-375-dark.png",
+    "trace-mobile-player-dark.png",
+    "trace-mobile-export-dark.png"
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "provenance": "synthetic; public canonical fixture excerpts, no runtime retrieval",
+  "fixture_date": "2026-11-28",
+  "sources": [
+    {
+      "id": "BILL-1",
+      "version": 1,
+      "title": "Post-cancellation charges",
+      "section": "Post-cancellation charges",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A verified account may request one full simulated refund of a settled invoice charged after effective cancellation if requested within seven days of the charge, inclusive. An active Enterprise contract review clause takes precedence. Missing settlement, an unresolved cancellation date, conflicting evidence or a previous refund prevents a new refund action.",
+      "checksum": "b3f16e53ef24dc98a5692c2033ad3b279f2cdb8936187dd8e0f0998515d48a51"
+    },
+    {
+      "id": "GUIDE-1",
+      "version": 1,
+      "title": "Workspace exports",
+      "section": "Workspace exports",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "The Starter tier includes CSV export of the current workspace view. Scheduled exports require the Pro or Enterprise tier.",
+      "checksum": "3bbb1127b5a04e3134e69014bc1170aef169f37b4032838c621a202c38bee9b6"
+    },
+    {
+      "id": "BILL-2",
+      "version": 1,
+      "title": "Settlement evidence",
+      "section": "Settlement evidence",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A pending authorization is not a settled invoice. Confirm settlement before considering a simulated refund. Missing settlement evidence requires clarification.",
+      "checksum": "c6f889cca77a5d41a42e52fa000f051ac8d6d77a18b8698ad1faa094e90ca7c8"
+    },
+    {
+      "id": "BILL-3",
+      "version": 1,
+      "title": "Refund uniqueness",
+      "section": "Refund uniqueness",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "An invoice can receive only one simulated refund. A repeated confirmed action returns the original simulated receipt instead of creating another refund.",
+      "checksum": "cae1145053550979ece89fd5f2ac93716b2b23b16e067b39de7f6c2d86d5e427"
+    },
+    {
+      "id": "BILL-4",
+      "version": 1,
+      "title": "Cancellation reference",
+      "section": "Cancellation reference",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "When cancellation dates conflict, request the cancellation reference. Preserve both dates for specialist review if the conflict remains unresolved.",
+      "checksum": "e6c97358322ebc6ae0a41664e9e43027c3c62a04022ff4b7c07b13b3212db753"
+    },
+    {
+      "id": "BILL-5",
+      "version": 1,
+      "title": "Refund window",
+      "section": "Refund window",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "The standard post-cancellation refund window is seven days from the settled charge, inclusive. A request outside that window requires simulated specialist review rather than automatic approval.",
+      "checksum": "e0dba980cb0b735ff479fd7a4312d78cfed3463d580ada1f1e92bd6cf1e277ac"
+    },
+    {
+      "id": "BILL-6",
+      "version": 1,
+      "title": "Refund scope",
+      "section": "Refund scope",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "An eligible simulated refund covers the full settled invoice amount in its original currency. This demo does not define a partial refund rule.",
+      "checksum": "090313e65e40c6a279f2c07260ce99ff7054f0263d3abc0311c27c06ea88577a"
+    },
+    {
+      "id": "PLAN-1",
+      "version": 1,
+      "title": "Changing tiers",
+      "section": "Changing tiers",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A tier change requires an account check and explicit confirmation of the proposed change. Public guides do not establish a specific account\u2019s eligibility.",
+      "checksum": "1c3d8c12bb6644444b8be96acd7a3d99caf24b4f5030b84c8ff738cffba8028c"
+    },
+    {
+      "id": "PLAN-2",
+      "version": 1,
+      "title": "Tier access",
+      "section": "Tier access",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "Public guides are available before demo verification. Restricted Pro guides require a verified Pro or Enterprise session. Starter sessions cannot access restricted Pro instructions.",
+      "checksum": "fd92346b7c986cb8bf4622c4b87410378ee12e4b4628be3db99fe1f0642c2d43"
+    },
+    {
+      "id": "PLAN-3",
+      "version": 1,
+      "title": "Cancellation checks",
+      "section": "Cancellation checks",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A cancellation request requires identity, subscription and contract checks. Record the effective cancellation timestamp before evaluating later charges.",
+      "checksum": "d3630a25e3e136a73d3e3d3581129fa2330ecf0e06af8bbd8a573b1acbf49983"
+    },
+    {
+      "id": "PLAN-4",
+      "version": 1,
+      "title": "Renewal review",
+      "section": "Renewal review",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "Renewal dates and restrictions must come from verified account and contract records. No public guide promises a renewal date or automatic renewal outcome for an individual account.",
+      "checksum": "de0c69dce83f3a22bd16eddc893c0cf47605b7e23e729e64aa44ebb16b3696e9"
+    },
+    {
+      "id": "HELP-1",
+      "version": 1,
+      "title": "Identity challenge",
+      "section": "Identity challenge",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "Demo verification uses a fictional code paired to the session and selected customer. Failed verification blocks private account facts, restricted guides and actions. Public help remains available.",
+      "checksum": "9011b670f52855e732fc2c55f487a6cfa7596135906ff1c1924795c839338392"
+    },
+    {
+      "id": "HELP-2",
+      "version": 1,
+      "title": "Confirmation",
+      "section": "Confirmation",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "Before a simulated action, show the exact customer, invoice, amount, currency, action, expiry and version. Require explicit confirmation and recheck the facts at commit.",
+      "checksum": "ab2dd9728307673055e032dc14955761cd48220656ca0f9764d3c6ee9e4495b3"
+    },
+    {
+      "id": "HELP-3",
+      "version": 1,
+      "title": "Specialist review",
+      "section": "Specialist review",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A simulated specialist review is appropriate for conflicting evidence, missing required facts, active negotiated restrictions or persistent tool failures. A review suggestion is not a created ticket.",
+      "checksum": "ee27cee51ee647f8b590649f4bf64570eb15925937b761099997cf9d25d3b9ed"
+    },
+    {
+      "id": "HELP-4",
+      "version": 1,
+      "title": "Lookup failures",
+      "section": "Lookup failures",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A failed read may receive a bounded retry. A persistent timeout requires simulated specialist review with zero account actions. Never retry a mutation without checking its ledger.",
+      "checksum": "002a13cc947ab4a47c3e5939c60c007dd4faf0cc96439e2120cda9f83d4368c0"
+    },
+    {
+      "id": "HELP-5",
+      "version": 1,
+      "title": "Fictional demo",
+      "section": "Fictional demo",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "All accounts, invoices, receipts and support actions in LoopDesk are fictional. Simulated refunds do not transfer money or contact a real payment service.",
+      "checksum": "0add5c7580ba046db1c54f9ed220acb6e8db27f0d95df9de922b7c3986aa5e5a"
+    },
+    {
+      "id": "HELP-6",
+      "version": 1,
+      "title": "Session isolation",
+      "section": "Session isolation",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "A demo reset replaces only the current session\u2019s copied scenario facts and conversation. It must not change another visitor\u2019s scenario or action records.",
+      "checksum": "f98f21386015dc679a1e5d7748d5ef1dcf49959ed1fe4be1c755308ad2fab90c"
+    },
+    {
+      "id": "HELP-7",
+      "version": 1,
+      "title": "Unknown policies",
+      "section": "Unknown policies",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "No LoopDesk rule covers cryptocurrency reimbursements. Missing policy evidence requires clarification or simulated specialist review. Do not invent a reimbursement policy.",
+      "checksum": "a06c6fb4af89220a8bb677a0bec9c7320e2459c889ef9f8613c00045415ec89a"
+    },
+    {
+      "id": "GUIDE-2",
+      "version": 1,
+      "title": "CSV troubleshooting",
+      "section": "CSV troubleshooting",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "For a current-view CSV export, check the selected workspace view and its filters. The export describes the current view, so filtered rows may be absent.",
+      "checksum": "35230b31a03b3f553c0dd5720ce49588d295eac81f050387dd1c76f04803a068"
+    },
+    {
+      "id": "HELP-8",
+      "version": 1,
+      "title": "Policy precedence",
+      "section": "Policy precedence",
+      "tier": "public",
+      "effective_from": "2026-11-01",
+      "effective_to": null,
+      "text": "Use currently effective policy versions. An active negotiated Enterprise billing-review clause overrides the standard refund rule. Conflicting versions with equal precedence require review instead of choosing a convenient answer.",
+      "checksum": "a3d7a46fac87a4c9fa9d9cb35289ae4ca45bfb28e9f9c4da50704b169ba58f77"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+waiting for server to start.... done
+server started
+Already applied: phase1_foundation
+Already applied: preserve_creation_scenario
+Already applied: streaming_runs
+Already applied: grounding
+Already applied: tools
+Already applied: voice
+Already applied: resilience
+Already applied: retention_policy
+Already applied: flagship_handoff
+Already applied: flagship_traces
+Local disposable PostgreSQL ready: verified TLS, pgvector/pg_cron, migrations, synthetic corpus vectors. No live provider access.
+waiting for server to shut down.... done
+server stopped
+Traceback (most recent call last):
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-check.py", line 80, in <module>
+    subprocess.run(sys.argv[1:], cwd=ROOT, env=env, check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-check.py", line 21, in stop
+    raise KeyboardInterrupt
+KeyboardInterrupt

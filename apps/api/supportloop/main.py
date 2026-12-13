@@ -5,10 +5,11 @@ import secrets
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone, timedelta
 from uuid import UUID, uuid4
+from typing import Literal
 
 import psycopg
 from pydantic import TypeAdapter
-from fastapi import WebSocket, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import WebSocket, Depends, FastAPI, HTTPException, Request, Response, Query
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg.types.json import Jsonb
@@ -30,6 +31,7 @@ from .sessions import (
     updated,
 )
 from .runs import RunEngine, cancel_active, view
+from .trace_models import TracePage, TraceRecording
 from .models import (
     Capabilities,
     CreateSession,
@@ -47,6 +49,12 @@ from .models import (
     ConfirmAction,
     ChallengeCard,
     ReferenceStatus,
+    Ticket,
+    RequestHandoff,
+    AgentAccess,
+    AgentAccessRequest,
+    AgentWorkspace,
+    TicketCommand,
 )
 
 
@@ -200,6 +208,8 @@ def create_app(provider=None):
             db.execute(
                 "SELECT reserved_requests FROM supportloop.provider_budget LIMIT 0"
             )
+            db.execute("SELECT id FROM supportloop.tickets LIMIT 0")
+            db.execute("SELECT trace_clock FROM supportloop.runs LIMIT 0")
         return {"status": "ready"}
 
     @app.get("/api/capabilities", response_model=Capabilities)
@@ -374,9 +384,13 @@ def create_app(provider=None):
                 ),
             )
             db.execute(
-                """UPDATE supportloop.sessions SET scenario_id=%s,mode='chat',generation=generation+1,voice_epoch=gen_random_uuid()
+                """UPDATE supportloop.sessions SET scenario_id=%s,mode='chat',control_mode='ai',generation=generation+1,voice_epoch=gen_random_uuid()
                    WHERE id=%s""",
                 (body.scenario_id, session_id),
+            )
+            db.execute(
+                "DELETE FROM supportloop.agent_access WHERE session_id=%s",
+                (session_id,),
             )
             row = updated(db, session_id)
             record(db, session_id, body, "reset", {"generation": row["generation"]})
@@ -448,6 +462,58 @@ def create_app(provider=None):
                 prompt=prompt[1:] if snapshot else prompt,
                 system_prompt=snapshot["parts"][0]["text"] if snapshot else None,
             )
+
+    @app.get("/api/sessions/{session_id}/trace-runs", response_model=TracePage)
+    def trace_page(
+        session_id: UUID,
+        request: Request,
+        limit: int = Query(20, ge=1, le=50),
+        cursor: UUID | None = None,
+        status: Literal["pending", "running", "completed", "failed", "cancelled"]
+        | None = None,
+        q: str = Query("", max_length=64),
+        owner=Depends(credential),
+    ):
+        from .trace_read import page
+
+        with request.app.state.pool.connection() as db:
+            return page(db, session_id, owner, limit, cursor, status, q)
+
+    @app.get(
+        "/api/sessions/{session_id}/trace-runs/{run_id}", response_model=TraceRecording
+    )
+    def trace_recording(
+        session_id: UUID,
+        run_id: UUID,
+        request: Request,
+        after: int = Query(0, ge=0),
+        limit: int = Query(100, ge=1, le=100),
+        owner=Depends(credential),
+    ):
+        from .trace_read import recording
+
+        with request.app.state.pool.connection() as db:
+            return recording(db, session_id, owner, run_id, after, limit)
+
+    @app.get("/api/sessions/{session_id}/trace-runs/{run_id}/export")
+    def trace_export(
+        session_id: UUID,
+        run_id: UUID,
+        request: Request,
+        format: Literal["json", "csv"] = "json",
+        owner=Depends(credential),
+    ):
+        from .trace_read import export_summary
+
+        with request.app.state.pool.connection() as db:
+            body = export_summary(db, session_id, owner, run_id, format)
+        return Response(
+            content=body,
+            media_type="application/json" if format == "json" else "text/csv",
+            headers={
+                "Content-Disposition": f'attachment; filename="supportloop-trace-{run_id}.{format}"'
+            },
+        )
 
     @app.post("/api/sessions/{session_id}/runs")
     def start_run(
@@ -630,6 +696,128 @@ def create_app(provider=None):
             )
             return
         await app.state.voice.connect(websocket, session_id, origin, production)
+
+    @app.get("/api/sessions/{session_id}/ticket", response_model=Ticket | None)
+    def customer_ticket(session_id: UUID, request: Request, owner=Depends(credential)):
+        from .tickets import public_ticket
+
+        with request.app.state.pool.connection() as db:
+            session = owned(db, session_id, owner)
+            return public_ticket(db, session)
+
+    @app.post("/api/sessions/{session_id}/handoff", response_model=Session)
+    def handoff(
+        session_id: UUID,
+        body: RequestHandoff,
+        request: Request,
+        owner=Depends(credential),
+    ):
+        from .tickets import request_handoff
+
+        with request.app.state.pool.connection() as db:
+            row = request_handoff(db, session_id, owner, body)
+            return state(db, row)
+
+    @app.post("/api/sessions/{session_id}/agent-access", response_model=AgentAccess)
+    def agent_access(
+        session_id: UUID,
+        body: AgentAccessRequest,
+        request: Request,
+        response: Response,
+        owner=Depends(credential),
+    ):
+        from .tickets import AGENT_COOKIE, grant
+
+        with request.app.state.pool.connection() as db:
+            token, session = grant(db, session_id, owner, body)
+            result = AgentAccess(
+                session_id=session_id, expires_at=session["expires_at"]
+            )
+        response.set_cookie(
+            AGENT_COOKIE,
+            token,
+            max_age=max(
+                0,
+                min(
+                    COOKIE_SECONDS,
+                    int(
+                        (result.expires_at - datetime.now(timezone.utc)).total_seconds()
+                    ),
+                ),
+            ),
+            httponly=True,
+            secure=production,
+            samesite="lax",
+            path="/api/",
+        )
+        return result
+
+    def agent_state(db, session):
+        from .tickets import current_ticket, view
+
+        ticket = view(db, current_ticket(db, session), agent=True)
+        return AgentWorkspace(
+            session=state(db, session),
+            tickets=[ticket] if ticket else [],
+            access=AgentAccess(
+                session_id=session["id"], expires_at=session["expires_at"]
+            ),
+        )
+
+    @app.get("/api/agent/sessions/{session_id}", response_model=AgentWorkspace)
+    def agent_workspace(session_id: UUID, request: Request, owner=Depends(credential)):
+        from .tickets import AGENT_COOKIE, require_agent
+
+        with request.app.state.pool.connection() as db:
+            session = require_agent(
+                db, session_id, owner, request.cookies.get(AGENT_COOKIE, "")
+            )
+            return agent_state(db, session)
+
+    @app.post(
+        "/api/agent/sessions/{session_id}/tickets/{ticket_id}/commands",
+        response_model=AgentWorkspace,
+    )
+    def agent_command(
+        session_id: UUID,
+        ticket_id: UUID,
+        body: TicketCommand,
+        request: Request,
+        owner=Depends(credential),
+    ):
+        from .tickets import AGENT_COOKIE, require_agent, current_ticket, command
+
+        with request.app.state.pool.connection() as db:
+            session = require_agent(
+                db, session_id, owner, request.cookies.get(AGENT_COOKIE, ""), lock=True
+            )
+            ticket = current_ticket(db, session, lock=True)
+            if not ticket or ticket["id"] != ticket_id:
+                raise HTTPException(404, "Case unavailable in this sandbox.")
+            cancelled = command(db, session, ticket, body, agent=True)
+            result = agent_state(db, owned(db, session_id, owner))
+        if cancelled:
+            request.app.state.engine.signal_cancel(cancelled)
+        if body.action in ("takeover", "return_ai", "resolve"):
+            request.app.state.voice.invalidate(session_id)
+        return result
+
+    @app.post("/api/sessions/{session_id}/ticket/commands", response_model=Session)
+    def customer_ticket_command(
+        session_id: UUID,
+        body: TicketCommand,
+        request: Request,
+        owner=Depends(credential),
+    ):
+        from .tickets import current_ticket, command
+
+        with request.app.state.pool.connection() as db:
+            session = owned(db, session_id, owner, lock=True)
+            ticket = current_ticket(db, session, lock=True)
+            if not ticket:
+                raise HTTPException(404, "Case unavailable.")
+            command(db, session, ticket, body)
+            return state(db, owned(db, session_id, owner))
 
     @app.get("/api/sources/{source_id}")
     def source(

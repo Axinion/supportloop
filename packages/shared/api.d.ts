@@ -174,6 +174,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/sessions/{session_id}/trace-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trace Page */
+        get: operations["trace_page_api_sessions__session_id__trace_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessions/{session_id}/trace-runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trace Recording */
+        get: operations["trace_recording_api_sessions__session_id__trace_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessions/{session_id}/trace-runs/{run_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trace Export */
+        get: operations["trace_export_api_sessions__session_id__trace_runs__run_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/sessions/{session_id}/runs": {
         parameters: {
             query?: never;
@@ -344,6 +395,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/sessions/{session_id}/ticket": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Customer Ticket */
+        get: operations["customer_ticket_api_sessions__session_id__ticket_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessions/{session_id}/handoff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Handoff */
+        post: operations["handoff_api_sessions__session_id__handoff_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessions/{session_id}/agent-access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Agent Access */
+        post: operations["agent_access_api_sessions__session_id__agent_access_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Agent Workspace */
+        get: operations["agent_workspace_api_agent_sessions__session_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/agent/sessions/{session_id}/tickets/{ticket_id}/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Agent Command */
+        post: operations["agent_command_api_agent_sessions__session_id__tickets__ticket_id__commands_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sessions/{session_id}/ticket/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Customer Ticket Command */
+        post: operations["customer_ticket_command_api_sessions__session_id__ticket_commands_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/sources/{source_id}": {
         parameters: {
             query?: never;
@@ -365,8 +518,117 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AgentAccess */
+        AgentAccess: {
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Role
+             * @default demo_agent
+             * @constant
+             */
+            role: "demo_agent";
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
+        /** AgentAccessRequest */
+        AgentAccessRequest: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Expected Version */
+            expected_version: number;
+            /**
+             * Accept Simulated Role
+             * @constant
+             */
+            accept_simulated_role: true;
+        };
+        /** AgentTicket */
+        AgentTicket: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /** Generation */
+            generation: number;
+            /** Version */
+            version: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "queued" | "assigned" | "in_progress" | "resolved" | "reopened";
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "low" | "normal" | "high";
+            /** Reason */
+            reason: string;
+            /** Assignee */
+            assignee: "demo_agent" | null;
+            handoff: components["schemas"]["Handoff"];
+            /** Resolution */
+            resolution: string | null;
+            /** Feedback */
+            feedback: ("helpful" | "unhelpful") | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** History */
+            history?: components["schemas"]["TicketAudit"][];
+            /**
+             * Simulated
+             * @default true
+             * @constant
+             */
+            simulated: true;
+            /** Internal Notes */
+            internal_notes?: components["schemas"]["TicketNote"][];
+        };
+        /** AgentWorkspace */
+        AgentWorkspace: {
+            session: components["schemas"]["Session"];
+            /** Tickets */
+            tickets: components["schemas"]["AgentTicket"][];
+            access: components["schemas"]["AgentAccess"];
+        };
         /** Capabilities */
         Capabilities: {
+            /**
+             * Recorded Traces
+             * @default true
+             */
+            recorded_traces: boolean;
+            /**
+             * Human Handoff
+             * @default true
+             */
+            human_handoff: boolean;
             /**
              * Persistence
              * @default true
@@ -457,8 +719,31 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** Handoff */
+        Handoff: {
+            /** Issue */
+            issue: string;
+            /** Verified */
+            verified: boolean;
+            /** Evidence Ids */
+            evidence_ids: string[];
+            /** Attempted Steps */
+            attempted_steps: string[];
+            /** Unresolved Questions */
+            unresolved_questions: string[];
+            /** Reason */
+            reason: string;
+            /**
+             * Provenance
+             * @default synthetic_demo
+             * @constant
+             */
+            provenance: "synthetic_demo";
+        };
         /** Message */
         Message: {
+            /** Author Kind */
+            author_kind?: ("customer" | "ai" | "human") | null;
             /** Citations */
             citations?: components["schemas"]["Citation"][];
             /** Run Id */
@@ -535,6 +820,27 @@ export interface components {
             /** Generation */
             generation: number;
         };
+        /** RecordedEvent */
+        RecordedEvent: {
+            /** Sequence */
+            sequence: number;
+            /**
+             * Timestamp
+             * Format: date-time
+             */
+            timestamp: string;
+            /** Type */
+            type: string;
+            /** Label */
+            label: string;
+            trace: components["schemas"]["TraceStamp"] | null;
+            /** Tool */
+            tool?: string | null;
+            /** Attempt */
+            attempt?: number | null;
+            /** Source Ids */
+            source_ids?: string[];
+        };
         /** ReferenceStatus */
         ReferenceStatus: {
             /**
@@ -549,6 +855,18 @@ export interface components {
              * @constant
              */
             unresolved: true;
+        };
+        /** RequestHandoff */
+        RequestHandoff: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Expected Version */
+            expected_version: number;
+            /** Issue */
+            issue: string;
         };
         /** ResetSession */
         ResetSession: {
@@ -679,6 +997,13 @@ export interface components {
         /** Session */
         Session: {
             /**
+             * Control Mode
+             * @default ai
+             * @enum {string}
+             */
+            control_mode: "ai" | "human";
+            ticket?: components["schemas"]["Ticket"] | null;
+            /**
              * Verified
              * @default false
              */
@@ -737,6 +1062,15 @@ export interface components {
              */
             mode: "chat" | "voice";
         };
+        /** SourceRef */
+        SourceRef: {
+            /** Id */
+            id: string;
+            /** Version */
+            version: number;
+            /** Checksum */
+            checksum: string;
+        };
         /** StartRun */
         StartRun: {
             /**
@@ -758,6 +1092,121 @@ export interface components {
             tool_failure?: ("persistent_timeout" | "rate_limit") | null;
             /** Failure Mode */
             failure_mode?: ("timeout" | "rate_limit") | null;
+        };
+        /** Ticket */
+        Ticket: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /** Generation */
+            generation: number;
+            /** Version */
+            version: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "queued" | "assigned" | "in_progress" | "resolved" | "reopened";
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "low" | "normal" | "high";
+            /** Reason */
+            reason: string;
+            /** Assignee */
+            assignee: "demo_agent" | null;
+            handoff: components["schemas"]["Handoff"];
+            /** Resolution */
+            resolution: string | null;
+            /** Feedback */
+            feedback: ("helpful" | "unhelpful") | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Resolved At */
+            resolved_at: string | null;
+            /** History */
+            history?: components["schemas"]["TicketAudit"][];
+            /**
+             * Simulated
+             * @default true
+             * @constant
+             */
+            simulated: true;
+        };
+        /** TicketAudit */
+        TicketAudit: {
+            /** Sequence */
+            sequence: number;
+            /** Version */
+            version: number;
+            /** Kind */
+            kind: string;
+            /**
+             * Actor
+             * @enum {string}
+             */
+            actor: "customer" | "demo_agent" | "system";
+            /** Detail */
+            detail: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** TicketCommand */
+        TicketCommand: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Expected Version */
+            expected_version: number;
+            /** Expected Ticket Version */
+            expected_ticket_version: number;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "assign" | "takeover" | "return_ai" | "resolve" | "reopen" | "priority" | "note" | "reply" | "message" | "feedback";
+            /** Text */
+            text?: string | null;
+            /** Priority */
+            priority?: ("low" | "normal" | "high") | null;
+            /** Feedback */
+            feedback?: ("helpful" | "unhelpful") | null;
+        };
+        /** TicketNote */
+        TicketNote: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Text */
+            text: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** Trace */
         Trace: {
@@ -806,6 +1255,202 @@ export interface components {
              */
             rate_date: string;
         };
+        /** TracePage */
+        TracePage: {
+            /** Items */
+            items: components["schemas"]["TraceSummary"][];
+            /** Next Cursor */
+            next_cursor: string | null;
+            stats: components["schemas"]["TraceStats"];
+        };
+        /** TraceRecording */
+        TraceRecording: {
+            /**
+             * Schema Version
+             * @default 1
+             * @constant
+             */
+            schema_version: 1;
+            /**
+             * Provenance
+             * @default read_only_recording
+             * @constant
+             */
+            provenance: "read_only_recording";
+            summary: components["schemas"]["TraceSummary"];
+            /** Events */
+            events: components["schemas"]["RecordedEvent"][];
+            /** Next After */
+            next_after: number | null;
+            /** Snapshot Sequence */
+            snapshot_sequence: number;
+            /**
+             * Safety
+             * @default GET-only execution metadata. Message text, prompts, private notes and credentials are excluded. No provider or tool executes.
+             */
+            safety: string;
+        };
+        /** TraceStamp */
+        TraceStamp: {
+            /**
+             * Schema Version
+             * @default 1
+             * @constant
+             */
+            schema_version: 1;
+            /**
+             * Trace Id
+             * Format: uuid
+             */
+            trace_id: string;
+            /**
+             * Span Id
+             * Format: uuid
+             */
+            span_id: string;
+            /** Parent Span Id */
+            parent_span_id: string | null;
+            /**
+             * Elapsed Ms
+             * @default null
+             */
+            elapsed_ms: number | null;
+            /**
+             * Duration Ms
+             * @default null
+             */
+            duration_ms: number | null;
+            /**
+             * Timing Source
+             * @enum {string}
+             */
+            timing_source: "monotonic" | "unavailable";
+            /**
+             * Execution Mode
+             * @enum {string}
+             */
+            execution_mode: "runtime" | "controlled_test" | "historical";
+            /**
+             * Decision
+             * @default null
+             */
+            decision: string | null;
+            /** Source Ids */
+            source_ids?: string[];
+            /**
+             * Authorization
+             * @default owner_scoped
+             * @enum {string}
+             */
+            authorization: "owner_scoped" | "canonical_sources_checked" | "exact_confirmation_checked";
+            /**
+             * Provider Status
+             * @default not_recorded
+             * @enum {string}
+             */
+            provider_status: "not_recorded" | "not_used" | "completed" | "failed" | "cancelled";
+        };
+        /** TraceStats */
+        TraceStats: {
+            /** Sample Size */
+            sample_size: number;
+            /** Measured Count */
+            measured_count: number;
+            /** Completed */
+            completed: number;
+            /** Failed */
+            failed: number;
+            /** Cancelled */
+            cancelled: number;
+            /** Active */
+            active: number;
+            /** P50 Ms */
+            p50_ms: number | null;
+            /** P95 Ms */
+            p95_ms: number | null;
+            /**
+             * Scope
+             * @default current session generation; selected filters; monotonic completed measurements
+             * @constant
+             */
+            scope: "current session generation; selected filters; monotonic completed measurements";
+        };
+        /** TraceSummary */
+        TraceSummary: {
+            /**
+             * Trace Id
+             * Format: uuid
+             */
+            trace_id: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /**
+             * Turn Id
+             * Format: uuid
+             */
+            turn_id: string;
+            /** Retry Of */
+            retry_of: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "running" | "completed" | "failed" | "cancelled";
+            /** Response Kind */
+            response_kind: string;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "chat" | "voice";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Completed At */
+            completed_at: string | null;
+            /**
+             * Execution Mode
+             * @enum {string}
+             */
+            execution_mode: "runtime" | "controlled_test" | "historical";
+            /** Duration Ms */
+            duration_ms: number | null;
+            /**
+             * Timing Source
+             * @enum {string}
+             */
+            timing_source: "monotonic" | "unavailable";
+            /** Legacy Wall Ms */
+            legacy_wall_ms: number | null;
+            /** Decision */
+            decision: string | null;
+            /** Error Class */
+            error_class: string | null;
+            /** Recovery Hint */
+            recovery_hint: string | null;
+            /** Last Sequence */
+            last_sequence: number;
+            /** Sources */
+            sources: components["schemas"]["SourceRef"][];
+            /**
+             * Usage Source
+             * @enum {string}
+             */
+            usage_source: "provider" | "unavailable";
+            /** Input Tokens */
+            input_tokens: number | null;
+            /** Output Tokens */
+            output_tokens: number | null;
+            /** Total Tokens */
+            total_tokens: number | null;
+            /** Paid Rate Estimate Usd */
+            paid_rate_estimate_usd: number | null;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -835,6 +1480,8 @@ export interface components {
         RunEvent: components["schemas"]["StepEvent"] | components["schemas"]["AnswerEvent"] | components["schemas"]["LifecycleEvent"] | components["schemas"]["UsageEvent"] | components["schemas"]["ToolEvent"];
         /** AnswerEvent */
         AnswerEvent: {
+            /** @default null */
+            trace: components["schemas"]["TraceStamp"] | null;
             /**
              * Schemaversion
              * @default 1
@@ -879,6 +1526,8 @@ export interface components {
         };
         /** LifecycleEvent */
         LifecycleEvent: {
+            /** @default null */
+            trace: components["schemas"]["TraceStamp"] | null;
             /**
              * Schemaversion
              * @default 1
@@ -924,6 +1573,8 @@ export interface components {
         };
         /** StepEvent */
         StepEvent: {
+            /** @default null */
+            trace: components["schemas"]["TraceStamp"] | null;
             /**
              * Schemaversion
              * @default 1
@@ -968,6 +1619,8 @@ export interface components {
         };
         /** ToolEvent */
         ToolEvent: {
+            /** @default null */
+            trace: components["schemas"]["TraceStamp"] | null;
             /**
              * Schemaversion
              * @default 1
@@ -1019,6 +1672,8 @@ export interface components {
         };
         /** UsageEvent */
         UsageEvent: {
+            /** @default null */
+            trace: components["schemas"]["TraceStamp"] | null;
             /**
              * Schemaversion
              * @default 1
@@ -1371,6 +2026,111 @@ export interface operations {
             };
         };
     };
+    trace_page_api_sessions__session_id__trace_runs_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string | null;
+                status?: ("pending" | "running" | "completed" | "failed" | "cancelled") | null;
+                q?: string;
+            };
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TracePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    trace_recording_api_sessions__session_id__trace_runs__run_id__get: {
+        parameters: {
+            query?: {
+                after?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                session_id: string;
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TraceRecording"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    trace_export_api_sessions__session_id__trace_runs__run_id__export_get: {
+        parameters: {
+            query?: {
+                format?: "json" | "csv";
+            };
+            header?: never;
+            path: {
+                session_id: string;
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     start_run_api_sessions__session_id__runs_post: {
         parameters: {
             query?: never;
@@ -1696,6 +2456,209 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    customer_ticket_api_sessions__session_id__ticket_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ticket"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    handoff_api_sessions__session_id__handoff_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RequestHandoff"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    agent_access_api_sessions__session_id__agent_access_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgentAccessRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentAccess"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    agent_workspace_api_agent_sessions__session_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentWorkspace"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    agent_command_api_agent_sessions__session_id__tickets__ticket_id__commands_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentWorkspace"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    customer_ticket_command_api_sessions__session_id__ticket_commands_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TicketCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

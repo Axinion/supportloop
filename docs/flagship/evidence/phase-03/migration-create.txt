@@ -1,0 +1,1 @@
+{"path":"/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/.local/phase02/authoring/supabase/migrations/20261210073916_flagship_traces.sql","message":"Migration created"}

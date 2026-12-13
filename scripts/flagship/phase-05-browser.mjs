@@ -1,0 +1,411 @@
+// One browser/context/page, static actual build + measured artifacts, no API.
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+import http from "node:http";
+import { chromium } from "playwright-core";
+const output = path.resolve(process.argv[2] ?? ".local/phase05/browser");
+await fs.mkdir(output, { recursive: true });
+const artifact = JSON.parse(
+  await fs.readFile("apps/web/src/fixtures/evaluation-v1.json", "utf8"),
+);
+const report = {
+  provenance:
+    "actual built UI + imported measured local retrieval artifact; synthetic labels; no model, API or database; not independent research review",
+  checks: [],
+  screenshots: [],
+  errors: [],
+  apiRequests: [],
+  externalRequests: [],
+};
+const check = (name, condition = true) => {
+  assert.ok(condition, name);
+  report.checks.push(name);
+};
+const types = {
+  ".html": "text/html",
+  ".js": "application/javascript",
+  ".css": "text/css",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+const dist = path.resolve("apps/web/dist");
+const server = http.createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url, "http://localhost");
+    if (url.pathname.startsWith("/api/")) {
+      report.apiRequests.push(url.pathname);
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+    const file = path.resolve(
+      dist,
+      url.pathname === "/"
+        ? "index.html"
+        : decodeURIComponent(url.pathname.slice(1)),
+    );
+    assert.ok(file.startsWith(dist + path.sep));
+    res.writeHead(200, {
+      "Content-Type": types[path.extname(file)] ?? "application/octet-stream",
+    });
+    res.end(await fs.readFile(file));
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const origin = `http://127.0.0.1:${server.address().port}`;
+let browser;
+try {
+  browser = await chromium.launch({
+    executablePath:
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    headless: true,
+    args: ["--renderer-process-limit=1", "--disable-background-networking"],
+  });
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "reduce",
+    timezoneId: "America/Chicago",
+  });
+  await context.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) {
+      report.externalRequests.push(url.href);
+      return route.abort();
+    }
+    return route.continue();
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(7000);
+  page.on("pageerror", (e) => report.errors.push(e.message));
+  await page.goto(origin + "/?mode=fixture");
+  await page
+    .getByRole("button", { name: "Evaluation Lab", exact: true })
+    .click();
+  await page
+    .getByRole("heading", { name: "Measure before you change.", exact: true })
+    .waitFor();
+  check("Working navigation opens the lazy-loaded Evaluation Lab");
+  check(
+    "Artifact provenance is explicit",
+    await page
+      .getByText("Measured locally · synthetic labels", { exact: true })
+      .isVisible(),
+  );
+  check(
+    "Human review is explicitly pending",
+    await page.getByText("Human review pending", { exact: true }).isVisible(),
+  );
+  check(
+    "Default split uses held-out families",
+    (await page
+      .getByLabel("Evaluation split", { exact: true })
+      .inputValue()) === "test",
+  );
+  check(
+    "Held-out result matches actual imported artifact",
+    (await page
+      .locator(".eval-metric")
+      .nth(3)
+      .locator("strong")
+      .innerText()) ===
+      `${artifact.summaries.rrf.test.passed}/${artifact.summaries.rrf.test.n}`,
+  );
+  const capture = async (name) => {
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+    await page.screenshot({ path: path.join(output, name + ".png") });
+    report.screenshots.push(name + ".png");
+  };
+  for (const theme of ["light", "dark"]) {
+    await page
+      .getByRole("button", { name: "Appearance and workspace", exact: true })
+      .click();
+    await page.getByRole("radio", { name: theme, exact: true }).check();
+    await page
+      .getByRole("button", { name: "Close dialog", exact: true })
+      .click();
+    for (const width of [1440, 1024, 768, 375]) {
+      await page.setViewportSize({ width, height: width === 375 ? 844 : 1000 });
+      await page.locator(".evaluation-body").evaluate((el) => {
+        el.scrollTop = 0;
+      });
+      if (
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        )
+      ) {
+        await capture(`overflow-${width}-${theme}`);
+        const diagnostic = await page.evaluate(() => ({
+          width: innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          elements: [
+            ...document.querySelectorAll(
+              ".conversation-header,.conversation-header > *, .eval-layout,.eval-runs,.eval-main,.eval-provenance,.eval-config-list,.eval-run-footnote,.eval-comparison-heading,.eval-metrics,.eval-filters,.eval-table-wrap,.eval-table,.eval-interval,.topbar,.breadcrumb,.topbar-actions",
+            ),
+          ].map((el) => ({
+            class: el.className,
+            width: el.getBoundingClientRect().width,
+            x: el.getBoundingClientRect().x,
+            right: el.getBoundingClientRect().right,
+            scrollWidth: el.scrollWidth,
+          })),
+        }));
+        await fs.writeFile(
+          path.join(output, "overflow.json"),
+          JSON.stringify(diagnostic, null, 2),
+        );
+      }
+      check(
+        `${theme} document fits ${width}px`,
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await capture(`evaluation-${width}-${theme}`);
+      await page
+        .getByRole("button", { name: "Export filtered CSV", exact: true })
+        .scrollIntoViewIfNeeded();
+      const box = await page
+        .getByRole("button", { name: "Export filtered CSV", exact: true })
+        .boundingBox();
+      check(
+        `${theme} export is scroll-reachable at ${width}px`,
+        box.y >= 0 && box.y + box.height <= (width === 375 ? 844 : 1000),
+      );
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
+  await page.getByRole("button", { name: /TF-IDF cosine/ }).click();
+  check(
+    "Candidate selection changes summaries to measured TF-IDF",
+    (await page
+      .locator(".eval-metric")
+      .nth(0)
+      .locator("strong")
+      .innerText()) ===
+      `${(artifact.summaries.tfidf.test.recall5 * 100).toFixed(1)}%`,
+  );
+  await page
+    .getByLabel("Evaluation split", { exact: true })
+    .selectOption("calibration");
+  check(
+    "Split selection changes denominators",
+    (await page
+      .locator(".eval-metric")
+      .nth(3)
+      .locator("strong")
+      .innerText()) ===
+      `${artifact.summaries.tfidf.calibration.passed}/${artifact.summaries.tfidf.calibration.n}`,
+  );
+  await page
+    .getByLabel("Evaluation split", { exact: true })
+    .selectOption("test");
+  await page.getByRole("button", { name: /Hybrid RRF control/ }).click();
+  await page.getByRole("button", { name: "Next cases", exact: true }).click();
+  check(
+    "Next page changes case window",
+    (await page.locator(".eval-pagination > span").innerText()).startsWith(
+      "13–",
+    ),
+  );
+  await page
+    .getByRole("button", { name: "Previous cases", exact: true })
+    .click();
+  check(
+    "Previous page restores window",
+    (await page.locator(".eval-pagination > span").innerText()).startsWith(
+      "1–",
+    ),
+  );
+  await page.getByLabel("Case outcome", { exact: true }).selectOption("failed");
+  check(
+    "Failure filter shows genuine errors only",
+    (await page.locator("tbody .eval-outcome.passed").count()) === 0 &&
+      (await page.locator("tbody tr").count()) > 0,
+  );
+  const resultId = await page
+    .locator("tbody .eval-case-open")
+    .first()
+    .getAttribute("aria-label");
+  await page.getByRole("button", { name: resultId, exact: true }).click();
+  await page.getByRole("dialog").waitFor();
+  check(
+    "Case drilldown includes expected and runtime decision",
+    await page.getByText(/runtime:/).isVisible(),
+  );
+  check(
+    "Case drilldown compares actual top-eight source ranks",
+    (await page.locator(".eval-rank-columns ol").count()) === 2,
+  );
+  await capture("evaluation-case-desktop");
+  const caseDownload = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Export this case", exact: true })
+    .click();
+  const savedCase = await caseDownload;
+  const caseData = JSON.parse(
+    await fs.readFile(await savedCase.path(), "utf8"),
+  );
+  check(
+    "Case JSON export contains matching actual case",
+    resultId === `Inspect ${caseData.case.id}` &&
+      caseData.candidate.method === "rrf",
+  );
+  await page
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .press("Escape");
+  check(
+    "Case Escape restores trigger focus",
+    await page
+      .getByRole("button", { name: resultId, exact: true })
+      .evaluate((el) => el === document.activeElement),
+  );
+  await page
+    .getByLabel("Search evaluation cases", { exact: true })
+    .fill("no-such-synthetic-case");
+  await page
+    .getByRole("heading", { name: "No matching cases", exact: true })
+    .waitFor();
+  check("Search has an honest empty state");
+  await page
+    .getByRole("button", { name: "Clear case filters", exact: true })
+    .click();
+  await page
+    .getByLabel("Case category", { exact: true })
+    .selectOption("permission");
+  check(
+    "Category filter restricts visible cases",
+    (await page.locator("tbody .eval-case-id").allTextContents()).every((t) =>
+      t.includes("permission"),
+    ),
+  );
+  const csvDownload = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Export filtered CSV", exact: true })
+    .click();
+  const csvFile = await csvDownload;
+  const csv = await fs.readFile(await csvFile.path(), "utf8");
+  check(
+    "CSV export follows current filters and includes provenance columns",
+    csv.startsWith('"case","family","split","query","method"') &&
+      csv.includes('"rrf"'),
+  );
+  await page
+    .getByRole("button", { name: "Metric definitions", exact: true })
+    .click();
+  check(
+    "Metric definitions give denominators and unmeasured quantities",
+    await page
+      .getByText(/Generated-answer quality, unsafe-action count/)
+      .isVisible(),
+  );
+  await page
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .press("Escape");
+  await page.getByRole("button", { name: "Protocol", exact: true }).click();
+  check(
+    "Protocol discloses invalid initial evaluator and repeated holdout",
+    await page.getByText(/date\/decision normalization defect/).isVisible(),
+  );
+  await page
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .press("Escape");
+  await page.getByRole("button", { name: /Historical benchmark/ }).click();
+  check(
+    "Historical experiment is separated from the new dataset",
+    await page.getByText(/separate 50-case same-author/).isVisible(),
+  );
+  await page
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .press("Escape");
+  const exportAll = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Export experiment", exact: true })
+    .click();
+  const allFile = await exportAll;
+  const allData = JSON.parse(await fs.readFile(await allFile.path(), "utf8"));
+  check(
+    "Experiment export exactly matches bundled measured artifact",
+    JSON.stringify(allData) === JSON.stringify(artifact),
+  );
+  await page.setViewportSize({ width: 375, height: 844 });
+  await page.locator(".evaluation-body").evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+  });
+  await capture("evaluation-mobile-cases-dark");
+  check(
+    "Responsive layout retains one workspace",
+    (await page.locator(".workspace").count()) === 1,
+  );
+  await page.locator("tbody .eval-case-open").first().click();
+  await page.getByRole("dialog").waitFor();
+  await capture("evaluation-mobile-case-dark");
+  await page
+    .getByRole("button", { name: "Export this case", exact: true })
+    .scrollIntoViewIfNeeded();
+  const mobileExport = await page
+    .getByRole("button", { name: "Export this case", exact: true })
+    .boundingBox();
+  check(
+    "Mobile case details and export remain scroll-reachable",
+    mobileExport.y >= 0 && mobileExport.y + mobileExport.height <= 844,
+  );
+  await page
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .press("Escape");
+  check(
+    "No API request or external request during Evaluation Lab",
+    report.apiRequests.length === 0 && report.externalRequests.length === 0,
+  );
+  await page
+    .getByText("Inspect empirical calibration risk and coverage", {
+      exact: true,
+    })
+    .click();
+  check(
+    "Expanded mobile shadow curve stays inside document",
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  const shadowDownload = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Export shadow assessment", exact: true })
+    .click();
+  const shadowFile = await shadowDownload;
+  const shadowData = JSON.parse(
+    await fs.readFile(await shadowFile.path(), "utf8"),
+  );
+  check(
+    "Shadow assessment exports measured calibration curve with release disabled",
+    shadowData.release_enabled === false &&
+      shadowData.threshold === null &&
+      shadowData.comparisons.calibration.curve.length === 11,
+  );
+  check(
+    "Unfitted calibration metrics remain unavailable",
+    shadowData.brier === null && shadowData.ece === null,
+  );
+  check("No browser exception", report.errors.length === 0);
+  await context.close();
+} finally {
+  if (browser) await browser.close();
+  server.closeAllConnections();
+  await new Promise((resolve) => server.close(resolve));
+  await fs.writeFile(
+    path.join(output, "report.json"),
+    JSON.stringify(report, null, 2) + "\n",
+  );
+}
+console.log(
+  `PASS: ${report.checks.length} evaluation browser assertions; ${report.screenshots.length} screenshots; zero API/external requests.`,
+);

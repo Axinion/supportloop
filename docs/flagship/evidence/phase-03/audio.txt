@@ -1,0 +1,1 @@
+Passed resampling at three input rates, silent monitoring, and stale/gapped audio rejection.

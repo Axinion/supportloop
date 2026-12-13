@@ -1,0 +1,228 @@
+{
+  "provenance": "real built UI / local FastAPI / isolated PostgreSQL; fictional support; provider disabled; not model quality",
+  "checks": [
+    "Workspace URL alone cannot grant agent access",
+    "New case restores focus to Track case",
+    "Customer request creates a queued structured handoff",
+    "Agent assignment is persisted",
+    "Takeover pauses AI and enables the human composer",
+    "Takeover moves keyboard focus to human reply",
+    "Customer sees explicit human control and disabled voice",
+    "Customer messages during takeover persist without starting an AI run",
+    "Internal note is absent from session, ticket and trace responses",
+    "Private note text is absent from browser storage",
+    "Suggested reply is editable and has not sent itself",
+    "Lost response keeps a deliberate same-operation retry",
+    "Lost human-reply response replays once with no duplicate message",
+    "Customer-facing human reply is explicitly labeled",
+    "Return-to-AI changes control without dispatching a response",
+    "Returning control restores focus to takeover",
+    "Resolution restores focus to Reopen case",
+    "Resolved queue filter reflects the saved resolution",
+    "Customer tracks resolution and records feedback",
+    "Customer reopening appends public status history",
+    "No document overflow at 1440px",
+    "Human composer reachable at 1440px",
+    "No document overflow at 1024px",
+    "Human composer reachable at 1024px",
+    "Stacked context works at 1024px",
+    "Stacked queue works at 1024px",
+    "No document overflow at 768px",
+    "Human composer reachable at 768px",
+    "Stacked context works at 768px",
+    "Stacked queue works at 768px",
+    "No document overflow at 375px",
+    "Human composer reachable at 375px",
+    "Stacked context works at 375px",
+    "Stacked queue works at 375px",
+    "Dark theme applies to agent panels",
+    "History dialog Escape restores keyboard focus",
+    "A different visitor cannot access this case",
+    "Agent capability does not authorize another owned session",
+    "No AI run endpoint was requested by the handoff journey",
+    "No browser exceptions"
+  ],
+  "screenshots": [
+    "customer-case-1440-light.png",
+    "customer-resolution.png",
+    "agent-1440-light.png",
+    "agent-1024-light.png",
+    "agent-1024-context.png",
+    "agent-768-light.png",
+    "agent-768-context.png",
+    "agent-375-light.png",
+    "agent-375-context.png",
+    "agent-1440-dark.png"
+  ],
+  "errors": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/scenarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/handoff"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/agent-access"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "GET",
+      "path": "/api/scenarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/scenarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/ticket/commands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/traces"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "GET",
+      "path": "/api/scenarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/scenarios"
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/ticket/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/ticket/commands"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70"
+    },
+    {
+      "method": "POST",
+      "path": "/api/agent/sessions/02440c65-58bf-4414-96f7-a8bbe64cac70/tickets/3d4aca98-d7eb-49f5-af27-528e682af2e9/commands"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/sessions/3cf3035f-bb01-4d09-bfdd-5919be87f33e"
+    }
+  ]
+}

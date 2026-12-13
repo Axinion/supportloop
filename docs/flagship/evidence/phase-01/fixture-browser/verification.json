@@ -1,0 +1,246 @@
+{
+  "provenance": "actual built UI; deterministic offline fixtures; no backend acceptance",
+  "checks": [
+    "light-375: selected theme applied",
+    "light-375: no horizontal overflow",
+    "light-375: readable transcript region",
+    "light: semantic text token pairs meet 4.5:1",
+    "light-768: selected theme applied",
+    "light-768: no horizontal overflow",
+    "light-768: readable transcript region",
+    "light-1024: selected theme applied",
+    "light-1024: no horizontal overflow",
+    "light-1024: readable transcript region",
+    "light-1440: selected theme applied",
+    "light-1440: no horizontal overflow",
+    "light-1440: readable transcript region",
+    "dark-375: selected theme applied",
+    "dark-375: no horizontal overflow",
+    "dark-375: readable transcript region",
+    "dark: semantic text token pairs meet 4.5:1",
+    "dark-768: selected theme applied",
+    "dark-768: no horizontal overflow",
+    "dark-768: readable transcript region",
+    "dark-1024: selected theme applied",
+    "dark-1024: no horizontal overflow",
+    "dark-1024: readable transcript region",
+    "dark-1440: selected theme applied",
+    "dark-1440: no horizontal overflow",
+    "dark-1440: readable transcript region",
+    "Source drawer shows version and fixture date",
+    "Source drawer restores citation focus",
+    "Source modal wraps forward focus",
+    "Source modal wraps backward focus",
+    "Read-only workflow has exact example amount and no confirmation",
+    "Sidebar collapses",
+    "History filters by scenario",
+    "History opens selected synthetic case",
+    "Command palette creates working empty fixture conversation",
+    "Fixture Stop exposes deliberate retry",
+    "Fixture Retry retains one user question",
+    "Untrusted user text renders as text, not HTML",
+    "Completion announcement is separate from token stream",
+    "Knowledge search filters public fixture guides",
+    "System theme follows dark preference",
+    "System theme follows changed light preference",
+    "Mobile navigation opens real help content",
+    "Short mobile viewport retains a reachable composer",
+    "Short mobile viewport retains readable transcript",
+    "No fixture provider, database, external or microphone request",
+    "No browser runtime errors"
+  ],
+  "screenshots": [
+    {
+      "name": "light-375",
+      "viewport": 375,
+      "document": 375,
+      "transcript": 367
+    },
+    {
+      "name": "light-768",
+      "viewport": 768,
+      "document": 768,
+      "transcript": 441
+    },
+    {
+      "name": "light-1024",
+      "viewport": 1024,
+      "document": 1024,
+      "transcript": 458
+    },
+    {
+      "name": "light-1440",
+      "viewport": 1440,
+      "document": 1440,
+      "transcript": 458
+    },
+    {
+      "name": "dark-375",
+      "viewport": 375,
+      "document": 375,
+      "transcript": 367
+    },
+    {
+      "name": "dark-768",
+      "viewport": 768,
+      "document": 768,
+      "transcript": 441
+    },
+    {
+      "name": "dark-1024",
+      "viewport": 1024,
+      "document": 1024,
+      "transcript": 458
+    },
+    {
+      "name": "dark-1440",
+      "viewport": 1440,
+      "document": 1440,
+      "transcript": 458
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "light",
+      "ratios": [
+        {
+          "foreground": "--text",
+          "background": "--surface",
+          "ratio": 14.583413121844146
+        },
+        {
+          "foreground": "--text",
+          "background": "--bg",
+          "ratio": 13.84352807434977
+        },
+        {
+          "foreground": "--text",
+          "background": "--surface-subtle",
+          "ratio": 13.377187508931657
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--surface",
+          "ratio": 6.133118027695773
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--bg",
+          "ratio": 5.8219561422511905
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--surface-subtle",
+          "ratio": 5.625834582441056
+        },
+        {
+          "foreground": "--muted",
+          "background": "--surface",
+          "ratio": 5.246165796419517
+        },
+        {
+          "foreground": "--muted",
+          "background": "--bg",
+          "ratio": 4.980003163775372
+        },
+        {
+          "foreground": "--muted",
+          "background": "--surface-subtle",
+          "ratio": 4.812244086847428
+        },
+        {
+          "foreground": "--accent-text",
+          "background": "--accent-soft",
+          "ratio": 6.40471479971612
+        },
+        {
+          "foreground": "--success",
+          "background": "--success-soft",
+          "ratio": 5.248463645495507
+        },
+        {
+          "foreground": "--danger",
+          "background": "--danger-soft",
+          "ratio": 5.386156103515951
+        },
+        {
+          "foreground": "--warning",
+          "background": "--warning-soft",
+          "ratio": 5.727916966547475
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "ratios": [
+        {
+          "foreground": "--text",
+          "background": "--surface",
+          "ratio": 14.963189657044673
+        },
+        {
+          "foreground": "--text",
+          "background": "--bg",
+          "ratio": 16.300032682311407
+        },
+        {
+          "foreground": "--text",
+          "background": "--surface-subtle",
+          "ratio": 13.640094291901717
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--surface",
+          "ratio": 8.840331963200315
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--bg",
+          "ratio": 9.630145926460678
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--surface-subtle",
+          "ratio": 8.058640190595623
+        },
+        {
+          "foreground": "--muted",
+          "background": "--surface",
+          "ratio": 6.793107586650395
+        },
+        {
+          "foreground": "--muted",
+          "background": "--bg",
+          "ratio": 7.400018192292864
+        },
+        {
+          "foreground": "--muted",
+          "background": "--surface-subtle",
+          "ratio": 6.192438252850762
+        },
+        {
+          "foreground": "--accent-text",
+          "background": "--accent-soft",
+          "ratio": 7.068328673990681
+        },
+        {
+          "foreground": "--success",
+          "background": "--success-soft",
+          "ratio": 7.626087065931298
+        },
+        {
+          "foreground": "--danger",
+          "background": "--danger-soft",
+          "ratio": 7.42986965722666
+        },
+        {
+          "foreground": "--warning",
+          "background": "--warning-soft",
+          "ratio": 8.142022478023819
+        }
+      ]
+    }
+  ],
+  "requests": [],
+  "errors": []
+}

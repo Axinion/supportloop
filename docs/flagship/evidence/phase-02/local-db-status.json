@@ -1,0 +1,44 @@
+{
+  "provenance": "disposable loopback PostgreSQL; synthetic one-hot vectors; no model quality inference",
+  "version": "17.12",
+  "database_bytes": 10262195,
+  "tls": {
+    "ssl": true,
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384"
+  },
+  "extensions": [
+    {
+      "extname": "pg_cron",
+      "extversion": "1.6"
+    },
+    {
+      "extname": "plpgsql",
+      "extversion": "1.0"
+    },
+    {
+      "extname": "vector",
+      "extversion": "1.0.0"
+    }
+  ],
+  "corpus_chunks": 24,
+  "ticket_rls": [
+    {
+      "relname": "agent_access",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "ticket_audit",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "ticket_notes",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "tickets",
+      "relrowsecurity": true
+    }
+  ],
+  "cron_jobs": 1
+}

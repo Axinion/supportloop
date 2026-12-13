@@ -1,0 +1,17 @@
+{
+  "command": "node",
+  "profile": "conservative",
+  "mode": "serial; nice 15; one worker; Node old heap 192 MiB",
+  "limit_rss_kib": 524288,
+  "initial_pressure": 1,
+  "initial_headroom_percent": 48,
+  "minimum_headroom_percent": 48,
+  "headroom_floor_percent": 35,
+  "peak_pressure": 1,
+  "peak_process_tree_rss_kib": 144,
+  "rss_scope": "sampled child tree plus this repository local DB; excludes compressed memory and user applications",
+  "guard": null,
+  "elapsed_seconds": 1.023,
+  "exit_code": 0,
+  "peak_single_child_rss_kib": 124816
+}

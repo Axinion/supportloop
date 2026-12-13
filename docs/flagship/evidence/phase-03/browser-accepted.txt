@@ -1,0 +1,1 @@
+PASS: 50 serial browser assertions, 15 screenshots; replay POST/SSE count zero.

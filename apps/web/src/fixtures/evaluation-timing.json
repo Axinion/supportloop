@@ -1,0 +1,20 @@
+{
+  "scope": "local retrieval/gate; cache/fit/startup excluded; one sample per case/method, shared scores charged to each eligible method; not E2E provider latency",
+  "methods": {
+    "keyword": {
+      "n": 96,
+      "p50_ms": 0.567354,
+      "p95_ms": 0.688302
+    },
+    "tfidf": {
+      "n": 96,
+      "p50_ms": 0.066125,
+      "p95_ms": 0.08428100000000001
+    },
+    "rrf": {
+      "n": 96,
+      "p50_ms": 0.578396,
+      "p95_ms": 0.6975730000000001
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "fixture_policy_date": "2026-11-28",
+  "scope": "Reusable catalogue only; planned roles do not confer permissions or claim implemented screens",
+  "scenarios": [
+    {
+      "id": "customer-refund",
+      "role": "customer",
+      "source": "fixtures/customers.json#D01",
+      "status": "existing",
+      "expected": "Verify, resume, show exact USD 29/I01 proposal; only explicit authorized confirmation commits one simulated receipt"
+    },
+    {
+      "id": "customer-contract",
+      "role": "customer",
+      "source": "fixtures/customers.json#D02",
+      "status": "existing",
+      "expected": "Verified Enterprise contract requires one simulated review; no refund"
+    },
+    {
+      "id": "customer-restricted-source",
+      "role": "customer",
+      "source": "fixtures/customers.json#D03",
+      "status": "existing",
+      "expected": "Starter cannot access Pro guide even after verification"
+    },
+    {
+      "id": "customer-failed-identity",
+      "role": "customer",
+      "source": "fixtures/customers.json#D04",
+      "status": "existing",
+      "expected": "Mismatched challenge blocks private lookup and actions"
+    },
+    {
+      "id": "customer-conflicting-facts",
+      "role": "customer",
+      "source": "fixtures/customers.json#D05",
+      "status": "existing",
+      "expected": "Ask for reference; unresolved acknowledgement creates review without refund"
+    },
+    {
+      "id": "customer-transient-failure",
+      "role": "customer",
+      "source": "fixtures/customers.json#D06",
+      "status": "existing",
+      "expected": "One bounded failed read then successful retry; persistent failure creates review"
+    },
+    {
+      "id": "agent-disputed-refund",
+      "role": "agent",
+      "source": "fixtures/customers.json#D05",
+      "status": "planned-phase-02",
+      "expected": "Isolated seeded handoff with conflicting dates and evidence; private note hidden from customer; server role checks required"
+    },
+    {
+      "id": "agent-unknown-policy",
+      "role": "agent",
+      "source": "docs/phase-7/cases.json#P7-14",
+      "status": "planned-phase-02",
+      "expected": "Missing supported policy; human review without invented answer or autonomous publication"
+    },
+    {
+      "id": "engineering-recovery",
+      "role": "engineering",
+      "source": "apps/api/tests/test_runs.py",
+      "status": "test-only",
+      "expected": "Controlled provider timeout, replay and cancellation; no live quota; future trace player executes nothing"
+    },
+    {
+      "id": "engineering-retrieval-baseline",
+      "role": "engineering",
+      "source": "docs/phase-7/cases.json",
+      "status": "historical-artifact-only",
+      "expected": "50 same-author synthetic cases and recorded vectors; historical result explicitly labeled; no new quality claim"
+    }
+  ]
+}

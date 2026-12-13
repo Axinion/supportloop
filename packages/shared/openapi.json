@@ -345,6 +345,244 @@
         }
       }
     },
+    "/api/sessions/{session_id}/trace-runs": {
+      "get": {
+        "summary": "Trace Page",
+        "operationId": "trace_page_api_sessions__session_id__trace_runs_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "running",
+                    "completed",
+                    "failed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "default": "",
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TracePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/trace-runs/{run_id}": {
+      "get": {
+        "summary": "Trace Recording",
+        "operationId": "trace_recording_api_sessions__session_id__trace_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "After"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceRecording"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/trace-runs/{run_id}/export": {
+      "get": {
+        "summary": "Trace Export",
+        "operationId": "trace_export_api_sessions__session_id__trace_runs__run_id__export_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/sessions/{session_id}/runs": {
       "post": {
         "summary": "Start Run",
@@ -793,6 +1031,304 @@
         }
       }
     },
+    "/api/sessions/{session_id}/ticket": {
+      "get": {
+        "summary": "Customer Ticket",
+        "operationId": "customer_ticket_api_sessions__session_id__ticket_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Ticket"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Customer Ticket Api Sessions  Session Id  Ticket Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/handoff": {
+      "post": {
+        "summary": "Handoff",
+        "operationId": "handoff_api_sessions__session_id__handoff_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestHandoff"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/agent-access": {
+      "post": {
+        "summary": "Agent Access",
+        "operationId": "agent_access_api_sessions__session_id__agent_access_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentAccessRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentAccess"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent/sessions/{session_id}": {
+      "get": {
+        "summary": "Agent Workspace",
+        "operationId": "agent_workspace_api_agent_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentWorkspace"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent/sessions/{session_id}/tickets/{ticket_id}/commands": {
+      "post": {
+        "summary": "Agent Command",
+        "operationId": "agent_command_api_agent_sessions__session_id__tickets__ticket_id__commands_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ticket Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentWorkspace"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sessions/{session_id}/ticket/commands": {
+      "post": {
+        "summary": "Customer Ticket Command",
+        "operationId": "customer_ticket_command_api_sessions__session_id__ticket_commands_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/sources/{source_id}": {
       "get": {
         "summary": "Source",
@@ -866,8 +1402,246 @@
   },
   "components": {
     "schemas": {
+      "AgentAccess": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "role": {
+            "type": "string",
+            "const": "demo_agent",
+            "title": "Role",
+            "default": "demo_agent"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "expires_at"
+        ],
+        "title": "AgentAccess"
+      },
+      "AgentAccessRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "accept_simulated_role": {
+            "type": "boolean",
+            "const": true,
+            "title": "Accept Simulated Role"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "expected_version",
+          "accept_simulated_role"
+        ],
+        "title": "AgentAccessRequest"
+      },
+      "AgentTicket": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "queued",
+              "assigned",
+              "in_progress",
+              "resolved",
+              "reopened"
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "title": "Priority"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "assignee": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "demo_agent"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee"
+          },
+          "handoff": {
+            "$ref": "#/components/schemas/Handoff"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "helpful",
+                  "unhelpful"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/TicketAudit"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated",
+            "default": true
+          },
+          "internal_notes": {
+            "items": {
+              "$ref": "#/components/schemas/TicketNote"
+            },
+            "type": "array",
+            "title": "Internal Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "session_id",
+          "generation",
+          "version",
+          "status",
+          "priority",
+          "reason",
+          "assignee",
+          "handoff",
+          "resolution",
+          "feedback",
+          "created_at",
+          "updated_at",
+          "resolved_at"
+        ],
+        "title": "AgentTicket"
+      },
+      "AgentWorkspace": {
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Session"
+          },
+          "tickets": {
+            "items": {
+              "$ref": "#/components/schemas/AgentTicket"
+            },
+            "type": "array",
+            "title": "Tickets"
+          },
+          "access": {
+            "$ref": "#/components/schemas/AgentAccess"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session",
+          "tickets",
+          "access"
+        ],
+        "title": "AgentWorkspace"
+      },
       "Capabilities": {
         "properties": {
+          "recorded_traces": {
+            "type": "boolean",
+            "title": "Recorded Traces",
+            "default": true
+          },
+          "human_handoff": {
+            "type": "boolean",
+            "title": "Human Handoff",
+            "default": true
+          },
           "persistence": {
             "type": "boolean",
             "title": "Persistence",
@@ -1068,8 +1842,78 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Handoff": {
+        "properties": {
+          "issue": {
+            "type": "string",
+            "title": "Issue"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "attempted_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Attempted Steps"
+          },
+          "unresolved_questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved Questions"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "provenance": {
+            "type": "string",
+            "const": "synthetic_demo",
+            "title": "Provenance",
+            "default": "synthetic_demo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "issue",
+          "verified",
+          "evidence_ids",
+          "attempted_steps",
+          "unresolved_questions",
+          "reason"
+        ],
+        "title": "Handoff"
+      },
       "Message": {
         "properties": {
+          "author_kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "customer",
+                  "ai",
+                  "human"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Kind"
+          },
           "citations": {
             "items": {
               "$ref": "#/components/schemas/Citation"
@@ -1224,6 +2068,76 @@
         ],
         "title": "Proposal"
       },
+      "RecordedEvent": {
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "title": "Sequence"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceStamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tool"
+          },
+          "attempt": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attempt"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Source Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sequence",
+          "timestamp",
+          "type",
+          "label",
+          "trace"
+        ],
+        "title": "RecordedEvent"
+      },
       "ReferenceStatus": {
         "properties": {
           "request_id": {
@@ -1250,6 +2164,34 @@
           "unresolved"
         ],
         "title": "ReferenceStatus"
+      },
+      "RequestHandoff": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "issue": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Issue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "expected_version",
+          "issue"
+        ],
+        "title": "RequestHandoff"
       },
       "ResetSession": {
         "properties": {
@@ -1621,6 +2563,25 @@
       },
       "Session": {
         "properties": {
+          "control_mode": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "human"
+            ],
+            "title": "Control Mode",
+            "default": "ai"
+          },
+          "ticket": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ticket"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "verified": {
             "type": "boolean",
             "title": "Verified",
@@ -1746,6 +2707,30 @@
         ],
         "title": "SetMode"
       },
+      "SourceRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "checksum": {
+            "type": "string",
+            "title": "Checksum"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "checksum"
+        ],
+        "title": "SourceRef"
+      },
       "StartRun": {
         "properties": {
           "request_id": {
@@ -1812,6 +2797,307 @@
           "text"
         ],
         "title": "StartRun"
+      },
+      "Ticket": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "queued",
+              "assigned",
+              "in_progress",
+              "resolved",
+              "reopened"
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high"
+            ],
+            "title": "Priority"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "assignee": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "demo_agent"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee"
+          },
+          "handoff": {
+            "$ref": "#/components/schemas/Handoff"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "helpful",
+                  "unhelpful"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/TicketAudit"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "simulated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulated",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "session_id",
+          "generation",
+          "version",
+          "status",
+          "priority",
+          "reason",
+          "assignee",
+          "handoff",
+          "resolution",
+          "feedback",
+          "created_at",
+          "updated_at",
+          "resolved_at"
+        ],
+        "title": "Ticket"
+      },
+      "TicketAudit": {
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "title": "Sequence"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "customer",
+              "demo_agent",
+              "system"
+            ],
+            "title": "Actor"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sequence",
+          "version",
+          "kind",
+          "actor",
+          "detail",
+          "created_at"
+        ],
+        "title": "TicketAudit"
+      },
+      "TicketCommand": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Version"
+          },
+          "expected_ticket_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Ticket Version"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "assign",
+              "takeover",
+              "return_ai",
+              "resolve",
+              "reopen",
+              "priority",
+              "note",
+              "reply",
+              "message",
+              "feedback"
+            ],
+            "title": "Action"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "normal",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "helpful",
+                  "unhelpful"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "expected_version",
+          "expected_ticket_version",
+          "action"
+        ],
+        "title": "TicketCommand"
+      },
+      "TicketNote": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "created_at"
+        ],
+        "title": "TicketNote"
       },
       "Trace": {
         "properties": {
@@ -1944,6 +3230,525 @@
         ],
         "title": "Trace"
       },
+      "TracePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TraceSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/TraceStats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor",
+          "stats"
+        ],
+        "title": "TracePage"
+      },
+      "TraceRecording": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schema Version",
+            "default": 1
+          },
+          "provenance": {
+            "type": "string",
+            "const": "read_only_recording",
+            "title": "Provenance",
+            "default": "read_only_recording"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TraceSummary"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/RecordedEvent"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After"
+          },
+          "snapshot_sequence": {
+            "type": "integer",
+            "title": "Snapshot Sequence"
+          },
+          "safety": {
+            "type": "string",
+            "title": "Safety",
+            "default": "GET-only execution metadata. Message text, prompts, private notes and credentials are excluded. No provider or tool executes."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "summary",
+          "events",
+          "next_after",
+          "snapshot_sequence"
+        ],
+        "title": "TraceRecording"
+      },
+      "TraceStamp": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "trace_id": {
+            "format": "uuid",
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "span_id": {
+            "format": "uuid",
+            "title": "Span Id",
+            "type": "string"
+          },
+          "parent_span_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Span Id"
+          },
+          "elapsed_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Elapsed Ms"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Ms"
+          },
+          "timing_source": {
+            "enum": [
+              "monotonic",
+              "unavailable"
+            ],
+            "title": "Timing Source",
+            "type": "string"
+          },
+          "execution_mode": {
+            "enum": [
+              "runtime",
+              "controlled_test",
+              "historical"
+            ],
+            "title": "Execution Mode",
+            "type": "string"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Decision"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 24,
+            "title": "Source Ids",
+            "type": "array"
+          },
+          "authorization": {
+            "default": "owner_scoped",
+            "enum": [
+              "owner_scoped",
+              "canonical_sources_checked",
+              "exact_confirmation_checked"
+            ],
+            "title": "Authorization",
+            "type": "string"
+          },
+          "provider_status": {
+            "default": "not_recorded",
+            "enum": [
+              "not_recorded",
+              "not_used",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Provider Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trace_id",
+          "span_id",
+          "parent_span_id",
+          "timing_source",
+          "execution_mode"
+        ],
+        "title": "TraceStamp",
+        "type": "object"
+      },
+      "TraceStats": {
+        "properties": {
+          "sample_size": {
+            "type": "integer",
+            "title": "Sample Size"
+          },
+          "measured_count": {
+            "type": "integer",
+            "title": "Measured Count"
+          },
+          "completed": {
+            "type": "integer",
+            "title": "Completed"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          },
+          "cancelled": {
+            "type": "integer",
+            "title": "Cancelled"
+          },
+          "active": {
+            "type": "integer",
+            "title": "Active"
+          },
+          "p50_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Ms"
+          },
+          "p95_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P95 Ms"
+          },
+          "scope": {
+            "type": "string",
+            "const": "current session generation; selected filters; monotonic completed measurements",
+            "title": "Scope",
+            "default": "current session generation; selected filters; monotonic completed measurements"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sample_size",
+          "measured_count",
+          "completed",
+          "failed",
+          "cancelled",
+          "active",
+          "p50_ms",
+          "p95_ms"
+        ],
+        "title": "TraceStats"
+      },
+      "TraceSummary": {
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Trace Id"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "turn_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Turn Id"
+          },
+          "retry_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry Of"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "running",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status"
+          },
+          "response_kind": {
+            "type": "string",
+            "title": "Response Kind"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "voice"
+            ],
+            "title": "Mode"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "execution_mode": {
+            "type": "string",
+            "enum": [
+              "runtime",
+              "controlled_test",
+              "historical"
+            ],
+            "title": "Execution Mode"
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Ms"
+          },
+          "timing_source": {
+            "type": "string",
+            "enum": [
+              "monotonic",
+              "unavailable"
+            ],
+            "title": "Timing Source"
+          },
+          "legacy_wall_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Wall Ms"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "error_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Class"
+          },
+          "recovery_hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovery Hint"
+          },
+          "last_sequence": {
+            "type": "integer",
+            "title": "Last Sequence"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceRef"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "usage_source": {
+            "type": "string",
+            "enum": [
+              "provider",
+              "unavailable"
+            ],
+            "title": "Usage Source"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          },
+          "total_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Tokens"
+          },
+          "paid_rate_estimate_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid Rate Estimate Usd"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trace_id",
+          "session_id",
+          "turn_id",
+          "retry_of",
+          "status",
+          "response_kind",
+          "mode",
+          "created_at",
+          "completed_at",
+          "execution_mode",
+          "duration_ms",
+          "timing_source",
+          "legacy_wall_ms",
+          "decision",
+          "error_class",
+          "recovery_hint",
+          "last_sequence",
+          "sources",
+          "usage_source",
+          "input_tokens",
+          "output_tokens",
+          "total_tokens",
+          "paid_rate_estimate_usd"
+        ],
+        "title": "TraceSummary"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -2051,6 +3856,17 @@
       "AnswerEvent": {
         "additionalProperties": false,
         "properties": {
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceStamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "schemaVersion": {
             "const": 1,
             "default": 1,
@@ -2130,6 +3946,17 @@
       "LifecycleEvent": {
         "additionalProperties": false,
         "properties": {
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceStamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "schemaVersion": {
             "const": 1,
             "default": 1,
@@ -2209,6 +4036,17 @@
       "StepEvent": {
         "additionalProperties": false,
         "properties": {
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceStamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "schemaVersion": {
             "const": 1,
             "default": 1,
@@ -2287,6 +4125,17 @@
       "ToolEvent": {
         "additionalProperties": false,
         "properties": {
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceStamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "schemaVersion": {
             "const": 1,
             "default": 1,
@@ -2388,6 +4237,17 @@
       "UsageEvent": {
         "additionalProperties": false,
         "properties": {
+          "trace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TraceStamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
           "schemaVersion": {
             "const": 1,
             "default": 1,

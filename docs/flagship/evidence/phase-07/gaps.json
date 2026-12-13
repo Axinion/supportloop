@@ -1,0 +1,452 @@
+{
+  "baseline": {
+    "clusters": [
+      {
+        "count": 11,
+        "id": "gap-630bc8d4ea9b",
+        "members": [
+          "G-DUP",
+          "G002",
+          "G003",
+          "G006",
+          "G009",
+          "G011",
+          "G012",
+          "G013",
+          "G014",
+          "G015",
+          "G034"
+        ],
+        "nearest_sources": [
+          {
+            "id": "BILL-5",
+            "similarity": 0.2245,
+            "version": 1
+          },
+          {
+            "id": "HELP-3",
+            "similarity": 0.1468,
+            "version": 1
+          },
+          {
+            "id": "BILL-2",
+            "similarity": 0.1186,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "How can I configure SAML single sign on?",
+          "Where is SAML single sign on setup documented?",
+          "What are the SAML single sign on configuration steps?",
+          "Where is the backup retention duration documented?",
+          "Where is organization audit log export documented?",
+          "Where is the webhook delivery retry policy?",
+          "What is the documented webhook delivery retry schedule?",
+          "What is the refund window deadline?",
+          "How many days is the refund window?",
+          "Where is the seven day refund window documented?",
+          "How do I configure a custom invoice footer?"
+        ],
+        "rank": 12.96,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 2,
+        "id": "gap-241e4c08899d",
+        "members": [
+          "G007",
+          "G008"
+        ],
+        "nearest_sources": [
+          {
+            "id": "GUIDE-1",
+            "similarity": 0.0933,
+            "version": 1
+          },
+          {
+            "id": "GUIDE-2",
+            "similarity": 0.0627,
+            "version": 1
+          },
+          {
+            "id": "BILL-3",
+            "similarity": 0.0502,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "Can administrators export organization audit logs?",
+          "How do organization audit log exports work?"
+        ],
+        "rank": 2.304,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 2,
+        "id": "gap-2f2804d5904e",
+        "members": [
+          "G004",
+          "G005"
+        ],
+        "nearest_sources": [
+          {
+            "id": "GUIDE-1",
+            "similarity": 0.1234,
+            "version": 1
+          },
+          {
+            "id": "HELP-2",
+            "similarity": 0.1029,
+            "version": 1
+          },
+          {
+            "id": "GUIDE-2",
+            "similarity": 0.0918,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "What is the customer workspace backup retention policy?",
+          "How long are customer workspace backups retained?"
+        ],
+        "rank": 2.304,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 1,
+        "id": "gap-ca4a3f6911af",
+        "members": [
+          "G010"
+        ],
+        "nearest_sources": [
+          {
+            "id": "HELP-5",
+            "similarity": 0.0637,
+            "version": 1
+          },
+          {
+            "id": "PLAN-2",
+            "similarity": 0.0546,
+            "version": 1
+          },
+          {
+            "id": "BILL-1",
+            "similarity": 0.0,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "How are webhook delivery retries configured?"
+        ],
+        "rank": 1.024,
+        "reason": "missing_evidence",
+        "singleton": true,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      }
+    ],
+    "deduplicated": 1,
+    "metrics": {
+      "false_positive_ids": [
+        "G013",
+        "G014",
+        "G015"
+      ],
+      "gap_precision": 0.8125,
+      "gap_recall": 1.0,
+      "human_review": "pending; synthetic same-agent labels",
+      "pair_domain": "unique missing-evidence records only; pair precision/recall use same-family labels",
+      "pairwise_precision": 0.15789473684210525,
+      "pairwise_recall": 0.6,
+      "singleton_rate": 0.25
+    },
+    "raw_n": 35,
+    "unique_n": 34
+  },
+  "candidate": {
+    "clusters": [
+      {
+        "count": 3,
+        "id": "gap-f5bddf722e6c",
+        "members": [
+          "G006",
+          "G009",
+          "G015"
+        ],
+        "nearest_sources": [
+          {
+            "id": "BILL-5",
+            "similarity": 0.1915,
+            "version": 1
+          },
+          {
+            "id": "HELP-3",
+            "similarity": 0.1293,
+            "version": 1
+          },
+          {
+            "id": "BILL-2",
+            "similarity": 0.093,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "Where is the backup retention duration documented?",
+          "Where is organization audit log export documented?",
+          "Where is the seven day refund window documented?"
+        ],
+        "rank": 4.0,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 3,
+        "id": "gap-b0f9513a9f64",
+        "members": [
+          "G-DUP",
+          "G002",
+          "G003"
+        ],
+        "nearest_sources": [
+          {
+            "id": "HELP-3",
+            "similarity": 0.036,
+            "version": 1
+          },
+          {
+            "id": "BILL-3",
+            "similarity": 0.0352,
+            "version": 1
+          },
+          {
+            "id": "BILL-5",
+            "similarity": 0.028,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "How can I configure SAML single sign on?",
+          "Where is SAML single sign on setup documented?",
+          "What are the SAML single sign on configuration steps?"
+        ],
+        "rank": 3.904,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 3,
+        "id": "gap-cf87c4b72288",
+        "members": [
+          "G010",
+          "G011",
+          "G012"
+        ],
+        "nearest_sources": [
+          {
+            "id": "HELP-4",
+            "similarity": 0.1198,
+            "version": 1
+          },
+          {
+            "id": "HELP-3",
+            "similarity": 0.0871,
+            "version": 1
+          },
+          {
+            "id": "BILL-5",
+            "similarity": 0.0679,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "How are webhook delivery retries configured?",
+          "Where is the webhook delivery retry policy?",
+          "What is the documented webhook delivery retry schedule?"
+        ],
+        "rank": 3.904,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 2,
+        "id": "gap-241e4c08899d",
+        "members": [
+          "G007",
+          "G008"
+        ],
+        "nearest_sources": [
+          {
+            "id": "GUIDE-1",
+            "similarity": 0.0933,
+            "version": 1
+          },
+          {
+            "id": "GUIDE-2",
+            "similarity": 0.0627,
+            "version": 1
+          },
+          {
+            "id": "BILL-3",
+            "similarity": 0.0502,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "Can administrators export organization audit logs?",
+          "How do organization audit log exports work?"
+        ],
+        "rank": 2.304,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 2,
+        "id": "gap-2f2804d5904e",
+        "members": [
+          "G004",
+          "G005"
+        ],
+        "nearest_sources": [
+          {
+            "id": "GUIDE-1",
+            "similarity": 0.1234,
+            "version": 1
+          },
+          {
+            "id": "HELP-2",
+            "similarity": 0.1029,
+            "version": 1
+          },
+          {
+            "id": "GUIDE-2",
+            "similarity": 0.0918,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "What is the customer workspace backup retention policy?",
+          "How long are customer workspace backups retained?"
+        ],
+        "rank": 2.304,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 2,
+        "id": "gap-5c88b3d8fe5a",
+        "members": [
+          "G013",
+          "G014"
+        ],
+        "nearest_sources": [
+          {
+            "id": "BILL-5",
+            "similarity": 0.4084,
+            "version": 1
+          },
+          {
+            "id": "BILL-1",
+            "similarity": 0.1466,
+            "version": 1
+          },
+          {
+            "id": "HELP-3",
+            "similarity": 0.143,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "What is the refund window deadline?",
+          "How many days is the refund window?"
+        ],
+        "rank": 1.152,
+        "reason": "missing_evidence",
+        "singleton": false,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      },
+      {
+        "count": 1,
+        "id": "gap-c1d356d29988",
+        "members": [
+          "G034"
+        ],
+        "nearest_sources": [
+          {
+            "id": "BILL-2",
+            "similarity": 0.0791,
+            "version": 1
+          },
+          {
+            "id": "PLAN-1",
+            "similarity": 0.0731,
+            "version": 1
+          },
+          {
+            "id": "HELP-7",
+            "similarity": 0.0678,
+            "version": 1
+          }
+        ],
+        "queries": [
+          "How do I configure a custom invoice footer?"
+        ],
+        "rank": 1.024,
+        "reason": "missing_evidence",
+        "singleton": true,
+        "suggested_action": "Review whether documentation is missing or retrieval failed; draft only after review.",
+        "window": "2026-11-21 through 2026-11-28 (synthetic)"
+      }
+    ],
+    "deduplicated": 1,
+    "metrics": {
+      "false_positive_ids": [
+        "G013",
+        "G014",
+        "G015"
+      ],
+      "gap_precision": 0.8125,
+      "gap_recall": 1.0,
+      "human_review": "pending; synthetic same-agent labels",
+      "pair_domain": "unique missing-evidence records only; pair precision/recall use same-family labels",
+      "pairwise_precision": 0.75,
+      "pairwise_recall": 0.6,
+      "singleton_rate": 0.14285714285714285
+    },
+    "raw_n": 35,
+    "unique_n": 34
+  },
+  "embedding_comparison": "Real semantic embeddings unavailable; complete-link vs single-link lexical TF-IDF controls only.",
+  "input_sha256": "21a97cfa3293c2c3402035321d964137c222aefdc5b0e4782622e674119b30fd",
+  "operational_writes": 0,
+  "parameters": {
+    "clock": "2026-11-28",
+    "cosine_cutoff": 0.22,
+    "dedup_jaccard": 0.9,
+    "max_records": 200,
+    "rank": "sum(severity \u00d7 evidence_quality \u00d7 0.8^age_days); synthetic clock, unique summaries only"
+  },
+  "provenance": "synthetic sanitized summaries; no private sessions/notes/tokens; author labels, not independent research",
+  "provider_calls": 0,
+  "review_status": "Human review pending; UI actions are local simulated review, never publication.",
+  "version": 1
+}

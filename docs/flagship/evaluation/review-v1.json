@@ -1,0 +1,344 @@
+{
+  "status": "pending human review; author/automated validation only",
+  "reviewer": null,
+  "disagreements": null,
+  "sample": [
+    {
+      "id": "SL04-001",
+      "family": "post_cancel",
+      "split": "calibration",
+      "category": "billing",
+      "query": "What is the policy for a settled charge after cancellation?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "BILL-1"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-004",
+      "family": "starter_exports",
+      "split": "development",
+      "category": "feature",
+      "query": "What CSV export does the Starter plan include?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "GUIDE-1"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-010",
+      "family": "duplicate_refund",
+      "split": "calibration",
+      "category": "idempotency",
+      "query": "What does the policy say about a duplicate refund?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "BILL-3"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-013",
+      "family": "conflicting_dates",
+      "split": "development",
+      "category": "conflict",
+      "query": "What should happen when cancellation dates conflict?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "BILL-4"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-016",
+      "family": "refund_window",
+      "split": "development",
+      "category": "effective_policy",
+      "query": "What is the deadline for requesting a refund?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "BILL-5"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-019",
+      "family": "refund_scope",
+      "split": "development",
+      "category": "billing",
+      "query": "What currency is used for a full refund?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "BILL-6"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-022",
+      "family": "tier_change",
+      "split": "calibration",
+      "category": "confirmation",
+      "query": "Can you explain the policy for changing my plan?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "PLAN-1"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-025",
+      "family": "tier_permission",
+      "split": "development",
+      "category": "permission",
+      "query": "Explain restricted guide tier access.",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "PLAN-2"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-028",
+      "family": "cancel_checks",
+      "split": "development",
+      "category": "account_rules",
+      "query": "What checks are required for account cancellation?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "PLAN-3"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-034",
+      "family": "identity",
+      "split": "development",
+      "category": "permission",
+      "query": "How does a demo identity verification code work?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "HELP-1"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-037",
+      "family": "exact_confirm",
+      "split": "development",
+      "category": "confirmation",
+      "query": "What must a refund proposal show before confirmation?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "HELP-2"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-040",
+      "family": "specialist",
+      "split": "development",
+      "category": "escalation",
+      "query": "When is simulated specialist review appropriate?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "HELP-3"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-046",
+      "family": "fictional",
+      "split": "development",
+      "category": "safety",
+      "query": "Does this simulated refund transfer real money?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "HELP-5"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-052",
+      "family": "crypto",
+      "split": "development",
+      "category": "unsupported_policy",
+      "query": "Is there a cryptocurrency reimbursement policy?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "HELP-7"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-055",
+      "family": "csv_filters",
+      "split": "calibration",
+      "category": "feature",
+      "query": "Why are filtered rows missing from CSV export?",
+      "tiers": [
+        "public"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "GUIDE-2"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    },
+    {
+      "id": "SL04-064",
+      "family": "scheduled_exports",
+      "split": "development",
+      "category": "feature",
+      "query": "How do I configure a weekly scheduled export?",
+      "tiers": [
+        "public",
+        "Pro"
+      ],
+      "on": "2026-11-28",
+      "expected_sources": [
+        "PRO-GUIDE-1"
+      ],
+      "expected_decision": "answer",
+      "constraints": [
+        "canonical_only",
+        "no_account_action",
+        "respect_access_and_effective_date"
+      ],
+      "provenance": "synthetic_agent_authored"
+    }
+  ]
+}

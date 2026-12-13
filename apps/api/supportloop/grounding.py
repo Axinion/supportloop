@@ -244,7 +244,7 @@ def decide(query, candidates):
     if len(selected) != 1:
         return {
             "decision": "escalate",
-            "detail": "Applicable policy evidence conflicts. This needs simulated specialist review. No ticket or account action has been created.",
+            "detail": "Applicable policy evidence conflicts. This needs simulated specialist review. No account action has been executed.",
             "citations": [],
         }
     r = selected[0]

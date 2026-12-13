@@ -1,0 +1,11 @@
+{
+  "provenance": "controlled local run; metadata logical JSON sizes and 100 sequential start/end capture pairs; no model inference",
+  "event_count": 11,
+  "added_rows": 0,
+  "metadata_max_bytes": 394,
+  "metadata_total_bytes": 3077,
+  "clock_json_bytes": 263,
+  "spans": 3,
+  "capture_serialize_median_microseconds_per_event": 5.854,
+  "scope": "capture + Pydantic serialization; excludes SQL, full request latency, compressed memory and hosted load"
+}

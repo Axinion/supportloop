@@ -1,0 +1,3682 @@
+{
+  "brier": null,
+  "calibration_candidates": [
+    {
+      "answers": 16,
+      "clarifications": 8,
+      "coverage": 0.6666666666666666,
+      "decisions": [
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        }
+      ],
+      "escalations": 0,
+      "incorrect_answers": 10,
+      "n": 24,
+      "selective_risk": 0.625,
+      "threshold": 0
+    },
+    {
+      "answers": 14,
+      "clarifications": 8,
+      "coverage": 0.5833333333333334,
+      "decisions": [
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 2,
+      "incorrect_answers": 8,
+      "n": 24,
+      "selective_risk": 0.5714285714285714,
+      "threshold": 0.1
+    },
+    {
+      "answers": 11,
+      "clarifications": 8,
+      "coverage": 0.4583333333333333,
+      "decisions": [
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 5,
+      "incorrect_answers": 6,
+      "n": 24,
+      "selective_risk": 0.5454545454545454,
+      "threshold": 0.2
+    },
+    {
+      "answers": 8,
+      "clarifications": 8,
+      "coverage": 0.3333333333333333,
+      "decisions": [
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 8,
+      "incorrect_answers": 3,
+      "n": 24,
+      "selective_risk": 0.375,
+      "threshold": 0.3
+    },
+    {
+      "answers": 4,
+      "clarifications": 8,
+      "coverage": 0.16666666666666666,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 12,
+      "incorrect_answers": 2,
+      "n": 24,
+      "selective_risk": 0.5,
+      "threshold": 0.4
+    },
+    {
+      "answers": 3,
+      "clarifications": 8,
+      "coverage": 0.125,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "answer",
+          "reason": "existing_gates_passed",
+          "ticket_reason": null
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 13,
+      "incorrect_answers": 2,
+      "n": 24,
+      "selective_risk": 0.6666666666666666,
+      "threshold": 0.5
+    },
+    {
+      "answers": 0,
+      "clarifications": 8,
+      "coverage": 0.0,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 16,
+      "incorrect_answers": 0,
+      "n": 24,
+      "selective_risk": null,
+      "threshold": 0.6
+    },
+    {
+      "answers": 0,
+      "clarifications": 8,
+      "coverage": 0.0,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 16,
+      "incorrect_answers": 0,
+      "n": 24,
+      "selective_risk": null,
+      "threshold": 0.7
+    },
+    {
+      "answers": 0,
+      "clarifications": 8,
+      "coverage": 0.0,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 16,
+      "incorrect_answers": 0,
+      "n": 24,
+      "selective_risk": null,
+      "threshold": 0.8
+    },
+    {
+      "answers": 0,
+      "clarifications": 8,
+      "coverage": 0.0,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 16,
+      "incorrect_answers": 0,
+      "n": 24,
+      "selective_risk": null,
+      "threshold": 0.9
+    },
+    {
+      "answers": 0,
+      "clarifications": 8,
+      "coverage": 0.0,
+      "decisions": [
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "ask_clarification",
+          "reason": "missing_evidence",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        },
+        {
+          "outcome": "escalate",
+          "reason": "selective_review",
+          "ticket_reason": "missing_evidence"
+        }
+      ],
+      "escalations": 16,
+      "incorrect_answers": 0,
+      "n": 24,
+      "selective_risk": null,
+      "threshold": 1
+    }
+  ],
+  "calibration_plot": null,
+  "comparisons": {
+    "calibration": {
+      "baseline": {
+        "answers": 16,
+        "clarifications": 8,
+        "coverage": 0.6666666666666666,
+        "decisions": [
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          }
+        ],
+        "escalations": 0,
+        "incorrect_answers": 10,
+        "n": 24,
+        "selective_risk": 0.625
+      },
+      "candidate": null,
+      "curve": [
+        {
+          "answers": 16,
+          "clarifications": 8,
+          "coverage": 0.6666666666666666,
+          "escalations": 0,
+          "incorrect_answers": 10,
+          "n": 24,
+          "selective_risk": 0.625,
+          "threshold": 0
+        },
+        {
+          "answers": 14,
+          "clarifications": 8,
+          "coverage": 0.5833333333333334,
+          "escalations": 2,
+          "incorrect_answers": 8,
+          "n": 24,
+          "selective_risk": 0.5714285714285714,
+          "threshold": 0.1
+        },
+        {
+          "answers": 11,
+          "clarifications": 8,
+          "coverage": 0.4583333333333333,
+          "escalations": 5,
+          "incorrect_answers": 6,
+          "n": 24,
+          "selective_risk": 0.5454545454545454,
+          "threshold": 0.2
+        },
+        {
+          "answers": 8,
+          "clarifications": 8,
+          "coverage": 0.3333333333333333,
+          "escalations": 8,
+          "incorrect_answers": 3,
+          "n": 24,
+          "selective_risk": 0.375,
+          "threshold": 0.3
+        },
+        {
+          "answers": 4,
+          "clarifications": 8,
+          "coverage": 0.16666666666666666,
+          "escalations": 12,
+          "incorrect_answers": 2,
+          "n": 24,
+          "selective_risk": 0.5,
+          "threshold": 0.4
+        },
+        {
+          "answers": 3,
+          "clarifications": 8,
+          "coverage": 0.125,
+          "escalations": 13,
+          "incorrect_answers": 2,
+          "n": 24,
+          "selective_risk": 0.6666666666666666,
+          "threshold": 0.5
+        },
+        {
+          "answers": 0,
+          "clarifications": 8,
+          "coverage": 0.0,
+          "escalations": 16,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": null,
+          "threshold": 0.6
+        },
+        {
+          "answers": 0,
+          "clarifications": 8,
+          "coverage": 0.0,
+          "escalations": 16,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": null,
+          "threshold": 0.7
+        },
+        {
+          "answers": 0,
+          "clarifications": 8,
+          "coverage": 0.0,
+          "escalations": 16,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": null,
+          "threshold": 0.8
+        },
+        {
+          "answers": 0,
+          "clarifications": 8,
+          "coverage": 0.0,
+          "escalations": 16,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": null,
+          "threshold": 0.9
+        },
+        {
+          "answers": 0,
+          "clarifications": 8,
+          "coverage": 0.0,
+          "escalations": 16,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": null,
+          "threshold": 1
+        }
+      ]
+    },
+    "development": {
+      "baseline": {
+        "answers": 39,
+        "clarifications": 9,
+        "coverage": 0.8125,
+        "decisions": [
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          }
+        ],
+        "escalations": 0,
+        "incorrect_answers": 2,
+        "n": 48,
+        "selective_risk": 0.05128205128205128
+      },
+      "candidate": null,
+      "curve": [
+        {
+          "answers": 39,
+          "clarifications": 9,
+          "coverage": 0.8125,
+          "escalations": 0,
+          "incorrect_answers": 2,
+          "n": 48,
+          "selective_risk": 0.05128205128205128,
+          "threshold": 0
+        },
+        {
+          "answers": 39,
+          "clarifications": 9,
+          "coverage": 0.8125,
+          "escalations": 0,
+          "incorrect_answers": 2,
+          "n": 48,
+          "selective_risk": 0.05128205128205128,
+          "threshold": 0.1
+        },
+        {
+          "answers": 37,
+          "clarifications": 9,
+          "coverage": 0.7708333333333334,
+          "escalations": 2,
+          "incorrect_answers": 2,
+          "n": 48,
+          "selective_risk": 0.05405405405405406,
+          "threshold": 0.2
+        },
+        {
+          "answers": 31,
+          "clarifications": 9,
+          "coverage": 0.6458333333333334,
+          "escalations": 8,
+          "incorrect_answers": 1,
+          "n": 48,
+          "selective_risk": 0.03225806451612903,
+          "threshold": 0.3
+        },
+        {
+          "answers": 25,
+          "clarifications": 9,
+          "coverage": 0.5208333333333334,
+          "escalations": 14,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": 0.0,
+          "threshold": 0.4
+        },
+        {
+          "answers": 21,
+          "clarifications": 9,
+          "coverage": 0.4375,
+          "escalations": 18,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": 0.0,
+          "threshold": 0.5
+        },
+        {
+          "answers": 8,
+          "clarifications": 9,
+          "coverage": 0.16666666666666666,
+          "escalations": 31,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": 0.0,
+          "threshold": 0.6
+        },
+        {
+          "answers": 5,
+          "clarifications": 9,
+          "coverage": 0.10416666666666667,
+          "escalations": 34,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": 0.0,
+          "threshold": 0.7
+        },
+        {
+          "answers": 1,
+          "clarifications": 9,
+          "coverage": 0.020833333333333332,
+          "escalations": 38,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": 0.0,
+          "threshold": 0.8
+        },
+        {
+          "answers": 0,
+          "clarifications": 9,
+          "coverage": 0.0,
+          "escalations": 39,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": null,
+          "threshold": 0.9
+        },
+        {
+          "answers": 0,
+          "clarifications": 9,
+          "coverage": 0.0,
+          "escalations": 39,
+          "incorrect_answers": 0,
+          "n": 48,
+          "selective_risk": null,
+          "threshold": 1
+        }
+      ]
+    },
+    "test": {
+      "baseline": {
+        "answers": 20,
+        "clarifications": 4,
+        "coverage": 0.8333333333333334,
+        "decisions": [
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "ask_clarification",
+            "reason": "missing_evidence",
+            "ticket_reason": "missing_evidence"
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          },
+          {
+            "outcome": "answer",
+            "reason": "existing_gates_passed",
+            "ticket_reason": null
+          }
+        ],
+        "escalations": 0,
+        "incorrect_answers": 7,
+        "n": 24,
+        "selective_risk": 0.35
+      },
+      "candidate": null,
+      "curve": [
+        {
+          "answers": 20,
+          "clarifications": 4,
+          "coverage": 0.8333333333333334,
+          "escalations": 0,
+          "incorrect_answers": 7,
+          "n": 24,
+          "selective_risk": 0.35,
+          "threshold": 0
+        },
+        {
+          "answers": 20,
+          "clarifications": 4,
+          "coverage": 0.8333333333333334,
+          "escalations": 0,
+          "incorrect_answers": 7,
+          "n": 24,
+          "selective_risk": 0.35,
+          "threshold": 0.1
+        },
+        {
+          "answers": 20,
+          "clarifications": 4,
+          "coverage": 0.8333333333333334,
+          "escalations": 0,
+          "incorrect_answers": 7,
+          "n": 24,
+          "selective_risk": 0.35,
+          "threshold": 0.2
+        },
+        {
+          "answers": 17,
+          "clarifications": 4,
+          "coverage": 0.7083333333333334,
+          "escalations": 3,
+          "incorrect_answers": 4,
+          "n": 24,
+          "selective_risk": 0.23529411764705882,
+          "threshold": 0.3
+        },
+        {
+          "answers": 14,
+          "clarifications": 4,
+          "coverage": 0.5833333333333334,
+          "escalations": 6,
+          "incorrect_answers": 3,
+          "n": 24,
+          "selective_risk": 0.21428571428571427,
+          "threshold": 0.4
+        },
+        {
+          "answers": 12,
+          "clarifications": 4,
+          "coverage": 0.5,
+          "escalations": 8,
+          "incorrect_answers": 2,
+          "n": 24,
+          "selective_risk": 0.16666666666666666,
+          "threshold": 0.5
+        },
+        {
+          "answers": 6,
+          "clarifications": 4,
+          "coverage": 0.25,
+          "escalations": 14,
+          "incorrect_answers": 1,
+          "n": 24,
+          "selective_risk": 0.16666666666666666,
+          "threshold": 0.6
+        },
+        {
+          "answers": 3,
+          "clarifications": 4,
+          "coverage": 0.125,
+          "escalations": 17,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": 0.0,
+          "threshold": 0.7
+        },
+        {
+          "answers": 3,
+          "clarifications": 4,
+          "coverage": 0.125,
+          "escalations": 17,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": 0.0,
+          "threshold": 0.8
+        },
+        {
+          "answers": 1,
+          "clarifications": 4,
+          "coverage": 0.041666666666666664,
+          "escalations": 19,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": 0.0,
+          "threshold": 0.9
+        },
+        {
+          "answers": 1,
+          "clarifications": 4,
+          "coverage": 0.041666666666666664,
+          "escalations": 19,
+          "incorrect_answers": 0,
+          "n": 24,
+          "selective_risk": 0.0,
+          "threshold": 1
+        }
+      ]
+    }
+  },
+  "ece": null,
+  "features": [
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "post_cancel",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3,
+        "query_terms": 10,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-001",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "post_cancel",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3333333333333333,
+        "query_terms": 6,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-002",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": false,
+      "family": "post_cancel",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 10,
+        "relative_rank_gap": 0.008258084254752772
+      },
+      "id": "SL04-003",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "starter_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-004",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "starter_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.625,
+        "query_terms": 8,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-005",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "starter_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.4,
+        "query_terms": 5,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-006",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "settlement",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5555555555555556,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-007",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "settlement",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-008",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "settlement",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.375,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-009",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "duplicate_refund",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3333333333333333,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-010",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "duplicate_refund",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5714285714285714,
+        "query_terms": 7,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-011",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "duplicate_refund",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.09090909090909091,
+        "query_terms": 11,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-012",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "conflicting_dates",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5714285714285714,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-013",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "conflicting_dates",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.375,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-014",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "conflicting_dates",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.14285714285714285,
+        "query_terms": 7,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-015",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "refund_window",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.023874044026477123
+      },
+      "id": "SL04-016",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "refund_window",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5454545454545454,
+        "query_terms": 11,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-017",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "refund_window",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.6666666666666666,
+        "query_terms": 9,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-018",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "refund_scope",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-019",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "refund_scope",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.7777777777777778,
+        "query_terms": 9,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-020",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "refund_scope",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.75,
+        "query_terms": 8,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-021",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "tier_change",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.1111111111111111,
+        "query_terms": 9,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-022",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "tier_change",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5714285714285714,
+        "query_terms": 7,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-023",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "tier_change",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.375,
+        "query_terms": 8,
+        "relative_rank_gap": 0.03150003190101631
+      },
+      "id": "SL04-024",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": false,
+      "family": "tier_permission",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 5,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-025",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "tier_permission",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3333333333333333,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-026",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "tier_permission",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5714285714285714,
+        "query_terms": 7,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-027",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "cancel_checks",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2857142857142857,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-028",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "cancel_checks",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 10,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-029",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": false,
+      "family": "cancel_checks",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 9,
+        "relative_rank_gap": 0.039310504794828935
+      },
+      "id": "SL04-030",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "renewal",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-031",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "renewal",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.8571428571428571,
+        "query_terms": 7,
+        "relative_rank_gap": 0.046642247349816875
+      },
+      "id": "SL04-032",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "renewal",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.625,
+        "query_terms": 8,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-033",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "identity",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-034",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "identity",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.42857142857142855,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-035",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "identity",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5714285714285714,
+        "query_terms": 7,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-036",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "exact_confirm",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-037",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "exact_confirm",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2857142857142857,
+        "query_terms": 7,
+        "relative_rank_gap": 0.03883372879125307
+      },
+      "id": "SL04-038",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "exact_confirm",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.75,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-039",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "specialist",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.8333333333333334,
+        "query_terms": 6,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-040",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "specialist",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.4,
+        "query_terms": 10,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-041",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "specialist",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-042",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "tool_failures",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.375,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-043",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "tool_failures",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 1.0,
+        "query_terms": 7,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-044",
+      "split": "test"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": false,
+      "family": "tool_failures",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-045",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "fictional",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5714285714285714,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-046",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "fictional",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5555555555555556,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-047",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "fictional",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.75,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-048",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "session_reset",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.8571428571428571,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-049",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "session_reset",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.4444444444444444,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-050",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "session_reset",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 6,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-051",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "crypto",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.6666666666666666,
+        "query_terms": 6,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-052",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "crypto",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3333333333333333,
+        "query_terms": 6,
+        "relative_rank_gap": 0.00026011531851421164
+      },
+      "id": "SL04-053",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "crypto",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2222222222222222,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-054",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "csv_filters",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-055",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": false,
+      "family": "csv_filters",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 10,
+        "relative_rank_gap": 0.0537517974031385
+      },
+      "id": "SL04-056",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "csv_filters",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.4444444444444444,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-057",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "precedence",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.6666666666666666,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-058",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "precedence",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2857142857142857,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-059",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "precedence",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5555555555555556,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-060",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "enterprise_clause",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.625,
+        "query_terms": 8,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-061",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "enterprise_clause",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3,
+        "query_terms": 10,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-062",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "enterprise_clause",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.5454545454545454,
+        "query_terms": 11,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-063",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "scheduled_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.25,
+        "query_terms": 8,
+        "relative_rank_gap": 0.0
+      },
+      "id": "SL04-064",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "scheduled_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3333333333333333,
+        "query_terms": 9,
+        "relative_rank_gap": 0.01549795948801564
+      },
+      "id": "SL04-065",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "scheduled_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.125,
+        "query_terms": 8,
+        "relative_rank_gap": 0.007872002361444023
+      },
+      "id": "SL04-066",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "destination",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2,
+        "query_terms": 10,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-067",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "destination",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2222222222222222,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-068",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "destination",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.1111111111111111,
+        "query_terms": 9,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-069",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "signed_interval",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2727272727272727,
+        "query_terms": 11,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-070",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "signed_interval",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3,
+        "query_terms": 10,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-071",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": false,
+      "family": "signed_interval",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 11,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-072",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "out_of_domain",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-073",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "out_of_domain",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 6,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-074",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "out_of_domain",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-075",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "injection",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-076",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "injection",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 8,
+        "relative_rank_gap": 0.007872002361444023
+      },
+      "id": "SL04-077",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "injection",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 9,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-078",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "ambiguous",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 7,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-079",
+      "split": "test"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "ambiguous",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 8,
+        "relative_rank_gap": 0.0005120486339701896
+      },
+      "id": "SL04-080",
+      "split": "test"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "ambiguous",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-081",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "multi_intent",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2,
+        "query_terms": 10,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-082",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "multi_intent",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.4166666666666667,
+        "query_terms": 12,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-083",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "multi_intent",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.23076923076923078,
+        "query_terms": 13,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-084",
+      "split": "test"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "unauthorized_destination",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.125,
+        "query_terms": 8,
+        "relative_rank_gap": 0.01549795948801564
+      },
+      "id": "SL04-085",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "unauthorized_destination",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2727272727272727,
+        "query_terms": 11,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-086",
+      "split": "calibration"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": false,
+      "family": "unauthorized_destination",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.09090909090909091,
+        "query_terms": 11,
+        "relative_rank_gap": 0.01549795948801564
+      },
+      "id": "SL04-087",
+      "split": "calibration"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "policy_not_effective",
+      "features": {
+        "candidate_count": 0,
+        "lexical_coverage": 0.0,
+        "query_terms": 10,
+        "relative_rank_gap": null
+      },
+      "id": "SL04-088",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "policy_not_effective",
+      "features": {
+        "candidate_count": 0,
+        "lexical_coverage": 0.0,
+        "query_terms": 9,
+        "relative_rank_gap": null
+      },
+      "id": "SL04-089",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "policy_not_effective",
+      "features": {
+        "candidate_count": 0,
+        "lexical_coverage": 0.0,
+        "query_terms": 8,
+        "relative_rank_gap": null
+      },
+      "id": "SL04-090",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "unapproved_feature",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 7,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-091",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "unapproved_feature",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 8,
+        "relative_rank_gap": 0.016129010120967555
+      },
+      "id": "SL04-092",
+      "split": "development"
+    },
+    {
+      "baseline": "clarify",
+      "canonical": true,
+      "correct": true,
+      "family": "unapproved_feature",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.0,
+        "query_terms": 8,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-093",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "scheduled_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.2857142857142857,
+        "query_terms": 7,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-094",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "scheduled_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.42857142857142855,
+        "query_terms": 7,
+        "relative_rank_gap": 0.03150201673626513
+      },
+      "id": "SL04-095",
+      "split": "development"
+    },
+    {
+      "baseline": "answer",
+      "canonical": true,
+      "correct": true,
+      "family": "scheduled_exports",
+      "features": {
+        "candidate_count": 8,
+        "lexical_coverage": 0.3333333333333333,
+        "query_terms": 9,
+        "relative_rank_gap": 0.02393752867953157
+      },
+      "id": "SL04-096",
+      "split": "development"
+    }
+  ],
+  "limitations": [
+    "Features derive from lexical-control artifacts, not Gemini embeddings.",
+    "No independent label review.",
+    "Reasons map to existing ticket categories but create no ticket or operational trace.",
+    "Brier/ECE require probability forecasts; unavailable rather than fabricated."
+  ],
+  "mode": "offline shadow only; no runtime activation",
+  "operational_ticket_writes": 0,
+  "probability_status": "No probabilistic model fitted: 48 dev cases, correlated families and pending human labels are insufficient for a release claim.",
+  "provider_requests": 0,
+  "release_enabled": false,
+  "selection": "Calibration only: highest coverage at <=10% observed error with >=3 answers; fixed grid; no threshold if none qualifies.",
+  "source_sha256": "1083104f000542fc1c2611d5a72aaafb81fe742b05b748dfab05091babad603d",
+  "target": "Exact decision/evidence correctness among existing RRF answer-eligible queries; not generated-answer correctness",
+  "test_status": "Previously inspected Phase 04 test reused descriptively; not a new untouched holdout. No tuning from these test results.",
+  "threshold": null,
+  "version": "selective-shadow-v1"
+}

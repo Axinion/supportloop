@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Chicago",
+  "baseline_commit": "248720e0ef6bdff2c813588dc29f9893fcb21b06",
+  "branch": "codex/phase-00-baseline",
+  "source": "Recovery bundle; main SHA independently matched GitHub connector",
+  "environment": {
+    "node": "24.11.1",
+    "python": "3.11.11",
+    "architecture": "arm64",
+    "memory": "8 GB owner-specified; no capacity benchmark",
+    "disk": "460 GiB volume, approximately 101 GiB available at preflight"
+  },
+  "openapi_matches_checked_in": true,
+  "http_contracts": [
+    {
+      "method": "GET",
+      "path": "/health"
+    },
+    {
+      "method": "GET",
+      "path": "/ready"
+    },
+    {
+      "method": "GET",
+      "path": "/api/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/scenarios"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/{session_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/messages"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/reset"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/mode"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/{session_id}/traces"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/{run_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/{run_id}/events"
+    },
+    {
+      "method": "POST",
+      "path": "/api/runs/{run_id}/cancel"
+    },
+    {
+      "method": "POST",
+      "path": "/api/runs/{run_id}/retry"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/challenge"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/verify"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/reference"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/{session_id}/confirm"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voice-fixture"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources/{source_id}"
+    }
+  ],
+  "websocket_contract": "/api/sessions/{session_id}/voice",
+  "events": [
+    "answer.completed",
+    "answer.delta",
+    "run.cancelled",
+    "run.completed",
+    "run.failed",
+    "run.started",
+    "step.completed",
+    "step.failed",
+    "step.started",
+    "tool.completed",
+    "tool.failed",
+    "tool.started",
+    "usage.updated"
+  ],
+  "python_baseline": {
+    "discovered": 73,
+    "passed": 16,
+    "unique_errored": 57,
+    "reported_error_entries": 65,
+    "database_or_local_api_blocked": 56,
+    "sandbox_synthesis_error": 1,
+    "synthesis_isolated_rerun": "1 passed outside sandbox, 1.661 seconds",
+    "full_suite_gate": "BLOCKED; not green",
+    "offline_guard_subset": "16 passed; network and dotenv disabled"
+  },
+  "provenance": {
+    "current": "Only fresh checks in this directory",
+    "historical": "Existing docs/phase-* evidence was inspected, not rerun or promoted to current results",
+    "browser": "Actual built frontend, synthetic intercepted API; no persistence/security/backend validation"
+  },
+  "protected_sha256": {
+    "apps/web/src/use-chat.ts": "b30eba8b67227ed56f6993a40f512c29ca4c723af97ee24200c54892db963b5d",
+    "apps/web/src/use-voice.ts": "0685f8d0f60ed6660287a2daad4a87c4caa9705cae0043e1ea9f225f123d9b08",
+    "apps/web/src/api.ts": "da5fa50d3f8034a8444afbe89d050f158b54651f61671fce7ddec7ff57642191",
+    "apps/web/src/voice-protocol.ts": "59ab6e9270b8de4753ccb85d44af0008c35bdf0100a6ccd2bee43d80b09761e6",
+    "apps/web/public/voice-capture.js": "3c8f34624ad67333e1f20ddacfe42bf41b32ba89ce3deb7b420a89413f80f239",
+    "packages/shared/openapi.json": "c7d16cc41534ccfa51080f39569d76e96540d08ac40e102a7617d6b9b0191565",
+    "packages/shared/api.d.ts": "208fa8897f699f33fceebf5b7a1656e88874489b2dbb12c2e0ea2aba9c2d180d",
+    "knowledge/policies.json": "52434fa45215430659fe3feed2ee9971a3cebf2d7c985059e6e69630af1f3970",
+    "docs/phase-7/cases.json": "3e08785b994b9b95e56397e50cd518b70e344793495c24d6b31541f6ebb295c0",
+    "docs/phase-7/query-vectors.json": "32d74c1be3663b73556bac2e18ed95ea44f2d87535310c68e061c3678c15d777",
+    "package.json": "ace51625381b1c8de08f101e05577bfcbea8393f8933c807f24207272f4ccbf5",
+    "package-lock.json": "48504e812dda0ff42df26f1f3edf3f497cb7c4f90830d9d22c7a63c863dbe9ce",
+    "apps/api/requirements.txt": "408e2a53f49839952f552f12b190a1fa4dfdbbe1c893c591eca6d99245055999",
+    "apps/api/requirements-dev.txt": "830fd09808318cda83590b5b9ab7c22523e2d2a4ec5e95bac7463d4b20980d55",
+    "render.yaml": "6f9c85c99bcc1015e7461b255e1dbce20e3169444df9eeec4b018b8d1a1b9e82",
+    "Dockerfile": "1b94170142718e54d609625575ffb0d73cb66a629b70ea9d5ec6705335538ff6",
+    "db/migrations/20261129130015_phase1_foundation.sql": "a219884476b65c67d201d5b9523aed96da2b89db6692aad9603e1288d64bd7c5",
+    "db/migrations/20261129130839_preserve_creation_scenario.sql": "607418d7baf8e4e5318fab4078251d577828bb4ff491dda637d2ea834cf40d4d",
+    "db/migrations/20261129135042_streaming_runs.sql": "5f5aed8abe630759cae09d2ad664e6ff3213961bf6357108bb130fa21476639f",
+    "db/migrations/20261129181645_grounding.sql": "cbe6224d0a771548c9990f42ada37c1f4d0805550546f253d9f2ce9189fd1d6d",
+    "db/migrations/20261129182915_tools.sql": "ef2de7bf0e5394319824427de9c6f0ac61e1c50b57d19c27ebf99c1ac5194bb7",
+    "db/migrations/20261129185133_voice.sql": "4456811a9e5686fb318eaa2fcd0a7228007464de620eb6febd29a3a35d0cf894",
+    "db/migrations/20261130033520_resilience.sql": "124d672958adc698b9e2346a9140e284663efe2b3e4b4c64fea855209d5f0620",
+    "db/migrations/20261130033750_retention_policy.sql": "972f9824b135f5c9d54c253f0f15c3591bbde8d1f29efff947d311b46e61c5eb"
+  },
+  "npm_clean_install": "PASS under Node 24.11.1, offline from populated local cache",
+  "post_install_build": "PASS; build-final.txt",
+  "node_checks": "Three scripts passed; node-checks.json"
+}

@@ -1,0 +1,725 @@
+{
+  "scope": "local retrieval/gate; cache/fit/startup excluded; one sample per case/method, shared scores charged to each eligible method; not E2E provider latency",
+  "measurements": [
+    {
+      "case_id": "SL04-004",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 9.016416
+    },
+    {
+      "case_id": "SL04-004",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.095751
+    },
+    {
+      "case_id": "SL04-004",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 8.168126
+    },
+    {
+      "case_id": "SL04-005",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.6405829999999999
+    },
+    {
+      "case_id": "SL04-005",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.076959
+    },
+    {
+      "case_id": "SL04-005",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.659376
+    },
+    {
+      "case_id": "SL04-006",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.573792
+    },
+    {
+      "case_id": "SL04-006",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.073292
+    },
+    {
+      "case_id": "SL04-006",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5854579999999999
+    },
+    {
+      "case_id": "SL04-013",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.545708
+    },
+    {
+      "case_id": "SL04-013",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.0645
+    },
+    {
+      "case_id": "SL04-013",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.556917
+    },
+    {
+      "case_id": "SL04-014",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.514833
+    },
+    {
+      "case_id": "SL04-014",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.062624
+    },
+    {
+      "case_id": "SL04-014",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5279579999999999
+    },
+    {
+      "case_id": "SL04-015",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.558125
+    },
+    {
+      "case_id": "SL04-015",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.060084
+    },
+    {
+      "case_id": "SL04-015",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.572458
+    },
+    {
+      "case_id": "SL04-016",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.484209
+    },
+    {
+      "case_id": "SL04-016",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.065
+    },
+    {
+      "case_id": "SL04-016",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.49883399999999994
+    },
+    {
+      "case_id": "SL04-017",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.523417
+    },
+    {
+      "case_id": "SL04-017",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.069209
+    },
+    {
+      "case_id": "SL04-017",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.541584
+    },
+    {
+      "case_id": "SL04-018",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.531917
+    },
+    {
+      "case_id": "SL04-018",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.068958
+    },
+    {
+      "case_id": "SL04-018",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.549917
+    },
+    {
+      "case_id": "SL04-019",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.47445899999999996
+    },
+    {
+      "case_id": "SL04-019",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.058082999999999996
+    },
+    {
+      "case_id": "SL04-019",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.490209
+    },
+    {
+      "case_id": "SL04-020",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.605876
+    },
+    {
+      "case_id": "SL04-020",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.065001
+    },
+    {
+      "case_id": "SL04-020",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.618626
+    },
+    {
+      "case_id": "SL04-021",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.564708
+    },
+    {
+      "case_id": "SL04-021",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.059290999999999996
+    },
+    {
+      "case_id": "SL04-021",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.578499
+    },
+    {
+      "case_id": "SL04-025",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5125
+    },
+    {
+      "case_id": "SL04-025",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.046209
+    },
+    {
+      "case_id": "SL04-025",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.525417
+    },
+    {
+      "case_id": "SL04-026",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5688740000000001
+    },
+    {
+      "case_id": "SL04-026",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.062001
+    },
+    {
+      "case_id": "SL04-026",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5847910000000001
+    },
+    {
+      "case_id": "SL04-027",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5399160000000001
+    },
+    {
+      "case_id": "SL04-027",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.057582999999999995
+    },
+    {
+      "case_id": "SL04-027",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.556624
+    },
+    {
+      "case_id": "SL04-028",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.617375
+    },
+    {
+      "case_id": "SL04-028",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.079457
+    },
+    {
+      "case_id": "SL04-028",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5568750000000001
+    },
+    {
+      "case_id": "SL04-029",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.595667
+    },
+    {
+      "case_id": "SL04-029",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.08829200000000001
+    },
+    {
+      "case_id": "SL04-029",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.611041
+    },
+    {
+      "case_id": "SL04-030",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5779169999999999
+    },
+    {
+      "case_id": "SL04-030",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.069333
+    },
+    {
+      "case_id": "SL04-030",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5941239999999999
+    },
+    {
+      "case_id": "SL04-034",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.610751
+    },
+    {
+      "case_id": "SL04-034",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.076958
+    },
+    {
+      "case_id": "SL04-034",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.588917
+    },
+    {
+      "case_id": "SL04-035",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.565292
+    },
+    {
+      "case_id": "SL04-035",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.0805
+    },
+    {
+      "case_id": "SL04-035",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.57825
+    },
+    {
+      "case_id": "SL04-036",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.582416
+    },
+    {
+      "case_id": "SL04-036",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.079083
+    },
+    {
+      "case_id": "SL04-036",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5951660000000001
+    },
+    {
+      "case_id": "SL04-037",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5365
+    },
+    {
+      "case_id": "SL04-037",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.056958999999999996
+    },
+    {
+      "case_id": "SL04-037",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.552749
+    },
+    {
+      "case_id": "SL04-038",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5297510000000001
+    },
+    {
+      "case_id": "SL04-038",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.054208000000000006
+    },
+    {
+      "case_id": "SL04-038",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5401250000000001
+    },
+    {
+      "case_id": "SL04-039",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.535042
+    },
+    {
+      "case_id": "SL04-039",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.058498999999999995
+    },
+    {
+      "case_id": "SL04-039",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.552667
+    },
+    {
+      "case_id": "SL04-040",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.612542
+    },
+    {
+      "case_id": "SL04-040",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.082667
+    },
+    {
+      "case_id": "SL04-040",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5621670000000001
+    },
+    {
+      "case_id": "SL04-041",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.632708
+    },
+    {
+      "case_id": "SL04-041",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.085958
+    },
+    {
+      "case_id": "SL04-041",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.646999
+    },
+    {
+      "case_id": "SL04-042",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.584959
+    },
+    {
+      "case_id": "SL04-042",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.078458
+    },
+    {
+      "case_id": "SL04-042",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.599416
+    },
+    {
+      "case_id": "SL04-046",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.545334
+    },
+    {
+      "case_id": "SL04-046",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.060209
+    },
+    {
+      "case_id": "SL04-046",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.566167
+    },
+    {
+      "case_id": "SL04-047",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.60025
+    },
+    {
+      "case_id": "SL04-047",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.067167
+    },
+    {
+      "case_id": "SL04-047",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.616667
+    },
+    {
+      "case_id": "SL04-048",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.571042
+    },
+    {
+      "case_id": "SL04-048",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.060792
+    },
+    {
+      "case_id": "SL04-048",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5870839999999999
+    },
+    {
+      "case_id": "SL04-052",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.502875
+    },
+    {
+      "case_id": "SL04-052",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.06
+    },
+    {
+      "case_id": "SL04-052",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.518582
+    },
+    {
+      "case_id": "SL04-053",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.505791
+    },
+    {
+      "case_id": "SL04-053",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.052875
+    },
+    {
+      "case_id": "SL04-053",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.524834
+    },
+    {
+      "case_id": "SL04-054",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.574292
+    },
+    {
+      "case_id": "SL04-054",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.056292
+    },
+    {
+      "case_id": "SL04-054",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.587167
+    },
+    {
+      "case_id": "SL04-064",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5565829999999999
+    },
+    {
+      "case_id": "SL04-064",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.059583
+    },
+    {
+      "case_id": "SL04-064",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.567707
+    },
+    {
+      "case_id": "SL04-065",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.584083
+    },
+    {
+      "case_id": "SL04-065",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.057000999999999996
+    },
+    {
+      "case_id": "SL04-065",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.601792
+    },
+    {
+      "case_id": "SL04-066",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.563458
+    },
+    {
+      "case_id": "SL04-066",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.057624999999999996
+    },
+    {
+      "case_id": "SL04-066",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5761660000000001
+    },
+    {
+      "case_id": "SL04-070",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.687041
+    },
+    {
+      "case_id": "SL04-070",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.080042
+    },
+    {
+      "case_id": "SL04-070",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.705416
+    },
+    {
+      "case_id": "SL04-071",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.656667
+    },
+    {
+      "case_id": "SL04-071",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.07300100000000001
+    },
+    {
+      "case_id": "SL04-071",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.671751
+    },
+    {
+      "case_id": "SL04-072",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.706042
+    },
+    {
+      "case_id": "SL04-072",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.083416
+    },
+    {
+      "case_id": "SL04-072",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.7177490000000001
+    },
+    {
+      "case_id": "SL04-088",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.031334
+    },
+    {
+      "case_id": "SL04-088",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.048875
+    },
+    {
+      "case_id": "SL04-088",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.048708
+    },
+    {
+      "case_id": "SL04-089",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.026167
+    },
+    {
+      "case_id": "SL04-089",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.041916
+    },
+    {
+      "case_id": "SL04-089",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.041791999999999996
+    },
+    {
+      "case_id": "SL04-090",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.033708
+    },
+    {
+      "case_id": "SL04-090",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.048001
+    },
+    {
+      "case_id": "SL04-090",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.047001
+    },
+    {
+      "case_id": "SL04-091",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.53425
+    },
+    {
+      "case_id": "SL04-091",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.047166
+    },
+    {
+      "case_id": "SL04-091",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.550583
+    },
+    {
+      "case_id": "SL04-092",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5475409999999999
+    },
+    {
+      "case_id": "SL04-092",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.0445
+    },
+    {
+      "case_id": "SL04-092",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5594579999999999
+    },
+    {
+      "case_id": "SL04-093",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.551125
+    },
+    {
+      "case_id": "SL04-093",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.048083
+    },
+    {
+      "case_id": "SL04-093",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.567542
+    },
+    {
+      "case_id": "SL04-094",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.542958
+    },
+    {
+      "case_id": "SL04-094",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.062459
+    },
+    {
+      "case_id": "SL04-094",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.554209
+    },
+    {
+      "case_id": "SL04-095",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.545959
+    },
+    {
+      "case_id": "SL04-095",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.064167
+    },
+    {
+      "case_id": "SL04-095",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5622510000000001
+    },
+    {
+      "case_id": "SL04-096",
+      "method": "keyword",
+      "retrieval_and_gate_ms": 0.5616260000000001
+    },
+    {
+      "case_id": "SL04-096",
+      "method": "tfidf",
+      "retrieval_and_gate_ms": 0.070583
+    },
+    {
+      "case_id": "SL04-096",
+      "method": "rrf",
+      "retrieval_and_gate_ms": 0.5757920000000001
+    }
+  ]
+}

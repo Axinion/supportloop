@@ -1,0 +1,7 @@
+
+> format:check
+> prettier --check apps/web/src apps/web/vite.config.ts apps/web/tsconfig.json apps/web/index.html package.json apps/web/package.json fixtures/customers.json && .venv/bin/ruff format --check apps/api scripts/phase-1 scripts/phase-2 scripts/phase-3 scripts/phase-5 scripts/phase-6 scripts/phase-7
+
+Checking formatting...
+All matched files use Prettier code style!
+41 files already formatted

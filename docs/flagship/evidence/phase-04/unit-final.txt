@@ -1,0 +1,21 @@
+test_abstention_denominators_and_unmeasured_actions (test_evaluation.EvaluationContracts.test_abstention_denominators_and_unmeasured_actions) ... ok
+test_csv_formula_injection_escaping (test_evaluation.EvaluationContracts.test_csv_formula_injection_escaping) ... ok
+test_development_cli_is_byte_reproducible_and_no_network (test_evaluation.EvaluationContracts.test_development_cli_is_byte_reproducible_and_no_network) ... ok
+test_family_cannot_cross_splits (test_evaluation.EvaluationContracts.test_family_cannot_cross_splits) ... ok
+test_forged_citation_is_counted_as_failure (test_evaluation.EvaluationContracts.test_forged_citation_is_counted_as_failure) ... ok
+test_frozen_family_splits_and_historical_assets (test_evaluation.EvaluationContracts.test_frozen_family_splits_and_historical_assets) ... ok
+test_hash_detects_heldout_label_change (test_evaluation.EvaluationContracts.test_hash_detects_heldout_label_change) ... ok
+test_paired_family_bootstrap_is_seeded_and_preserves_pairing (test_evaluation.EvaluationContracts.test_paired_family_bootstrap_is_seeded_and_preserves_pairing) ... ok
+test_permissions_date_and_supersession_precede_ranking (test_evaluation.EvaluationContracts.test_permissions_date_and_supersession_precede_ranking) ... ok
+test_postgres_query_is_parameterized_and_bounded (test_evaluation.EvaluationContracts.test_postgres_query_is_parameterized_and_bounded) ... ok
+test_rank_ties_are_stable_and_rrf_formula_is_fixed (test_evaluation.EvaluationContracts.test_rank_ties_are_stable_and_rrf_formula_is_fixed) ... ok
+test_real_grounded_plan_normalizes_decision_and_serialized_dates (test_evaluation.EvaluationContracts.test_real_grounded_plan_normalizes_decision_and_serialized_dates) ... ok
+test_retrieval_metrics_known_multi_relevant_example (test_evaluation.EvaluationContracts.test_retrieval_metrics_known_multi_relevant_example) ... ok
+test_tfidf_normalization_oov_and_corpus_only_fit (test_evaluation.EvaluationContracts.test_tfidf_normalization_oov_and_corpus_only_fit) ... ok
+test_unanswerable_retrieval_is_undefined_not_zero (test_evaluation.EvaluationContracts.test_unanswerable_retrieval_is_undefined_not_zero) ... ok
+test_vector_only_does_not_use_keyword_veto_bypass (test_evaluation.EvaluationContracts.test_vector_only_does_not_use_keyword_veto_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.472s
+
+OK
