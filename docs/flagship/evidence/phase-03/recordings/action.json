@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "provenance": "read_only_recording",
+  "summary": {
+    "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+    "session_id": "66e5184c-d8f0-476b-a753-f150a01b9016",
+    "turn_id": "66740d00-37bb-4177-b33b-751355f6b904",
+    "retry_of": null,
+    "status": "completed",
+    "response_kind": "tools",
+    "mode": "chat",
+    "created_at": "2026-12-10T02:19:49.595389-06:00",
+    "completed_at": "2026-12-10T02:19:49.595389-06:00",
+    "execution_mode": "controlled_test",
+    "duration_ms": 3,
+    "timing_source": "monotonic",
+    "legacy_wall_ms": 7,
+    "decision": "ACTION_COMMITTED",
+    "error_class": null,
+    "recovery_hint": null,
+    "last_sequence": 7,
+    "sources": [
+      {
+        "id": "BILL-1",
+        "version": 1,
+        "checksum": "b3f16e53ef24dc98a5692c2033ad3b279f2cdb8936187dd8e0f0998515d48a51"
+      }
+    ],
+    "usage_source": "unavailable",
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null,
+    "paid_rate_estimate_usd": null
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "timestamp": "2026-12-10T08:19:49.598545Z",
+      "type": "run.started",
+      "label": "Run started",
+      "trace": {
+        "schema_version": 1,
+        "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "span_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "parent_span_id": null,
+        "elapsed_ms": 0,
+        "duration_ms": null,
+        "timing_source": "monotonic",
+        "execution_mode": "controlled_test",
+        "decision": null,
+        "source_ids": [],
+        "authorization": "owner_scoped",
+        "provider_status": "not_used"
+      },
+      "tool": null,
+      "attempt": null,
+      "source_ids": []
+    },
+    {
+      "sequence": 2,
+      "timestamp": "2026-12-10T08:19:49.599306Z",
+      "type": "tool.started",
+      "label": "execute support action \u00b7 started",
+      "trace": {
+        "schema_version": 1,
+        "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "span_id": "2f3e6a88-55b2-543e-bc20-c114920abc67",
+        "parent_span_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "elapsed_ms": 0,
+        "duration_ms": null,
+        "timing_source": "monotonic",
+        "execution_mode": "controlled_test",
+        "decision": null,
+        "source_ids": [
+          "BILL-1"
+        ],
+        "authorization": "owner_scoped",
+        "provider_status": "not_used"
+      },
+      "tool": "execute_support_action",
+      "attempt": 1,
+      "source_ids": [
+        "BILL-1"
+      ]
+    },
+    {
+      "sequence": 3,
+      "timestamp": "2026-12-10T08:19:49.600376Z",
+      "type": "tool.completed",
+      "label": "execute support action \u00b7 completed",
+      "trace": {
+        "schema_version": 1,
+        "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "span_id": "2f3e6a88-55b2-543e-bc20-c114920abc67",
+        "parent_span_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "elapsed_ms": 1,
+        "duration_ms": 1,
+        "timing_source": "monotonic",
+        "execution_mode": "controlled_test",
+        "decision": null,
+        "source_ids": [
+          "BILL-1"
+        ],
+        "authorization": "canonical_sources_checked",
+        "provider_status": "not_used"
+      },
+      "tool": "execute_support_action",
+      "attempt": 1,
+      "source_ids": [
+        "BILL-1"
+      ]
+    },
+    {
+      "sequence": 4,
+      "timestamp": "2026-12-10T08:19:49.600651Z",
+      "type": "answer.delta",
+      "label": "Answer progress recorded; text excluded",
+      "trace": null,
+      "tool": null,
+      "attempt": null,
+      "source_ids": [
+        "BILL-1"
+      ]
+    },
+    {
+      "sequence": 5,
+      "timestamp": "2026-12-10T08:19:49.601446Z",
+      "type": "step.completed",
+      "label": "answer \u00b7 completed",
+      "trace": {
+        "schema_version": 1,
+        "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "span_id": "99c13627-bbd8-5aa9-ba7c-bd19a5016092",
+        "parent_span_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "elapsed_ms": 2,
+        "duration_ms": null,
+        "timing_source": "monotonic",
+        "execution_mode": "controlled_test",
+        "decision": null,
+        "source_ids": [
+          "BILL-1"
+        ],
+        "authorization": "exact_confirmation_checked",
+        "provider_status": "not_used"
+      },
+      "tool": null,
+      "attempt": null,
+      "source_ids": []
+    },
+    {
+      "sequence": 6,
+      "timestamp": "2026-12-10T08:19:49.601740Z",
+      "type": "answer.completed",
+      "label": "Approved answer completed; text excluded",
+      "trace": {
+        "schema_version": 1,
+        "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "span_id": "99c13627-bbd8-5aa9-ba7c-bd19a5016092",
+        "parent_span_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "elapsed_ms": 3,
+        "duration_ms": null,
+        "timing_source": "monotonic",
+        "execution_mode": "controlled_test",
+        "decision": null,
+        "source_ids": [
+          "BILL-1"
+        ],
+        "authorization": "exact_confirmation_checked",
+        "provider_status": "not_used"
+      },
+      "tool": null,
+      "attempt": null,
+      "source_ids": [
+        "BILL-1"
+      ]
+    },
+    {
+      "sequence": 7,
+      "timestamp": "2026-12-10T08:19:49.602016Z",
+      "type": "run.completed",
+      "label": "Run completed",
+      "trace": {
+        "schema_version": 1,
+        "trace_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "span_id": "e1f040f8-8214-4dbd-8c8d-a51d9b19c593",
+        "parent_span_id": null,
+        "elapsed_ms": 3,
+        "duration_ms": 3,
+        "timing_source": "monotonic",
+        "execution_mode": "controlled_test",
+        "decision": null,
+        "source_ids": [
+          "BILL-1"
+        ],
+        "authorization": "exact_confirmation_checked",
+        "provider_status": "not_used"
+      },
+      "tool": null,
+      "attempt": null,
+      "source_ids": []
+    }
+  ],
+  "next_after": null,
+  "snapshot_sequence": 7,
+  "safety": "GET-only execution metadata. Message text, prompts, private notes and credentials are excluded. No provider or tool executes."
+}

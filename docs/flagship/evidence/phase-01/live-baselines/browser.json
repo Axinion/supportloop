@@ -1,0 +1,102 @@
+{
+  "provenance": "synthetic UI responses; actual built React UI; no backend validation",
+  "browser": "158.0.8127.108",
+  "captures": [
+    {
+      "width": 375,
+      "name": "empty-375",
+      "viewport": 375,
+      "documentWidth": 375,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 375,
+      "name": "cited-375",
+      "viewport": 375,
+      "documentWidth": 375,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "name": "empty-768",
+      "viewport": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "name": "cited-768",
+      "viewport": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1024,
+      "name": "empty-1024",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1024,
+      "name": "cited-1024",
+      "viewport": 1024,
+      "documentWidth": 1024,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "name": "empty-1440",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "name": "cited-1440",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 375,
+      "name": "proposal-375",
+      "viewport": 375,
+      "documentWidth": 375,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 375,
+      "name": "source-375",
+      "viewport": 375,
+      "documentWidth": 375,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "name": "inspect-1440",
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 375,
+      "name": "voice-unavailable-375",
+      "viewport": 375,
+      "documentWidth": 375,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 375,
+      "name": "storage-unavailable-375",
+      "viewport": 375,
+      "documentWidth": 375,
+      "horizontalOverflow": false
+    }
+  ],
+  "assertions": [
+    "Keyboard opens help; Escape restores opener focus",
+    "Exact simulated confirmation visible; never clicked"
+  ],
+  "unexpected": []
+}

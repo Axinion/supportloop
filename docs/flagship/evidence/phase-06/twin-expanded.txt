@@ -1,0 +1,22 @@
+waiting for server to start.... done
+server started
+Already applied: phase1_foundation
+Already applied: preserve_creation_scenario
+Already applied: streaming_runs
+Already applied: grounding
+Already applied: tools
+Already applied: voice
+Already applied: resilience
+Already applied: retention_policy
+Already applied: flagship_handoff
+Already applied: flagship_traces
+Local disposable PostgreSQL ready: verified TLS, pgvector/pg_cron, migrations, synthetic corpus vectors. No live provider access.
+{"passed": 45, "total": 48, "all_runs_success": 15}
+waiting for server to shut down.... done
+server stopped
+Traceback (most recent call last):
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-check.py", line 80, in <module>
+    subprocess.run(sys.argv[1:], cwd=ROOT, env=env, check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['.venv/bin/python', 'scripts/flagship/twin/run.py', '.local/phase06/twin-expanded.json']' returned non-zero exit status 1.

@@ -41,7 +41,7 @@ def owned(db, session_id, owner, lock=False):
 
 def state(db, row):
     messages = db.execute(
-        """SELECT id,text,role,mode,status,created_at,run_id,citations FROM supportloop.messages
+        """SELECT id,text,role,mode,status,created_at,run_id,citations,author_kind FROM supportloop.messages
            WHERE session_id=%s ORDER BY ordinal""",
         (row["id"],),
     ).fetchall()
@@ -57,7 +57,11 @@ def state(db, row):
         "SELECT payload FROM supportloop.action_ledger WHERE session_id=%s AND generation=%s ORDER BY created_at",
         (row["id"], row["generation"]),
     ).fetchall()
+    from .tickets import public_ticket
+
     return Session(
+        control_mode=row["control_mode"],
+        ticket=public_ticket(db, row),
         verified=bool(snapshot and snapshot["verified"]),
         proposal=proposal["payload"] if proposal else None,
         actions=[a["payload"] for a in actions],
@@ -82,7 +86,9 @@ def state(db, row):
 def fingerprint(body):
     # Store only a hash of request content in the retry ledger.
     return hashlib.sha256(
-        body.model_dump_json(exclude={"expected_version"}).encode()
+        body.model_dump_json(
+            exclude={"expected_version", "expected_ticket_version"}
+        ).encode()
     ).hexdigest()
 
 

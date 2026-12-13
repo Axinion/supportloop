@@ -1,0 +1,9 @@
+    1   1200 /Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/.local/postgres/runtime/bin/postgres
+44828   2096 postgres: checkpointer 
+44828    800 postgres: background writer 
+44828    752 postgres: walwriter 
+44828   1552 postgres: autovacuum launcher 
+44828    560 postgres: logical replication launcher 
+44828    944 postgres: pg_cron launcher 
+44828   4192 postgres: supportloop_local supportloop_test 127.0.0.1(52236) idle
+44828    624 postgres: supportloop_local supportloop_test 127.0.0.1(52482) idle

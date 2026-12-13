@@ -1,0 +1,17 @@
+Already applied: phase1_foundation
+Already applied: preserve_creation_scenario
+Already applied: streaming_runs
+Already applied: grounding
+Already applied: tools
+Already applied: voice
+Already applied: resilience
+Already applied: retention_policy
+Already applied: flagship_handoff
+Already applied: flagship_traces
+Local disposable PostgreSQL ready: verified TLS, pgvector/pg_cron, migrations, synthetic corpus vectors. No live provider access.
+Protocol frozen before development/calibration/test scoring.
+{"stage": "development", "cases": 48, "results": 144, "core_sha256": "7b5f7ec83d39ea522112920c636ce843623a6bdfa3d0fb663fac88d1b560812c", "success": {"keyword": 6, "tfidf": 6, "rrf": 6}}
+{"stage": "calibration", "cases": 24, "results": 72, "core_sha256": "5aefb06aea55052e98fc67a4835b37693c0ba29c6e317d1f47a03326df8421ec", "success": {"keyword": 6, "tfidf": 9, "rrf": 6}}
+{"stage": "final", "cases": 96, "results": 288, "core_sha256": "6833eed0e2ad999d9d56829d9328fd33bd18ba12d53c3eee35b7065ebbfb4dfd", "success": {"keyword": 15, "tfidf": 18, "rrf": 15}}
+waiting for server to shut down.... done
+server stopped

@@ -1,0 +1,3 @@
+PASS: 24-entry cap, deduplication/removal, expired/invalid pruning, metadata-only storage, malformed/unavailable storage fallback.
+(node:91080) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

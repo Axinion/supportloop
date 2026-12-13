@@ -1,0 +1,65 @@
+waiting for server to start.... done
+server started
+Already applied: phase1_foundation
+Already applied: preserve_creation_scenario
+Already applied: streaming_runs
+Already applied: grounding
+Already applied: tools
+Already applied: voice
+Already applied: resilience
+Already applied: retention_policy
+Already applied: flagship_handoff
+Applied: flagship_traces
+Local disposable PostgreSQL ready: verified TLS, pgvector/pg_cron, migrations, synthetic corpus vectors. No live provider access.
+test_monotonic_span_parent_and_duration_ignore_wall_clock (test_traces.MonotonicMetadata.test_monotonic_span_parent_and_duration_ignore_wall_clock) ... ok
+test_process_clock_change_does_not_fabricate_durations (test_traces.MonotonicMetadata.test_process_clock_change_does_not_fabricate_durations) ... ok
+test_controlled_voice_interruption_is_a_cancelled_voice_trace (test_traces.TraceAcceptance.test_controlled_voice_interruption_is_a_cancelled_voice_trace) ... ok
+test_database_failure_returns_sanitized_recovery_response (test_traces.TraceAcceptance.test_database_failure_returns_sanitized_recovery_response) ... ok
+test_escalation_trace_links_structured_case_without_exposing_note (test_traces.TraceAcceptance.test_escalation_trace_links_structured_case_without_exposing_note) ... ok
+test_exact_action_recording_cannot_repeat_a_receipt_or_execute_anything (test_traces.TraceAcceptance.test_exact_action_recording_cannot_repeat_a_receipt_or_execute_anything) ... ERROR
+test_filters_and_distributions_have_measured_denominators (test_traces.TraceAcceptance.test_filters_and_distributions_have_measured_denominators) ... ok
+test_grounded_trace_has_exact_sources_and_no_text_provider (test_traces.TraceAcceptance.test_grounded_trace_has_exact_sources_and_no_text_provider) ... ok
+test_lost_action_response_reconciles_one_receipt_and_original_trace (test_traces.TraceAcceptance.test_lost_action_response_reconciles_one_receipt_and_original_trace) ... ok
+test_metadata_overhead_is_bounded_without_additional_events (test_traces.TraceAcceptance.test_metadata_overhead_is_bounded_without_additional_events) ... ok
+test_owner_session_cursor_and_expiry_are_enforced (test_traces.TraceAcceptance.test_owner_session_cursor_and_expiry_are_enforced) ... ok
+test_pending_recording_is_rejected_without_recovery_or_start (test_traces.TraceAcceptance.test_pending_recording_is_rejected_without_recovery_or_start) ... ok
+test_quota_exhaustion_is_recorded_without_provider_dispatch (test_traces.TraceAcceptance.test_quota_exhaustion_is_recorded_without_provider_dispatch) ... ok
+test_replay_and_exports_exclude_arbitrary_private_and_legacy_content (test_traces.TraceAcceptance.test_replay_and_exports_exclude_arbitrary_private_and_legacy_content) ... ok
+test_reset_hides_old_generation_recordings (test_traces.TraceAcceptance.test_reset_hides_old_generation_recordings) ... ok
+test_run_and_event_pagination_are_bounded_and_duplicate_free (test_traces.TraceAcceptance.test_run_and_event_pagination_are_bounded_and_duplicate_free) ... ok
+test_sse_reconnect_returns_the_same_recorded_trace_envelopes (test_traces.TraceAcceptance.test_sse_reconnect_returns_the_same_recorded_trace_envelopes) ... ok
+test_timeout_recovery_and_usage_have_distinct_trace_ids (test_traces.TraceAcceptance.test_timeout_recovery_and_usage_have_distinct_trace_ids) ... ok
+test_trace_migration_rollback_round_trip_preserves_events_and_receipts (test_traces.TraceAcceptance.test_trace_migration_rollback_round_trip_preserves_events_and_receipts) ... ok
+
+======================================================================
+ERROR: test_exact_action_recording_cannot_repeat_a_receipt_or_execute_anything (test_traces.TraceAcceptance.test_exact_action_recording_cannot_repeat_a_receipt_or_execute_anything)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/apps/api/tests/test_traces.py", line 133, in test_exact_action_recording_cannot_repeat_a_receipt_or_execute_anything
+    any(
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/apps/api/tests/test_traces.py", line 134, in <genexpr>
+    e["trace"]["authorization"] == "exact_confirmation_checked"
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+----------------------------------------------------------------------
+Ran 19 tests in 7.292s
+
+FAILED (errors=1)
+Traceback (most recent call last):
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-db.py", line 226, in <module>
+    call(sys.argv[2:], env=environment())
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-db.py", line 24, in call
+    return subprocess.run([str(x) for x in args], cwd=ROOT, check=True, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'apps/api/tests', '-p', 'test_traces.py', '-v']' returned non-zero exit status 1.
+waiting for server to shut down.... done
+server stopped
+Traceback (most recent call last):
+  File "/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-check.py", line 23, in <module>
+    subprocess.run(
+  File "/opt/homebrew/Cellar/python@3.11/3.11.11/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/.venv/bin/python', '/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/local-db.py', 'run', '.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'apps/api/tests', '-p', 'test_traces.py', '-v']' returned non-zero exit status 1.

@@ -1,0 +1,23 @@
+{
+  "provenance": "historical same-author 50-case public retrieval/release; not a new experiment",
+  "runs": [
+    {
+      "label": "baseline",
+      "passed": 38,
+      "total": 50,
+      "scope": "Standalone public retrieval/release and unmatched-voice gate; not end-to-end task success or ASR accuracy. Same-author cases are not a blind independent benchmark. Canonical/access/effective/top-eight/evidence-score gates are unchanged.",
+      "source_sha256": "b8830ec8a23209ac3531e8afbdc7c2d8c5865f07b8dd4c79009930371bb593ed",
+      "source_path": "docs/phase-7/evaluation-baseline.json",
+      "case_sha256": "3e08785b994b9b95e56397e50cd518b70e344793495c24d6b31541f6ebb295c0"
+    },
+    {
+      "label": "final",
+      "passed": 50,
+      "total": 50,
+      "scope": "Standalone public retrieval/release and unmatched-voice gate; not end-to-end task success or ASR accuracy. Same-author cases are not a blind independent benchmark. Canonical/access/effective/top-eight/evidence-score gates are unchanged.",
+      "source_sha256": "e21dfb2cc8fa5c7827e751d27583b4c173715b803155574e31bb0ec25293b57c",
+      "source_path": "docs/phase-7/evaluation-final.json",
+      "case_sha256": "3e08785b994b9b95e56397e50cd518b70e344793495c24d6b31541f6ebb295c0"
+    }
+  ]
+}

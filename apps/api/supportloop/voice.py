@@ -176,7 +176,7 @@ class VoiceService:
     def claim(self, session_id, owner):
         with self.pool.connection() as db:
             s = owned(db, session_id, owner, lock=True)
-            if s["mode"] != "voice":
+            if s["mode"] != "voice" or s["control_mode"] != "ai":
                 raise HTTPException(409, "Select voice mode first.")
             s = db.execute(
                 "UPDATE supportloop.sessions SET voice_epoch=gen_random_uuid() WHERE id=%s RETURNING *",

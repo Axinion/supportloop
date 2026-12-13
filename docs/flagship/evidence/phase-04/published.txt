@@ -1,0 +1,1 @@
+Published deterministic aggregate JSON/CSV and versioned provenance manifest; no scoring or provider execution.

@@ -40,8 +40,12 @@ def view(row):
 
 def event(db, run, kind, payload):
     run["last_sequence"] += 1
+    from .trace_capture import capture
+
+    stamp = None if kind == "answer.delta" else capture(run, kind, payload)
     envelope = EVENT.validate_python(
         {
+            "trace": stamp,
             "schemaVersion": 1,
             "sessionId": run["session_id"],
             "runId": run["id"],
@@ -62,8 +66,8 @@ def event(db, run, kind, payload):
         ),
     )
     db.execute(
-        "UPDATE supportloop.runs SET last_sequence=%s,lease_at=now() WHERE id=%s",
-        (run["last_sequence"], run["id"]),
+        "UPDATE supportloop.runs SET last_sequence=%s,lease_at=now(),trace_clock=%s WHERE id=%s",
+        (run["last_sequence"], Jsonb(run["trace_clock"]), run["id"]),
     )
 
 
@@ -103,6 +107,8 @@ def finish_locked(db, session, run, status, code=None, reason=None):
             "UPDATE supportloop.action_proposals SET status='cancelled' WHERE run_id=%s AND status='pending'",
             (run["id"],),
         )
+    run["finish_reason"] = reason
+    run["error_code"] = code
     if status == "completed":
         event(db, run, "step.completed", {"step_id": "answer", "label": "Answer ready"})
         event(
@@ -120,6 +126,9 @@ def finish_locked(db, session, run, status, code=None, reason=None):
         event(db, run, "step.failed", {"step_id": "answer", "label": detail})
     event(db, run, "run." + status, {"detail": detail})
     if current:
+        from .tickets import from_run
+
+        from_run(db, session, run, status, reason, code)
         updated(db, session["id"])
 
 
@@ -137,6 +146,11 @@ class RunEngine:
     def __init__(self, pool, provider=None):
         self.pool = pool
         self.provider = provider or GeminiProvider()
+        self.trace_execution_mode = (
+            "runtime"
+            if isinstance(self.provider, GeminiProvider)
+            else "controlled_test"
+        )
         self.loop = asyncio.get_running_loop()
         self.worker_id = uuid4()
         self.tasks = {}
@@ -237,6 +251,11 @@ class RunEngine:
                     raise HTTPException(409, "The retry refers to another run.")
                 return run
             replay(db, session, body, kind)
+            if session["control_mode"] != "ai":
+                raise HTTPException(
+                    409,
+                    "A simulated human agent controls this conversation. Send a ticket message or wait for return to AI.",
+                )
             if voice_epoch is not None and session["voice_epoch"] != voice_epoch:
                 raise HTTPException(409, "This voice connection is obsolete.")
             if session["mode"] != ("voice" if voice else "chat"):
@@ -435,7 +454,8 @@ class RunEngine:
             if run["status"] != "pending":
                 return None
             if (
-                session["version"] != run["version"]
+                session["control_mode"] != "ai"
+                or session["version"] != run["version"]
                 or session["generation"] != run["generation"]
                 or session["expires_at"] <= datetime.now(timezone.utc)
                 or session["created_at"]
@@ -447,6 +467,7 @@ class RunEngine:
                 "UPDATE supportloop.runs SET status='running',worker_id=%s,lease_at=now() WHERE id=%s",
                 (self.worker_id, run_id),
             )
+            run["trace_execution_mode"] = self.trace_execution_mode
             event(db, run, "run.started", {"detail": None})
             event(
                 db,
@@ -512,7 +533,8 @@ class RunEngine:
             if run["status"] not in ACTIVE:
                 return False
             if (
-                session["version"] != run["version"]
+                session["control_mode"] != "ai"
+                or session["version"] != run["version"]
                 or session["generation"] != run["generation"]
                 or session["mode"] != run["mode"]
                 or session["expires_at"] <= datetime.now(timezone.utc)

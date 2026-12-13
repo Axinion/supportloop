@@ -1,0 +1,6 @@
+test_real_local_synthesis_produces_pcm (test_voice.SpeechBoundary.test_real_local_synthesis_produces_pcm) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.661s
+
+OK

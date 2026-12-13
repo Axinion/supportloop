@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: light document fits 375px
+    at check (file:///Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/phase-04-browser.mjs:22:10)
+    at file:///Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/phase-04-browser.mjs:140:7 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.11.1

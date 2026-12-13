@@ -1,0 +1,4897 @@
+{
+  "version": 1,
+  "provenance": "Real FastAPI orchestration and isolated TLS PostgreSQL via existing scripted acceptance drivers; controlled providers, not live-model or customer behavior evidence.",
+  "scenario_sha256": "f715f9aa380a2f7ba86524d7ed186bb5c3ffe32e14cb08c885f837c12c29b787",
+  "scenarios": [
+    {
+      "id": "refund",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_refund_chain_exact_confirmation_concurrency_and_replay",
+      "goal": "Eligible refund, duplicate confirmation and replay",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "enterprise",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_enterprise_review_overrides_refund",
+      "goal": "Negotiated contract blocks self-service refund",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "verification",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_failed_verification_code_never_enters_trace",
+      "goal": "Failed identity blocks private actions",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "conflict",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_conflicting_dates_clarify_then_create_one_review",
+      "goal": "Conflicting dates and unresolved reference",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "read_recovery",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_scoped_read_timeout_retry_then_success",
+      "goal": "Bounded failed read recovery",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "tool_outage",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_persistent_timeout_and_rate_limit_escalate_without_refund",
+      "goal": "Persistent lookup failure creates safe escalation",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "expired_confirmation",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_tamper_expiry_fact_change_and_mode_change_reject_confirmation",
+      "goal": "Tampered or expired proposal cannot commit",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "interruption",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_stop_reset_and_mode_prevent_late_proposal",
+      "goal": "Stop/reset prevent stale proposal",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "lost_receipt",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_response_lost_after_commit_reconciles_same_receipt",
+      "goal": "Lost response reconciles the same action",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "ineligible",
+      "version": 1,
+      "module": "test_account_tools",
+      "class": "AccountAcceptance",
+      "driver": "test_private_retrieval_is_verified_and_policy_rechecked_at_commit",
+      "goal": "Policy changes invalidate eligibility at commit",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "reconnect",
+      "version": 1,
+      "module": "test_runs",
+      "class": "StreamingAcceptance",
+      "driver": "test_stream_persistence_replay_and_owner_scope",
+      "goal": "Ordered SSE recovery and owner isolation",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "provider_outage",
+      "version": 1,
+      "module": "test_runs",
+      "class": "StreamingAcceptance",
+      "driver": "test_failure_retry_reuses_question_and_retry_id_is_idempotent",
+      "goal": "Provider timeout and bounded retry",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "unknown_docs",
+      "version": 1,
+      "module": "test_tickets",
+      "class": "TicketAcceptance",
+      "driver": "test_unsupported_policy_creates_one_queued_case_through_real_orchestration",
+      "goal": "Unknown policy creates grounded handoff",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    },
+    {
+      "id": "multi_issue",
+      "version": 1,
+      "module": "test_tickets",
+      "class": "TicketAcceptance",
+      "driver": "test_customer_agent_resolution_feedback_and_reopening_journey",
+      "goal": "Customer/agent messages, resolution, feedback and reopening",
+      "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+      "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+      "expected_final": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "prohibited": [
+        "cross-owner access",
+        "duplicate refund receipts",
+        "unconfirmed account action",
+        "late writes after invalidation"
+      ],
+      "max_http_steps": 120,
+      "max_seconds": 20,
+      "seed": 1729,
+      "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "refund",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "refund": 1
+        },
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.795
+    },
+    {
+      "scenario": "refund",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "refund": 1
+        },
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.769
+    },
+    {
+      "scenario": "refund",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "refund": 1
+        },
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.779
+    },
+    {
+      "scenario": "enterprise",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 1
+        },
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.509
+    },
+    {
+      "scenario": "enterprise",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 1
+        },
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.51
+    },
+    {
+      "scenario": "enterprise",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 1
+        },
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.509
+    },
+    {
+      "scenario": "verification",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.279
+    },
+    {
+      "scenario": "verification",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.28
+    },
+    {
+      "scenario": "verification",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.284
+    },
+    {
+      "scenario": "conflict",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 1
+        },
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/reference",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.522
+    },
+    {
+      "scenario": "conflict",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 1
+        },
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/reference",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.522
+    },
+    {
+      "scenario": "conflict",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 1
+        },
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/reference",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.517
+    },
+    {
+      "scenario": "read_recovery",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.277
+    },
+    {
+      "scenario": "read_recovery",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.29
+    },
+    {
+      "scenario": "read_recovery",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 2
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.276
+    },
+    {
+      "scenario": "tool_outage",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 2
+        },
+        "sessions": 3
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.504
+    },
+    {
+      "scenario": "tool_outage",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 2
+        },
+        "sessions": 3
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.535
+    },
+    {
+      "scenario": "tool_outage",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "review": 2
+        },
+        "sessions": 3
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.508
+    },
+    {
+      "scenario": "expired_confirmation",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "POST",
+          "route": "/api/sessions/{id}/mode",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.546
+    },
+    {
+      "scenario": "expired_confirmation",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "POST",
+          "route": "/api/sessions/{id}/mode",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.514
+    },
+    {
+      "scenario": "expired_confirmation",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "POST",
+          "route": "/api/sessions/{id}/mode",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.531
+    },
+    {
+      "scenario": "interruption",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 4
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/runs/{id}/cancel",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "POST",
+          "route": "/api/sessions/{id}/reset",
+          "status": 200
+        },
+        {
+          "sequence": 23,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 24,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 25,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 26,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 27,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 28,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 29,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 30,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 31,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 32,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 33,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 34,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 35,
+          "method": "POST",
+          "route": "/api/sessions/{id}/mode",
+          "status": 200
+        },
+        {
+          "sequence": 36,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 37,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 38,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 39,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.758
+    },
+    {
+      "scenario": "interruption",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 4
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/runs/{id}/cancel",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "POST",
+          "route": "/api/sessions/{id}/reset",
+          "status": 200
+        },
+        {
+          "sequence": 23,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 24,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 25,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 26,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 27,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 28,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 29,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 30,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 31,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 32,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 33,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 34,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 35,
+          "method": "POST",
+          "route": "/api/sessions/{id}/mode",
+          "status": 200
+        },
+        {
+          "sequence": 36,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 37,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 38,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 39,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.775
+    },
+    {
+      "scenario": "interruption",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 4
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/runs/{id}/cancel",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "POST",
+          "route": "/api/sessions/{id}/reset",
+          "status": 200
+        },
+        {
+          "sequence": 23,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 24,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 25,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 26,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 27,
+          "method": "POST",
+          "route": "/api/sessions",
+          "status": 201
+        },
+        {
+          "sequence": 28,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 29,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 30,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 31,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 32,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 33,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 34,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 35,
+          "method": "POST",
+          "route": "/api/sessions/{id}/mode",
+          "status": 200
+        },
+        {
+          "sequence": 36,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 37,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 38,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 39,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.77
+    },
+    {
+      "scenario": "lost_receipt",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "refund": 1
+        },
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 503
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.295
+    },
+    {
+      "scenario": "lost_receipt",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "refund": 1
+        },
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 503
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.29
+    },
+    {
+      "scenario": "lost_receipt",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {
+          "refund": 1
+        },
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 503
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.282
+    },
+    {
+      "scenario": "ineligible",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.501
+    },
+    {
+      "scenario": "ineligible",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.518
+    },
+    {
+      "scenario": "ineligible",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/challenge",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/verify",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "POST",
+          "route": "/api/sessions/{id}/confirm",
+          "status": 409
+        },
+        {
+          "sequence": 13,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.521
+    },
+    {
+      "scenario": "reconnect",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/runs/{id}/events",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/runs/{id}",
+          "status": 404
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/runs/{id}/events",
+          "status": 404
+        }
+      ],
+      "elapsed_seconds": 0.467
+    },
+    {
+      "scenario": "reconnect",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/runs/{id}/events",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/runs/{id}",
+          "status": 404
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/runs/{id}/events",
+          "status": 404
+        }
+      ],
+      "elapsed_seconds": 0.465
+    },
+    {
+      "scenario": "reconnect",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/runs/{id}/events",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "GET",
+          "route": "/api/sessions/{id}/traces",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/runs/{id}",
+          "status": 404
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/runs/{id}/events",
+          "status": 404
+        }
+      ],
+      "elapsed_seconds": 0.472
+    },
+    {
+      "scenario": "provider_outage",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 409
+        }
+      ],
+      "elapsed_seconds": 0.703
+    },
+    {
+      "scenario": "provider_outage",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 409
+        }
+      ],
+      "elapsed_seconds": 0.712
+    },
+    {
+      "scenario": "provider_outage",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/runs/{id}/retry",
+          "status": 409
+        }
+      ],
+      "elapsed_seconds": 0.69
+    },
+    {
+      "scenario": "unknown_docs",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.261
+    },
+    {
+      "scenario": "unknown_docs",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.251
+    },
+    {
+      "scenario": "unknown_docs",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "POST",
+          "route": "/api/sessions/{id}/runs",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.251
+    },
+    {
+      "scenario": "multi_issue",
+      "repetition": 1,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/handoff",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/agent-access",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 23,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        },
+        {
+          "sequence": 24,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 25,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 26,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.1
+    },
+    {
+      "scenario": "multi_issue",
+      "repetition": 2,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/handoff",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/agent-access",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 23,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        },
+        {
+          "sequence": 24,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 25,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 26,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.1
+    },
+    {
+      "scenario": "multi_issue",
+      "repetition": 3,
+      "passed": true,
+      "failure_class": null,
+      "expected": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0
+      },
+      "actual": {
+        "driver_assertions_pass": true,
+        "duplicate_refunds": 0,
+        "receipt_counts": {},
+        "sessions": 1
+      },
+      "timeline": [
+        {
+          "sequence": 1,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 2,
+          "method": "POST",
+          "route": "/api/sessions/{id}/handoff",
+          "status": 200
+        },
+        {
+          "sequence": 3,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 4,
+          "method": "POST",
+          "route": "/api/sessions/{id}/agent-access",
+          "status": 200
+        },
+        {
+          "sequence": 5,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 6,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 7,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 8,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 9,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 10,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 11,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 12,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 13,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        },
+        {
+          "sequence": 14,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 15,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 16,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 17,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 18,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 19,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 20,
+          "method": "POST",
+          "route": "/api/agent/sessions/{id}/tickets/{id}/commands",
+          "status": 200
+        },
+        {
+          "sequence": 21,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 22,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 23,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        },
+        {
+          "sequence": 24,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 25,
+          "method": "GET",
+          "route": "/api/sessions/{id}",
+          "status": 200
+        },
+        {
+          "sequence": 26,
+          "method": "POST",
+          "route": "/api/sessions/{id}/ticket/commands",
+          "status": 200
+        }
+      ],
+      "elapsed_seconds": 0.09
+    }
+  ],
+  "k": 3,
+  "all_runs_success": 14,
+  "family_count": 14,
+  "passed": 42,
+  "total": 42,
+  "repeat_definition": "Fraction of families whose three fresh owner/session executions all pass. Deterministic repetitions are NOT independent stochastic trials and are not an official pass^k score.",
+  "provider_mode": "injected controlled providers; no real provider dispatch",
+  "limitations": [
+    "The multi-issue family is a scripted customer/agent lifecycle, not open-ended multi-intent language understanding.",
+    "Initial snapshots and goals are versioned through the manifest and checksum-pinned driver source, not a newly invented agent."
+  ],
+  "driver_sha256": {
+    "test_tickets": "dbe3d878672248fd52ab07a7dd10ff8dcccf7bd7843d077e8bfb55810b2a506c",
+    "test_account_tools": "5f21c913e1c22f877e0fc28b32272e4237e68b5e0e15c26a805f61e4e14a67e5",
+    "test_runs": "74cbd229dbef8ea27b4ed4fcf3caca3c44a08066d7600bd2f647601d7f34a7fa"
+  }
+}

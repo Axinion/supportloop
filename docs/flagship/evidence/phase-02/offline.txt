@@ -1,0 +1,21 @@
+test_inclusive_window_settlement_contract_and_prior_action (test_account_tools.RefundEligibilityGuards.test_inclusive_window_settlement_contract_and_prior_action) ... ok
+test_broader_intent_coverage_does_not_lower_score_or_top_eight_gates (test_delivery.TopicCoverage.test_broader_intent_coverage_does_not_lower_score_or_top_eight_gates) ... ok
+test_new_support_terms_and_unknown_speech_stay_separate (test_delivery.TopicCoverage.test_new_support_terms_and_unknown_speech_stay_separate) ... ok
+test_refund_timing_and_conflicting_dates_select_the_specific_rule (test_delivery.TopicCoverage.test_refund_timing_and_conflicting_dates_select_the_specific_rule) ... ok
+test_shared_unsupported_keywords_cannot_select_unrelated_policy (test_delivery.TopicCoverage.test_shared_unsupported_keywords_cannot_select_unrelated_policy) ... ok
+test_manifest_validation_before_publication (test_grounding.GroundingGuards.test_manifest_validation_before_publication) ... ok
+test_conflicting_evidence_and_injection_withhold_answer (test_grounding.GroundingGuards.test_conflicting_evidence_and_injection_withhold_answer) ... ok
+test_rate_limit_is_classified_without_exposing_response_body (test_provider.ProviderTransportAcceptance.test_rate_limit_is_classified_without_exposing_response_body) ... ok
+test_recorded_system_prompt_and_usage_without_thought_text (test_provider.ProviderTransportAcceptance.test_recorded_system_prompt_and_usage_without_thought_text) ... ok
+test_chunked_body_rejects_actual_bytes_and_preserves_small_body (test_resilience.AdmissionBounds.test_chunked_body_rejects_actual_bytes_and_preserves_small_body) ... ok
+test_concurrent_requests_cannot_overrun_and_rollover_releases (test_resilience.AdmissionBounds.test_concurrent_requests_cannot_overrun_and_rollover_releases) ... ok
+test_long_verified_answer_uses_safe_notice_without_partial_rules (test_resilience.AdmissionBounds.test_long_verified_answer_uses_safe_notice_without_partial_rules) ... ok
+test_obsolete_synthesis_failure_cannot_overwrite_new_turn (test_resilience.AdmissionBounds.test_obsolete_synthesis_failure_cannot_overwrite_new_turn) ... ok
+test_owner_global_voice_and_key_capacity_are_independent (test_resilience.AdmissionBounds.test_owner_global_voice_and_key_capacity_are_independent) ... ok
+test_pcm_format_epoch_and_binary_header (test_voice.SpeechBoundary.test_pcm_format_epoch_and_binary_header) ... ok
+test_unreleased_and_general_model_text_never_enter_policy_audio (test_voice.SpeechBoundary.test_unreleased_and_general_model_text_never_enter_policy_audio) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.011s
+
+OK

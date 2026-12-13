@@ -1,0 +1,28 @@
+waiting for server to start.... done
+server started
+Already applied: phase1_foundation
+Already applied: preserve_creation_scenario
+Already applied: streaming_runs
+Already applied: grounding
+Already applied: tools
+Already applied: voice
+Already applied: resilience
+Already applied: retention_policy
+Already applied: flagship_handoff
+Already applied: flagship_traces
+Local disposable PostgreSQL ready: verified TLS, pgvector/pg_cron, migrations, synthetic corpus vectors. No live provider access.
+Protocol frozen before development/calibration/test scoring.
+{"stage": "development", "cases": 48, "results": 144, "core_sha256": "cd510a0dd8d9fcf0817287985f8c6c0bc8ff277534bf75ef7292aa3c84983ca7", "success": {"keyword": 42, "tfidf": 31, "rrf": 43}}
+{"stage": "calibration", "cases": 24, "results": 72, "core_sha256": "44c06c7de35fa484dc2ffb7bd6dea184a685f11d37ae7c2b80606a2bc981010c", "success": {"keyword": 12, "tfidf": 12, "rrf": 12}}
+{"stage": "final", "cases": 96, "results": 288, "core_sha256": "63f6961b96c14c4c600d5b6853ee456c7dbfdf87145271df12bb36eca954595d", "success": {"keyword": 70, "tfidf": 59, "rrf": 71}}
+waiting for server to shut down.... done
+server stopped
+Protocol frozen before development/calibration/test scoring.
+{"stage": "development", "cases": 48, "results": 144, "core_sha256": "082e862d1ef519f041b29b325057060c5f98585ba3d3f3cbb200922e190e55ee", "success": {"keyword": 42, "tfidf": 31, "rrf": 43}}
+{"stage": "calibration", "cases": 24, "results": 72, "core_sha256": "e3a81dab4e33a6dfad81c0ddfa7d2dc2d3986674f923f528a1482de3a264f9bc", "success": {"keyword": 12, "tfidf": 12, "rrf": 12}}
+{"stage": "final", "cases": 96, "results": 288, "core_sha256": "a36220e3b7c3dbaa9da9c9cd01440630c8c4c7184acf295cb280f0e81befd299", "success": {"keyword": 70, "tfidf": 59, "rrf": 71}}
+Protocol frozen before development/calibration/test scoring.
+{"stage": "development", "cases": 48, "results": 144, "core_sha256": "082e862d1ef519f041b29b325057060c5f98585ba3d3f3cbb200922e190e55ee", "success": {"keyword": 42, "tfidf": 31, "rrf": 43}}
+{"stage": "calibration", "cases": 24, "results": 72, "core_sha256": "e3a81dab4e33a6dfad81c0ddfa7d2dc2d3986674f923f528a1482de3a264f9bc", "success": {"keyword": 12, "tfidf": 12, "rrf": 12}}
+{"stage": "final", "cases": 96, "results": 288, "core_sha256": "a36220e3b7c3dbaa9da9c9cd01440630c8c4c7184acf295cb280f0e81befd299", "success": {"keyword": 70, "tfidf": 59, "rrf": 71}}
+PASS: all PostgreSQL core stages and full portable fixture core are byte-identical across repeated executions; measured timings remain separate. No parameter tuning between holdout repetitions.

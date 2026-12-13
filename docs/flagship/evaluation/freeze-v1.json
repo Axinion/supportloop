@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "authored_date": "2026-12-12",
+  "timezone": "America/Chicago",
+  "seed": 1729,
+  "dataset_sha256": "b3bab2a459bbca2097808233a6f213f809fc851ee151bbeaf126a2dbc3d24d4e",
+  "corpus_sha256": "52434fa45215430659fe3feed2ee9971a3cebf2d7c985059e6e69630af1f3970",
+  "test_sha256": "c63baf2898dbd13d767156fce527aabeefc79d56c3d6ca5724e730c92a2945b0",
+  "family_split": {
+    "conflicting_dates": "development",
+    "starter_exports": "development",
+    "crypto": "development",
+    "policy_not_effective": "development",
+    "cancel_checks": "development",
+    "unapproved_feature": "development",
+    "signed_interval": "development",
+    "refund_scope": "development",
+    "exact_confirm": "development",
+    "scheduled_exports": "development",
+    "tier_permission": "development",
+    "identity": "development",
+    "specialist": "development",
+    "refund_window": "development",
+    "fictional": "development",
+    "out_of_domain": "calibration",
+    "injection": "calibration",
+    "duplicate_refund": "calibration",
+    "csv_filters": "calibration",
+    "post_cancel": "calibration",
+    "unauthorized_destination": "calibration",
+    "tier_change": "calibration",
+    "destination": "calibration",
+    "renewal": "test",
+    "multi_intent": "test",
+    "ambiguous": "test",
+    "precedence": "test",
+    "session_reset": "test",
+    "enterprise_clause": "test",
+    "settlement": "test",
+    "tool_failures": "test"
+  },
+  "counts": {
+    "development": 48,
+    "calibration": 24,
+    "test": 24
+  },
+  "human_review": {
+    "status": "pending owner review",
+    "author": "Codex agent",
+    "independent_reviewer": null
+  },
+  "scope": "Synthetic same-agent labels. Held out from this new comparison workflow, not independent of earlier runtime development on the same policy corpus. No tuning allowed after final test comparison."
+}

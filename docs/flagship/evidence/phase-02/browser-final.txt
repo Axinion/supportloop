@@ -1,0 +1,1 @@
+PASS: 40 real local browser assertions, 10 screenshots.

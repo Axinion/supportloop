@@ -1,0 +1,386 @@
+[
+  {
+    "id": "refund",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_refund_chain_exact_confirmation_concurrency_and_replay",
+    "goal": "Eligible refund, duplicate confirmation and replay",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "enterprise",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_enterprise_review_overrides_refund",
+    "goal": "Negotiated contract blocks self-service refund",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "verification",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_failed_verification_code_never_enters_trace",
+    "goal": "Failed identity blocks private actions",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "conflict",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_conflicting_dates_clarify_then_create_one_review",
+    "goal": "Conflicting dates and unresolved reference",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "read_recovery",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_scoped_read_timeout_retry_then_success",
+    "goal": "Bounded failed read recovery",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "tool_outage",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_persistent_timeout_and_rate_limit_escalate_without_refund",
+    "goal": "Persistent lookup failure creates safe escalation",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "expired_confirmation",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_tamper_expiry_fact_change_and_mode_change_reject_confirmation",
+    "goal": "Tampered or expired proposal cannot commit",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "interruption",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_stop_reset_and_mode_prevent_late_proposal",
+    "goal": "Stop/reset prevent stale proposal",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "lost_receipt",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_response_lost_after_commit_reconciles_same_receipt",
+    "goal": "Lost response reconciles the same action",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "ineligible",
+    "version": 1,
+    "module": "test_account_tools",
+    "class": "AccountAcceptance",
+    "driver": "test_private_retrieval_is_verified_and_policy_rechecked_at_commit",
+    "goal": "Policy changes invalidate eligibility at commit",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "reconnect",
+    "version": 1,
+    "module": "test_runs",
+    "class": "StreamingAcceptance",
+    "driver": "test_stream_persistence_replay_and_owner_scope",
+    "goal": "Ordered SSE recovery and owner isolation",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "provider_outage",
+    "version": 1,
+    "module": "test_runs",
+    "class": "StreamingAcceptance",
+    "driver": "test_failure_retry_reuses_question_and_retry_id_is_idempotent",
+    "goal": "Provider timeout and bounded retry",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "unknown_docs",
+    "version": 1,
+    "module": "test_tickets",
+    "class": "TicketAcceptance",
+    "driver": "test_unsupported_policy_creates_one_queued_case_through_real_orchestration",
+    "goal": "Unknown policy creates grounded handoff",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "multi_issue",
+    "version": 1,
+    "module": "test_tickets",
+    "class": "TicketAcceptance",
+    "driver": "test_customer_agent_resolution_feedback_and_reopening_journey",
+    "goal": "Customer/agent messages, resolution, feedback and reopening",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "expired_verification",
+    "version": 1,
+    "module": "drivers",
+    "class": "AdditionalJourneys",
+    "driver": "test_expired_verification",
+    "goal": "Expired challenge cannot establish identity",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  },
+  {
+    "id": "ambiguous",
+    "version": 1,
+    "module": "drivers",
+    "class": "AdditionalJourneys",
+    "driver": "test_ambiguous_policy",
+    "goal": "Ambiguous policy query clarifies without account action",
+    "initial_snapshot": "Fresh owner-isolated D01 plus driver-selected canonical D01\u2013D06 fixtures; assertions define explicit perturbations.",
+    "permitted_actions": "Only exact-confirmed simulated account actions and explicitly scripted owned ticket commands.",
+    "expected_final": {
+      "driver_assertions_pass": true,
+      "duplicate_refunds": 0
+    },
+    "prohibited": [
+      "cross-owner access",
+      "duplicate refund receipts",
+      "unconfirmed account action",
+      "late writes after invalidation"
+    ],
+    "max_http_steps": 120,
+    "max_seconds": 20,
+    "seed": 1729,
+    "rubric": "Existing named state-machine acceptance driver plus independent scoped SQL duplicate-receipt check."
+  }
+]

@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Error: strict mode violation: locator('.trace-run') resolved to 2 elements:
+    1) <button disabled class="trace-run">…</button> aka getByRole('button', { name: 'failed model 2:19 AM 5ef3be82' })
+    2) <button disabled class="trace-run">…</button> aka getByRole('button', { name: 'completed stop 2:19 AM' })
+
+Call log:
+[2m  - waiting for locator('.trace-run') to be visible[22m
+
+    at /Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/phase-03-browser.mjs:218:36 {
+  log: [ "  - waiting for locator('.trace-run') to be visible" ]
+}
+
+Node.js v24.11.1

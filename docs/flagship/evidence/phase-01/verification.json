@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Chicago",
+  "baseline_commit": "248720e0ef6bdff2c813588dc29f9893fcb21b06",
+  "branch": "codex/phase-01-ui",
+  "state": "local uncommitted implementation; available UI/client gates pass; full integration pending",
+  "provider_calls": 0,
+  "production_mutations": 0,
+  "new_application_dependencies": 0,
+  "new_migrations": 0,
+  "checks": {
+    "build": "pass",
+    "lint": "pass",
+    "format": "pass",
+    "offline_python": 16,
+    "fixture_browser": 47,
+    "synthetic_live_client": 15,
+    "synthetic_live_presentation_captures": 13,
+    "original_audio_recovery_scripts": 3,
+    "history_metadata": "pass",
+    "protected_files_unchanged": 24,
+    "canonical_public_fixture_sources": 20,
+    "openapi": "unchanged"
+  },
+  "contrast_min": {
+    "light": 4.812244086847428,
+    "dark": 6.192438252850762
+  },
+  "blockers": [
+    "56 original database/API integration cases require isolated PostgreSQL/pgvector and local API; suite not rerun with unchanged prerequisites",
+    "Vosk model and fresh physical voice/acoustic acceptance unavailable",
+    "Live provider/account billing/host capacity not revalidated; no live calls made"
+  ],
+  "provenance": {
+    "fixture": "Actual built UI, public synthetic seeds, no API calls",
+    "client": "Actual live hooks against disposable localhost HTTP/SSE; no backend security/atomicity claim",
+    "historical": "Phase 00 full-run errors and original model evaluation remain separate"
+  },
+  "source_sha256": {
+    "PROJECT_HANDOFF.md": "1f53d53457262caaeaa219e707d837ba51ec99324073fa4584e2c2e6965d2178",
+    "README.md": "8c228d9690e5993ea4e8cffc815197be5580716687aed7987e73b634cb85a90b",
+    "apps/web/src/account-controls.tsx": "7a5e9667127b227335a7bd0e6ca53cf75f8d76aea2b49c2d15471516d2261e3e",
+    "apps/web/src/api.ts": "da5fa50d3f8034a8444afbe89d050f158b54651f61671fce7ddec7ff57642191",
+    "apps/web/src/components/app-shell.tsx": "c1097d23ec26d4a12d8437b1542de9efd4b70975de9000c8ca6b6dd8b38fc4dd",
+    "apps/web/src/components/conversation.tsx": "523e5d4f29503cb73c7fd41fb1110cf3965a528f0e5a7b2f786596ad9059e959",
+    "apps/web/src/components/diagnostics.tsx": "f4f2433df229b7df1812fe6ea30714ffae46792e2997dddb18ec525a1054ea93",
+    "apps/web/src/components/modal.tsx": "c5cc3c6c674d3395a4985083919ab58f39e55a7528e84ccf1218a3764266369c",
+    "apps/web/src/components/source-drawer.tsx": "306e86a727a6d639ded8359cebb3fd3126cd39ad7e10b970ba30d1eb28d61b5f",
+    "apps/web/src/components/ui/button.tsx": "32d518845d2aa069d9bbb764dd45aff212b79a3762cc7429c7c5aca2e89994ec",
+    "apps/web/src/components/voice-panel.tsx": "d21038a55b3eed23ce530ab27d8f6177b94a45b20483c46f2ce7fd0abfbc503d",
+    "apps/web/src/fixture-workspace.tsx": "20c73ef38be1168137e26280b9f34c5c2d0d38caef244ef56c2d74d0b3d770c4",
+    "apps/web/src/fixtures/public-demo.json": "106760dd17013c3102dcc42b2f114d6bfc6d8db62ef2cad86886f243894ed441",
+    "apps/web/src/history.ts": "44ece22a6a88873e867b98a1d043e46fc5dace43ea4e396eab5ab27281a8d293",
+    "apps/web/src/live-workspace.tsx": "591d3d2b289dd230aeec7d0b41b393de28e2566692b47af0a828c2eb1745977e",
+    "apps/web/src/main.tsx": "c0687d44d92136392937d435af6c7bb55f255c96ffd009d0a228cd5e25e6cf38",
+    "apps/web/src/style.css": "c69081313f3fec8245a2c7ef4c983d8fc7a2b04f4f260452ce37689c1718d93d",
+    "apps/web/src/theme.ts": "1438559e8d5f4dfb60c687be523fdb0d1d13eb92eb7f721473275d795afc86cd",
+    "apps/web/src/use-chat.ts": "b30eba8b67227ed56f6993a40f512c29ca4c723af97ee24200c54892db963b5d",
+    "apps/web/src/use-voice.ts": "0685f8d0f60ed6660287a2daad4a87c4caa9705cae0043e1ea9f225f123d9b08",
+    "apps/web/src/voice-protocol.ts": "59ab6e9270b8de4753ccb85d44af0008c35bdf0100a6ccd2bee43d80b09761e6",
+    "scripts/flagship/capture-baseline.mjs": "869a0fc13dab7f731ff1d994c61fdf6b9e72f6bce9b8498faf2d4d50d2e4ddbd",
+    "scripts/flagship/check-baseline.py": "fee95ebd8f00e7cc95ae7b33a060ddb0e01427e824769d51b856524c21b692be",
+    "scripts/flagship/check-ui-contracts.py": "482b929910d676e6d47dcca9a0dc484b1b125edf7b488c7af30db2c6daa7b007",
+    "scripts/flagship/phase-01-live-client.mjs": "fc7dc07fc3917c21cf0e2f452798abc1f7cc1b853cbedcfd850865dda8907b21",
+    "scripts/flagship/phase-01-smoke.mjs": "5cd9c9571aeb95c3a49935b3e07debef6aa2e89ed23730f3bdb061b68e24b89a",
+    "scripts/flagship/test-history.mjs": "d43b8e932acdd06cf04a99b9ece807c3e54fb60bce5c66b0ff10bbea406f3a81"
+  },
+  "built_assets": {
+    "apps/web/dist/voice-capture.js": {
+      "bytes": 1187,
+      "sha256": "3c8f34624ad67333e1f20ddacfe42bf41b32ba89ce3deb7b420a89413f80f239"
+    },
+    "apps/web/dist/index.html": {
+      "bytes": 578,
+      "sha256": "36ba86734338464adcde18fc404b6de9c0a793d4b00a553be62c4f0a0c9241c3"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-600-normal-DRtaDpgU.woff": {
+      "bytes": 10024,
+      "sha256": "f70e6bb2170e2ab7bfc23a021af0663dce4df0b502173c9c5135015d7fed457a"
+    },
+    "apps/web/dist/assets/index-DywL5IkV.css": {
+      "bytes": 40968,
+      "sha256": "df759aeb5d2d2151a0310468b9ac0831e57e8a3a6eee6984085e2354bbb975c7"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-600-normal-4vooXBpG.woff2": {
+      "bytes": 7420,
+      "sha256": "6406eb05e2eb50779cb95ee8745c98ad23cce7e67d752822782453da7f6b4491"
+    },
+    "apps/web/dist/assets/dm-sans-latin-700-normal-CUSSCpQX.woff": {
+      "bytes": 18504,
+      "sha256": "af422a448ac00679a8dbb13532db3616829c5a35b58d3eeea5903ce17ad2e36a"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-400-normal-BtiwyxMk.woff2": {
+      "bytes": 7364,
+      "sha256": "962730c6ff7595f9499b0d963a3bccb2139d793f0fb31fbd87aed1881c020e0a"
+    },
+    "apps/web/dist/assets/dm-sans-latin-600-normal-Aqo67rzb.woff2": {
+      "bytes": 14144,
+      "sha256": "6bb2b2645ba5eeaecf56322c543fa3a75b87b927977b9c03b1dabc4205089120"
+    },
+    "apps/web/dist/assets/index-DV4qN8Tj.js": {
+      "bytes": 324219,
+      "sha256": "f6b848fea7bbb220660ce6e0f80d474548e3d484fc73365159b0d784fecd0f4d"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-700-normal-BLI3TTWz.woff": {
+      "bytes": 10012,
+      "sha256": "56084e69490970432de58b4a2406ee4daa1f58d90f9600ae3fda0e895a6355e7"
+    },
+    "apps/web/dist/assets/dm-sans-latin-500-normal-B9HHJjqV.woff2": {
+      "bytes": 14304,
+      "sha256": "19bf1984956517c35c2bd35b6cdedac12a21d6fcd3596c614ecdfb88b648909d"
+    },
+    "apps/web/dist/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2": {
+      "bytes": 14200,
+      "sha256": "4ab51eb2cd7305d177187908d6397474d4520663f6c6e572feb0a64f4fa80006"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-700-normal-CJIcxD6K.woff2": {
+      "bytes": 7452,
+      "sha256": "f6640907b94df0d227f26e2fcb6db2497d6c44c4b68f731ea1e06f5b45e2e91b"
+    },
+    "apps/web/dist/assets/DM-Sans-OFL.txt": {
+      "bytes": 4502,
+      "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-500-normal-BJfUCQsA.woff2": {
+      "bytes": 7432,
+      "sha256": "e0a1d21584ba00798a3dbe90ef5f8a162741d454f52ab66630f9dc41da372b3d"
+    },
+    "apps/web/dist/assets/dm-sans-latin-700-normal-DvUfVpUG.woff2": {
+      "bytes": 14348,
+      "sha256": "35c5efa0e5daa52ee5c6500f5be354bf751fb65c4e49e1d6806c6eb5883e8fe9"
+    },
+    "apps/web/dist/assets/dm-sans-latin-600-normal-BmdmIIQ2.woff": {
+      "bytes": 18320,
+      "sha256": "e7351257e49400eff05aca30a2007289194a900860d30c30770d8b8732897564"
+    },
+    "apps/web/dist/assets/dm-sans-latin-500-normal-Dr3UlScf.woff": {
+      "bytes": 18520,
+      "sha256": "7deb957e430b780ee3272d801af4f9f2211b1330ec40a312a8f25309eacb4034"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-500-normal-DR84L5F-.woff": {
+      "bytes": 10068,
+      "sha256": "e1f67472aa96c6f60969c696ba8a9d36ed8ea26c2ff5c3e27ee29c664911575d"
+    },
+    "apps/web/dist/assets/dm-sans-latin-ext-400-normal-BjWJ59Pq.woff": {
+      "bytes": 9976,
+      "sha256": "3d63423c3204f61bb196d1ae3729b7f2871d87abd4403d198f4810923888c016"
+    },
+    "apps/web/dist/assets/dm-sans-latin-400-normal-BwCSEQnW.woff": {
+      "bytes": 18356,
+      "sha256": "38702875fe179437d200e7ba6f7fab4d497ffe48117ef332029b2081751186ad"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "fixture-browser/dark-1024.png",
+      "sha256": "7b7c0256fc7ea4fea64c2d6a2e8672f07ade2de55aa17a46093bd66faafaf301"
+    },
+    {
+      "path": "fixture-browser/dark-1440.png",
+      "sha256": "2d1bbf8d994fff053346963690761bc354bf38cd93c4d213a0d8fdf9aac542e4"
+    },
+    {
+      "path": "fixture-browser/dark-375.png",
+      "sha256": "7ccea22c74e8094d0e1389ed73c94411e47367ed973ddbf57c84199fe41ae0ce"
+    },
+    {
+      "path": "fixture-browser/dark-768.png",
+      "sha256": "9ab7e4c9528a9a76f3a21bb8711a688ca1d4d50cf5c694ace442ac48da43d997"
+    },
+    {
+      "path": "fixture-browser/light-1024.png",
+      "sha256": "514d20da6bbbda07d0edfcb10481c7355e669b2494a780886920429d8ab03227"
+    },
+    {
+      "path": "fixture-browser/light-1440.png",
+      "sha256": "f9231dac63d07883fff3ac3cc0ac800a913b316018187b24ba3069a0510470f9"
+    },
+    {
+      "path": "fixture-browser/light-375.png",
+      "sha256": "df9f44b330458a3c34816329e9ae7e2e272955e3f46ef7e5f8d682f69cca5c43"
+    },
+    {
+      "path": "fixture-browser/light-768.png",
+      "sha256": "ba54bdfc835fa6a3aa973af1b735b0924fe1c314b24ddbd1fbf38eda7d33760d"
+    },
+    {
+      "path": "fixture-browser/source-dark.png",
+      "sha256": "0f3b32411438f8256088ac7d668848999c6339bb88c477d77d7d6e46c30207e7"
+    },
+    {
+      "path": "live-baselines/cited-1024.png",
+      "sha256": "415bfbf916e84b0ba95ae0897b4ea02d3cfb4d6271b8700400955d0b56298f44"
+    },
+    {
+      "path": "live-baselines/cited-1440.png",
+      "sha256": "2ccce48931349a267883a5f856fa701836732a715bfb3c32ce5cb75336f2a264"
+    },
+    {
+      "path": "live-baselines/cited-375.png",
+      "sha256": "b3a46321471f01982e54693bbabf93711ec3980e86f8f2e58a4ff97c74e0d9aa"
+    },
+    {
+      "path": "live-baselines/cited-768.png",
+      "sha256": "de9fb5ed9467d7ee77c788ebc0ab2bf8f289a9e0091cd15ae130007732d3c58e"
+    },
+    {
+      "path": "live-baselines/empty-1024.png",
+      "sha256": "6e67dc519e8386e57f661c021175b557c19f70419fc4ee55b86afe3a0fb8f8df"
+    },
+    {
+      "path": "live-baselines/empty-1440.png",
+      "sha256": "192036158beda846ce05a1ad13342c11a4ca783f8bad4e35ff3b793b623261c8"
+    },
+    {
+      "path": "live-baselines/empty-375.png",
+      "sha256": "b64d45b8ba8f0131c3fb1d2924d121ec97436c90cd54775f09b5202f8a5d7869"
+    },
+    {
+      "path": "live-baselines/empty-768.png",
+      "sha256": "a32d7fc05120a18315e9bb8450222fd0082b1d8d85ca91b8f6f784f6e7186b69"
+    },
+    {
+      "path": "live-baselines/inspect-1440.png",
+      "sha256": "ebda255081ee6f32add787c9811207009113456ce0b99a3ebee83d561311dcd2"
+    },
+    {
+      "path": "live-baselines/proposal-375.png",
+      "sha256": "e3503792762f870f09b6e94123ee1ad987e2abc2ff24c638f779a9274ca1d59c"
+    },
+    {
+      "path": "live-baselines/source-375.png",
+      "sha256": "ef3d7cc60272256b1f72debdb2b0efa2fd56b307b72b63e833338a534fc7443c"
+    },
+    {
+      "path": "live-baselines/storage-unavailable-375.png",
+      "sha256": "ec49e2ee9d2c7d64d6c673d52e297a2d3622263f7b496f30887b5361d3598e73"
+    },
+    {
+      "path": "live-baselines/voice-unavailable-375.png",
+      "sha256": "d46bb3c65211821dc08c42418947e5cbad04b612b5fef9605accd9450af471d9"
+    },
+    {
+      "path": "live-client/live-confirmation-375.png",
+      "sha256": "9861be564d81698c32063dd270d3704f8adb9bf8f528e8066092116524d66498"
+    }
+  ]
+}

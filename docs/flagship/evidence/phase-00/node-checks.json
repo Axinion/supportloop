@@ -1,0 +1,31 @@
+[
+  {
+    "command": [
+      "node",
+      "scripts/phase-5/test-audio.mjs"
+    ],
+    "exit_code": 0,
+    "stdout": "Passed resampling at three input rates, silent monitoring, and stale/gapped audio rejection.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-vm-modules",
+      "scripts/phase-6/test-voice-recovery.mjs"
+    ],
+    "exit_code": 0,
+    "stdout": "Passed denied permission, late permission, disconnect resource cleanup, idempotent stop, and AudioContext failure recovery.\n",
+    "stderr": "(node:23327) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-vm-modules",
+      "scripts/phase-7/test-api-recovery.mjs"
+    ],
+    "exit_code": 0,
+    "stdout": "Passed HTML cold-start, Retry-After, sanitized network failure and valid JSON recovery.\n",
+    "stderr": "(node:23328) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  }
+]

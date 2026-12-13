@@ -1,0 +1,7 @@
+{
+  "preexisting_server_only": true,
+  "new_server_started": false,
+  "lab_url": "http://127.0.0.1:48240/?workspace=evaluation",
+  "verified_static_build": true,
+  "main_asset_matches_build": true
+}

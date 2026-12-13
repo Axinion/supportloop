@@ -1,0 +1,7 @@
+{
+  "local_test_database_stopped": true,
+  "test_api_48241_stopped": true,
+  "browser_and_fixture_closed": "browser-reviewed process exited 0; browser/server close in finally",
+  "preexisting_api_48240": "left untouched; it predates this phase, so no user process was killed",
+  "no_permanent_preview_started": true
+}
