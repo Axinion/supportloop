@@ -1,0 +1,16 @@
+waiting for server to start.... done
+server started
+Already applied: phase1_foundation
+Already applied: preserve_creation_scenario
+Already applied: streaming_runs
+Already applied: grounding
+Already applied: tools
+Already applied: voice
+Already applied: resilience
+Already applied: retention_policy
+Already applied: flagship_handoff
+Already applied: flagship_traces
+Local disposable PostgreSQL ready: verified TLS, pgvector/pg_cron, migrations, synthetic corpus vectors. No live provider access.
+PASS: 10 real local updated-framework browser assertions; 2 screenshots; one page/context.
+waiting for server to shut down.... done
+server stopped

@@ -1,3 +1,5 @@
+import { readLoop, selectGap, writeLoop } from "../fixture-loop";
+import RECEIPT from "../fixtures/release-v1.json";
 import { useState } from "react";
 import RAW from "../fixtures/gaps-v1.json?raw";
 import PUBLIC from "../fixtures/public-demo.json";
@@ -41,6 +43,7 @@ export function GapExplorer({ evaluationId }: { evaluationId: string }) {
     drafts[selected] ??
     "Draft outline only: describe the unresolved question and request approved policy facts. Do not invent a rule.";
   function setDraft(value: string) {
+    revokeRelease();
     setDrafts((d) => ({ ...d, [selected]: value }));
   }
   const [target, setTarget] = useState("");
@@ -49,8 +52,15 @@ export function GapExplorer({ evaluationId }: { evaluationId: string }) {
   const [detail, setDetail] = useState(false);
   const cluster = clusters.find((c) => c.id === selected);
   const locked = history.length >= 40;
+  const [handoffStatus, setHandoffStatus] = useState("");
+  function revokeRelease() {
+    const s = readLoop();
+    if (s.gap === selected || s.gap === target)
+      writeLoop({ ...s, gap: null, stage: "draft", evaluation: null });
+  }
   function record(status: string) {
     if (!cluster || locked) return;
+    if (status !== "reviewed_demo") revokeRelease();
     setStates((s) => ({ ...s, [cluster.id]: status }));
     setHistory((h) => [
       ...h,
@@ -61,6 +71,7 @@ export function GapExplorer({ evaluationId }: { evaluationId: string }) {
     if (!cluster || !target || target === cluster.id || locked) return;
     const to = clusters.find((c) => c.id === target);
     if (!to) return;
+    revokeRelease();
     const members = [...new Set([...to.members, ...cluster.members])];
     setClusters((cs) =>
       cs
@@ -284,6 +295,31 @@ export function GapExplorer({ evaluationId }: { evaluationId: string }) {
             this page; export to retain them. No article is published or
             ingested.
           </p>
+          <p>
+            The bounded release candidate is a separate fixed clarification
+            note, not automatic publication of edited draft text. Only the
+            backup clarification gap has a release candidate.
+          </p>
+          <Button
+            variant="outline"
+            disabled={
+              states[selected] !== "reviewed_demo" ||
+              selected !== RECEIPT.gap_id ||
+              [...cluster.members].sort().join() !==
+                [...RECEIPT.summary_ids].sort().join() ||
+              locked
+            }
+            onClick={() =>
+              setHandoffStatus(
+                selectGap(selected)
+                  ? "Gap evidence linked to bounded release below."
+                  : "Browser storage unavailable; handoff not saved.",
+              )
+            }
+          >
+            Link gap evidence to fixture release
+          </Button>
+          <p role="status">{handoffStatus}</p>
           <Button variant="outline" onClick={save}>
             Export knowledge proposal
           </Button>

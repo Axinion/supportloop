@@ -17,10 +17,16 @@ with patch("dotenv.load_dotenv", return_value=False):
 baseline = json.loads(
     (ROOT / "docs/flagship/evidence/phase-00/baseline.json").read_text()
 )
+from security_contracts import check_dependency_delta  # noqa: E402
+
+reviewed_security = check_dependency_delta(baseline)
 changed = [
     name
     for name, digest in baseline["protected_sha256"].items()
-    if name not in {"packages/shared/openapi.json", "packages/shared/api.d.ts"}
+    if name
+    not in (
+        {"packages/shared/openapi.json", "packages/shared/api.d.ts"} | reviewed_security
+    )
     and hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest
 ]
 assert not changed, f"Protected baseline changed: {changed}"
@@ -117,7 +123,7 @@ for source, document in zip(fixture["sources"], expected, strict=True):
                 f"Noncanonical fixture {source['id']}:{name}"
             )
 print(
-    f"PASS: {len(baseline['protected_sha256']) - 2} immutable protected files unchanged; "
+    f"PASS: {len(baseline['protected_sha256']) - 4} immutable protected files unchanged; exact reviewed dependency/Docker security deltas; "
     f"all 27 Phase 02 paths/models preserved with reviewed optional additions and 3 new read-only paths; "
     f"generated OpenAPI current; {len(expected)} canonical public fixture sources."
 )

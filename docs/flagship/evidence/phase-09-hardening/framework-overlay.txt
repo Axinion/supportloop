@@ -1,0 +1,12 @@
+/Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/.local/phase09-hardening/overlay/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_host_header_cannot_change_path_or_url_authority (test_framework_security.FrameworkSecurityTests.test_host_header_cannot_change_path_or_url_authority) ... ok
+test_invalid_json_body_is_sanitized_and_host_is_rejected (test_framework_security.FrameworkSecurityTests.test_invalid_json_body_is_sanitized_and_host_is_rejected) ... ok
+test_overlapping_reversed_ranges_merge_and_valid_ranges_still_work (test_framework_security.FrameworkSecurityTests.test_overlapping_reversed_ranges_merge_and_valid_ranges_still_work) ... ok
+test_published_schema_is_exact_and_has_no_input_context_echo (test_framework_security.FrameworkSecurityTests.test_published_schema_is_exact_and_has_no_input_context_echo) ... ok
+test_schema_wrapper_does_not_remove_required_or_unrelated_fields (test_framework_security.FrameworkSecurityTests.test_schema_wrapper_does_not_remove_required_or_unrelated_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.170s
+
+OK

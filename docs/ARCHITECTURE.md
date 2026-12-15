@@ -93,3 +93,20 @@ The Lab presents public-source comparison and in-memory merge/dismiss/address/dr
 A standard-library seeded generator produces aggregate traffic and individual synthetic error tickets. Fixed count and rolling median/MAD rate detectors share warmup, volume, persistence and cooldown gates. Public versioned artifacts feed the existing Evaluation Lab with no new API, model, dependency or database schema. Grouping uses explicit feature taxonomy, not learned semantics.
 
 Review is in-memory: triage → simulated verify → explicit public-notice approval. Feature/time relevance gates the agent/customer response preview; dismissal and merge revoke approval. No operational conversation, policy or ingestion changes. Release proximity is explicitly non-causal. Durable cross-workspace provenance and live notice integration remain pending. [Phase 08](flagship/phase-08.md) defines event metrics, assumptions, evidence and resource limits.
+
+## Flagship Phase 09: bounded local release loop
+
+A controlled owned API question now demonstrates missing-evidence ticket → scoped trace → proposed regression case, kept outside the frozen benchmark. The artifact’s link to the existing backup gap is an explicit fixture topic link, not a recomputed clustering result. The Lab exports the proposal and shows trace/ticket lineage without exposing a session ID or private notes.
+
+The bounded release CLI validates the original corpus hash, fixed public document/version/effective date and gap/evaluation provenance. Its simulated approval binds exact candidate/evaluation hashes. It calls the existing advisory-lock atomic `publish`, verifies canonical evidence and tamper rejection, restores prior rows/vectors through the same function, checks snapshot equality and forces transaction rollback. It refuses all but the provider-disabled disposable loopback DB. This is an ingestion rehearsal, not a committed release or production publication; vectors are explicit synthetic basis vectors.
+
+Browser state uses a strict size/schema/ID-allowlisted sessionStorage namespace. It can carry only fixed public notices and one candidate stage between the Lab and offline customer/agent context. Feature/time gates control notices; edits, merge/dismissal, rollback and reset invalidate applicable review. Browser storage remains untrusted and grants no server authority. The live customer/agent runtime does not read this store. Arbitrary edited drafts cannot be activated.
+
+One exact Docker COPY addition includes the review artifact imported by the Lab; protected-contract checks pin this difference rather than waive the Dockerfile. All 27 Phase 03 runtime/schema assets, ten migrations and original dependency pins remain unchanged. CI is secret-free, manually dispatched and not yet executed remotely. Known framework advisories block external release; see [threat model](flagship/THREAT_MODEL.md), [reproducibility](flagship/REPRODUCIBILITY.md) and [Phase 09](flagship/phase-09.md).
+
+
+## Phase 09 dependency compatibility follow-up
+
+The tested security update uses FastAPI 0.140.0/Starlette 1.3.1/python-dotenv 1.2.4 and required annotated-doc 0.0.4. Build/local packaging tools are pinned separately and installed before application requirements. The existing fixed validation-error handler remains authoritative. A narrow `schema_compat` wrapper preserves the prior published ValidationError documentation by omitting new optional input/context fields; exact OpenAPI equality is verified. Contract guards pin the exact changes in dependencies, Docker bootstrapping and the main.py hook/new module; arbitrary drift still fails. No migration, API endpoint, citation/access/action policy or generated TypeScript change.
+
+Current local Python/npm advisory audits report zero known findings and 165 Python tests / 10 real API browser checks pass. The original Phase09 dependency-blocker narrative above is historical. Full container/OS audit and deployment validation remain pending. [Follow-up evidence](flagship/phase-09-hardening.md).

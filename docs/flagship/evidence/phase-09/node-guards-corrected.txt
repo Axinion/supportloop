@@ -1,0 +1,8 @@
+COMMAND: .local/toolchain/node_modules/.bin/node --experimental-vm-modules scripts/phase-6/test-voice-recovery.mjs
+Passed denied permission, late permission, disconnect resource cleanup, idempotent stop, and AudioContext failure recovery.
+(node:21922) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+COMMAND: .local/toolchain/node_modules/.bin/node --experimental-vm-modules scripts/phase-7/test-api-recovery.mjs
+Passed HTML cold-start, Retry-After, sanitized network failure and valid JSON recovery.
+(node:21923) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

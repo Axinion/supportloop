@@ -1,0 +1,20 @@
+{
+  "scope": "local built assets, not a network or FPS benchmark",
+  "assets": [
+    {
+      "name": "index-CrZfjrg5.js",
+      "bytes": 375894,
+      "gzip_bytes": 115746
+    },
+    {
+      "name": "index-Dq16bwFG.css",
+      "bytes": 68521,
+      "gzip_bytes": 12886
+    },
+    {
+      "name": "evaluation-workspace-C7jGYAY0.js",
+      "bytes": 907547,
+      "gzip_bytes": 66979
+    }
+  ]
+}

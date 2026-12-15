@@ -1,0 +1,1 @@
+PASS: independent SQL rehearsals and public receipt match after excluding observed database_bytes_before.

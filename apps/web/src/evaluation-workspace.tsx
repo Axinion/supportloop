@@ -15,6 +15,7 @@ import REVIEW from "../../../docs/flagship/evaluation/review-v1.json";
 import SHADOW from "./fixtures/uncertainty-shadow.json";
 import TIMING from "./fixtures/evaluation-timing.json";
 import HISTORY from "./fixtures/evaluation-history.json";
+import { ReleaseExplorer } from "./components/release-explorer";
 import { IncidentExplorer } from "./components/incident-explorer";
 import { GapExplorer } from "./components/gap-explorer";
 import { TwinExplorer } from "./components/twin-explorer";
@@ -674,6 +675,7 @@ export function EvaluationWorkspace() {
             <TwinExplorer />
             <GapExplorer evaluationId={data.id} />
             <IncidentExplorer />
+            <ReleaseExplorer />
             <div className="eval-scope-note">
               <BookOpen size={16} />
               <p>

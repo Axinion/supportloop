@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rate-exports-41",
+    "feature": "exports",
+    "from": 41,
+    "to": 47
+  },
+  {
+    "id": "fixed-exports-31",
+    "feature": "exports",
+    "from": 31,
+    "to": 37
+  },
+  {
+    "id": "fixed-exports-41",
+    "feature": "exports",
+    "from": 41,
+    "to": 47
+  },
+  {
+    "id": "fixed-login-31",
+    "feature": "login",
+    "from": 31,
+    "to": 37
+  }
+]

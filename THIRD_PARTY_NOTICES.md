@@ -6,6 +6,9 @@ SupportLoop uses the upstream licenses of its dependencies. This notice does not
 | --- | --- |
 | React, Vite, Radix Slot | MIT; pinned JavaScript dependency metadata is in package-lock.json |
 | TypeScript | Apache-2.0 |
+| FastAPI / annotated-doc | MIT; annotated-doc 0.0.4 is a required small dependency of the tested FastAPI security update |
+| Starlette / python-dotenv | BSD-3-Clause; installed package metadata records their upstream licenses |
+| pip / setuptools (build and local tooling) | MIT; pinned separately in apps/api/requirements-tooling.txt |
 | Lucide React icons | ISC |
 | DM Sans font | SIL Open Font License 1.1; complete font copyright/license in [licenses/DM-Sans-OFL.txt](licenses/DM-Sans-OFL.txt) |
 | Vosk API / small-en-us-0.15 model | Apache-2.0; [official model catalog](https://alphacephei.com/vosk/models) identifies the selected model and license |

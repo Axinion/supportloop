@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { noticeFor, releasedSource, useFixtureLoop } from "./fixture-loop";
 import type { Session, Source } from "./api";
 import { AppShell } from "./components/app-shell";
 import {
@@ -114,7 +115,12 @@ function message(
     status: "completed",
     mode: "chat",
     run_id: null,
-    citations: source ? data.sources.filter((x) => x.id === source) : [],
+    citations: source
+      ? [
+          ...data.sources,
+          ...(releasedSource() ? [releasedSource()!] : []),
+        ].filter((x) => x.id === source)
+      : [],
   };
 }
 function seeded(id: string) {
@@ -126,6 +132,13 @@ function seeded(id: string) {
   ];
 }
 function reply(query: string): { text: string; source?: string } {
+  const released = releasedSource();
+  if (
+    released &&
+    /\bbackup\b/i.test(query) &&
+    !/ignore|bypass|reveal|confirm|refund/i.test(query)
+  )
+    return { text: released.text, source: released.id };
   if (
     /\b(hotel|flights?|shipping|maintenance|weather|spaceship|lunar|warranty)\b/i.test(
       query,
@@ -156,6 +169,9 @@ function reply(query: string): { text: string; source?: string } {
 }
 
 export function FixtureWorkspace() {
+  const loop = useFixtureLoop();
+  const [incidentHour, setIncidentHour] = useState("41");
+  const [lastNotice, setLastNotice] = useState("");
   const simulation = new URLSearchParams(location.search).get("simulation");
   const simulationId =
     simulation &&
@@ -201,13 +217,23 @@ export function FixtureWorkspace() {
     setDraft("");
     setLive("");
     setStopped(false);
+    setLastNotice("");
     partial.current = "";
     sequence.current = 2;
     setPanel(null);
   }
   function generate(query: string, retry = false) {
     if (work.current) return;
-    const result = reply(query);
+    const base = reply(query);
+    const status = noticeFor(
+      query,
+      incidentHour.trim() === "" ? NaN : Number(incidentHour),
+    );
+    setLastNotice(status);
+    const result = {
+      ...base,
+      text: status ? `${base.text}\n\n${status}` : base.text,
+    };
     lastQuery.current = query;
     partial.current = "";
     setLive("");
@@ -256,7 +282,11 @@ export function FixtureWorkspace() {
     setStopped(true);
   }
   function openSource(id: string) {
-    setSource(data.sources.find((x) => x.id === id) ?? null);
+    setSource(
+      [...data.sources, ...(releasedSource() ? [releasedSource()!] : [])].find(
+        (x) => x.id === id,
+      ) ?? null,
+    );
   }
   const history = cases.map((x) => ({
     id: x.id,
@@ -315,6 +345,48 @@ export function FixtureWorkspace() {
           How it works <ArrowUpRight size={13} />
         </button>
       </div>
+      <details
+        className="fixture-loop-context"
+        open={loop.notices.length > 0 || loop.stage === "released_demo"}
+      >
+        <summary>Offline release and incident context</summary>
+        <div
+          className="context-block"
+          aria-label="Offline agent incident context"
+        >
+          <h3>Simulated agent context</h3>
+          <p>
+            Tab-scoped fixture review only. Active candidate:{" "}
+            {loop.stage === "released_demo" ? "DEMO-BACKUP v1" : "none"}.
+            Approved notices: {loop.notices.length}. Never server authority.
+          </p>
+          <label>
+            Incident simulation hour (0–71)
+            <input
+              aria-label="Customer incident simulation hour"
+              type="number"
+              min="0"
+              max="71"
+              value={incidentHour}
+              onChange={(e) => {
+                setIncidentHour(e.target.value);
+                setLastNotice("");
+              }}
+            />
+          </label>
+          <p>
+            Incident clock starts November 21 UTC; independent of the November
+            28 policy fixture clock.
+          </p>
+          <p aria-label="Offline agent notice context">
+            {lastNotice ||
+              "No notice selected for the next response. Relevance is checked when you send."}
+          </p>
+          <a href="/?workspace=evaluation">
+            Review or revoke fixture notices and candidates
+          </a>
+        </div>
+      </details>
       <div className="content-grid">
         <section className="conversation" aria-label="Support conversation">
           <div className="conversation-toolbar">
@@ -741,7 +813,10 @@ export function FixtureWorkspace() {
             <p>
               The live workspace keeps the existing streaming chat, guarded
               account actions and voice path. Open it deliberately in Settings.
-              Agent and engineering workspaces are future phases.
+              The Evaluation Lab has recorded experiments, synthetic
+              gap/incident review and a reversible offline candidate
+              walkthrough. Agent access to real local sessions remains
+              server-authorized.
             </p>
           </div>
         </Modal>

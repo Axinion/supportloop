@@ -1,125 +1,66 @@
 # SupportLoop
 
-A customer support assistant for fictional software company LoopDesk, with streaming chat, cited policy answers, guarded account workflows, and interruptible voice.
+SupportLoop is a support assistant for fictional LoopDesk accounts: grounded policy answers, guarded simulated account actions, human handoff, execution replay and an offline reliability lab.
 
-**[Live demo](https://supportloop-d4d1.onrender.com)**
+[Existing hosted demo](https://supportloop-d4d1.onrender.com) · [Phase status](docs/flagship/STATUS.md) · [Architecture](docs/ARCHITECTURE.md)
 
-The flagship UI and human-handoff upgrade is local and has **not been deployed**. [Phase status and verification](docs/flagship/STATUS.md).
+**The Phase 00–09 upgrade is local; it has not been deployed. The dependency security follow-up passes; external release still requires the pending human/container/hosted validation and explicit approval.** All accounts, refunds and durable public datasets are synthetic.
 
-## Try the offline workspace
+## Run the offline demo
 
-With Node 24.11.1, run `npm ci` then `npm run dev` and open [the fixture workspace](http://127.0.0.1:5173/?mode=fixture). No Python server, Gemini key, database or speech model is needed for this mode.
-
-Explore six synthetic customer scenarios, public policy citations, authored account-workflow examples, local practice replies, responsive navigation and light/dark/system themes. Fixture replies are deterministic examples, not AI inference or live retrieval. No identity is verified, ticket created, refund executed, audio captured or server message persisted. Practice messages reset on reload. Theme preferences remain on this device.
-
-The existing customer route `/` and `/?mode=live` use the configured API. Enter live mode deliberately through Settings; fixture data is never submitted to it. Live history indexes at most 24 sessions actually created/loaded in this browser, stores scenario metadata rather than transcripts, and reauthorizes every reopen on the server. Expired metadata is pruned when read and periodically while the live UI is open; browser preferences are not server records. Phase 02 now passes all 88 Python tests against an isolated local database, plus digital speech and real local handoff browser tests. Physical microphone/acoustic acceptance and sustained hosted capacity remain unmeasured.
-
-## Try simulated human handoff locally
-
-With the isolated local prerequisites in the [integration guide](docs/flagship/local-integration.md), open [the model-disabled local workspace](http://127.0.0.1:48240/). Request a human handoff, choose a disputed-refund or unknown-documentation example, and explicitly enter the simulated agent role. Inbox supports assignment, takeover, public human replies, private notes, resolution, customer feedback and reopening. One current case belongs to one session; no real support team is contacted. Agent URLs alone grant no access.
-
-[Phase 02 results](docs/flagship/phase-02.md) include role/privacy/concurrency tests and screenshots. The new migration is applied only to the disposable local cluster. Phase 03 is complete locally with 107 passing Python tests, 50 browser assertions, 15 screenshots and a passing build; Phase 04 now adds the offline Evaluation Lab and awaits owner review. See the [low-memory workflow](docs/flagship/low-memory.md).
-
-## Traces checkpoint and RAM limits
-
-The local Phase 03 candidate adds scoped read-only run recordings, monotonic timing, bounded playback and sanitized summary export. It has not been deployed. [Phase 03 evidence and browser review](docs/flagship/phase-03.md).
-
-On the 8 GB Mac, use [serial guarded commands](docs/flagship/low-memory.md), with one worker and a bounded Node heap. They stop jobs at the memory/headroom floor and clean up test services. Do not leave the database/API/browser preview running after verification or run browser suites in parallel. Browser review now passes under the owner-approved moderate profile, with about 816 MiB sampled project RSS; the conservative default remains available. These are scoped tests, not general capacity guarantees.
-
-## Evaluation Lab (local, read-only)
-
-Open `/?workspace=evaluation` on the built app, or choose **Evaluation** in navigation. This lazy-loaded view reads a compact local experiment artifact; it needs no API, database, model or microphone. It supports method/split comparison, case filters, expected/actual source ranks, metric definitions and JSON/CSV downloads.
-
-The first benchmark has 96 synthetic cases in 31 frozen families. Keyword, TF-IDF and RRF each matched decision/evidence labels on **16/24 held-out cases**; no held-out improvement is claimed. The lexical-vector controls are not Gemini embeddings. Human review is pending. [Dataset card](docs/flagship/evaluation/DATASET_CARD.md) · [Research report](docs/flagship/evaluation/RESEARCH_REPORT.md) · [Phase 04 checks and RAM evidence](docs/flagship/phase-04.md).
-
-Phase 04 passes 124 Python tests and 41 targeted browser assertions. Jobs run serially; all task-owned test services are stopped afterward. No permanent preview, new dependency, deployment or billing change was introduced. Use the [guarded workflow](docs/flagship/low-memory.md); a sampled RSS measurement is not a capacity/FPS guarantee.
-
-## Features
-
-- Streaming chat with saved conversations, reconnect, Stop, and Retry.
-- Policy answers with versioned citations and access checks.
-- Multi-step account tools with demo verification, explicit confirmation, and idempotent simulated receipts.
-- Voice with interruption handling and shared chat history.
-- Inspect panel for tool steps, response timing, and token usage.
-
-All accounts and actions are fictional. No real refunds or external support messages are sent.
-
-## Architecture
-
-React/TypeScript and FastAPI share one origin for chat (SSE), voice (WebSocket), and session cookies. Private Supabase Postgres stores sessions, events, policy vectors, and action receipts. Gemini handles general chat and embeddings; Vosk and eSpeak NG provide speech on the hosted Linux service.
-
-**RAG:** 24 authored policy-section chunks preserve conditions and exceptions without sliding-window overlap. Each carries version, visibility, and precedence metadata. Retrieval combines 768-dimensional vectors with keyword search; the backend revalidates canonical passages and permissions before releasing cited answers.
-
-**Guardrails:** The server owns identity, tier access, tool prerequisites, and action authorization. Account actions require an exact, unexpired confirmation and use idempotent receipts. Secrets stay server-side; raw microphone audio is not stored.
-
-**Trade-offs:** Exact policy passages and bounded tool workflows favor auditability over flexible model planning. Offline speech avoids paid speech services but has recognition limits. A single Free Render service keeps deployment simple, with cold-start and capacity constraints.
-
-[Architecture details](docs/ARCHITECTURE.md)
-
-## Local setup
-
-Requires Node **24.11.1**, Python **3.11**, and Supabase/Gemini projects with available free quota.
+Use Node **24.11.1**:
 
 ```sh
 npm ci
-python3 -m venv .venv
-.venv/bin/pip install -r apps/api/requirements-dev.txt
-cp -n .env.example .env
+npm run dev
 ```
 
-Set `DATABASE_URL` to the Supabase Session pooler URI, keep the supplied `PGSSLROOTCERT` path, and add `GEMINI_API_KEY`. Set `GEMINI_FREE_CONFIRMED=yes` after verifying the key belongs to an unbilled project. Keep `.env` private.
+Open [the fixture customer workspace](http://127.0.0.1:5173/?mode=fixture) or [Evaluation Lab](http://127.0.0.1:5173/?workspace=evaluation). No Gemini key, Python server, database, microphone or new paid service is needed. Stop the dev server when finished.
 
-```sh
-.venv/bin/python scripts/phase-1/migrate.py
-.venv/bin/python scripts/phase-3/ingest.py
-.venv/bin/python scripts/phase-5/install-model.py
-npm run build
-.venv/bin/python -m uvicorn supportloop.main:app --app-dir apps/api --host 127.0.0.1 --port 48240 --ws websockets --ws-max-size 4096 --ws-max-queue 16 --no-proxy-headers --no-access-log
+The customer view uses deterministic public policy examples. The Lab reads recorded experiments, Digital Twin runs, gap/incident analyses and publication/rollback evidence. Reviewed fixed notices and one bounded candidate can inform subsequent **offline** responses in the same tab. These do not alter the deployed corpus or live conversations. Reset clears review state; practice messages reset on reload.
+
+![Closed-loop fixture release](docs/flagship/evidence/phase-09/browser/closed-loop-release-desktop.png)
+
+[Step-by-step walkthrough](docs/flagship/DEMO.md) · [Reproduce checks](docs/flagship/REPRODUCIBILITY.md)
+
+## What works
+
+- Customer: streaming chat, Stop/Retry/reconnect, versioned citations, verified account workflows and interruptible voice in configured API mode; premium responsive offline practice view.
+- Agent: owned-session handoff, assignment, takeover, public replies, private notes, resolution and reopening. Browser role selection alone grants no private access.
+- Engineering: scoped read-only recordings, sanitized exports, Evaluation Lab, controlled multi-turn simulations, synthetic gap review and incident verification.
+- Closed loop: a real local controlled missing-evidence run produces a ticket/recording and proposed regression case; fixed fixture candidate validation, simulated approval, atomic SQL ingestion/restore rehearsal, offline activation and rollback.
+
+```mermaid
+flowchart LR
+  C[Customer] --> R[Guarded runtime]
+  R --> H[Human handoff]
+  R --> T[Scoped recordings]
+  T --> L[Local evaluation and proposed cases]
+  L --> I[Gap and incident review]
+  I --> G[Candidate checks and explicit approval]
+  G --> F[Bounded fixture release and rollback]
 ```
 
-Open [localhost:48240](http://127.0.0.1:48240). For frontend development, run `npm run dev` alongside the API. Linux voice requires eSpeak NG; the Docker image installs it.
+The existing React/Vite/TypeScript + FastAPI + private PostgreSQL/pgvector architecture remains. Gemini supplies the existing configured model path; Vosk/eSpeak provide offline speech. Identity, source access, policy precedence, exact unexpired confirmation and idempotent atomic receipts remain server-owned. No LLM output or fixture approval can execute an account action. Raw microphone audio is not persisted.
 
-## Checks
+For model-disabled real local handoff/SQL tests, use the [isolated integration setup](docs/flagship/local-integration.md). Live mode `/` or `/?mode=live` deliberately contacts the configured API and may use existing free quota; fixture data is not submitted to it. Do not run integration suites against the shared hosted database. Secrets belong in private server environment files, never the bundle/repository.
 
-```sh
-npm run lint
-npm run format:check
-# Requires the local API and configured demo database:
-.venv/bin/python -m unittest discover -s apps/api/tests -v
-```
+## Measured checkpoint
 
-Offline and browser checks (build before browser checks; installed Chrome or `BASELINE_CHROME` required):
+| Check / experiment | Result and limits |
+| --- | --- |
+| Phase 09 regression | 165 Python tests; 10 fresh real-API browser checks after the security update. Earlier Phase 09 fixture checkpoint: 85 browser / 25 defensive store assertions. Controlled/local data, not live-model accuracy. |
+| Retrieval benchmark | Keyword / TF-IDF / RRF each 16/24 held-out exact decision/evidence cases. No held-out gain; 96 same-author synthetic cases, human review pending. |
+| Selective policy | No qualifying cutoff; candidate disabled. No calibrated probability claim. |
+| Digital Twin | 16 scripted families, 48 controlled real-orchestration executions. Repeats are not independent pass^k. |
+| Incident experiment | One authored outage detected; rate detector 0 false alerts versus fixed count 2 over three simulated days. No real-world generalization or causal claim. |
 
-```sh
-.venv/bin/python scripts/flagship/check-baseline.py
-.venv/bin/python scripts/flagship/check-ui-contracts.py
-node --experimental-vm-modules scripts/flagship/test-history.mjs
-node scripts/flagship/phase-01-smoke.mjs
-node scripts/flagship/phase-01-live-client.mjs
-# Actual local API + disposable database, build frozen and API already running:
-node scripts/flagship/phase-02-browser.mjs
-```
+[Research report](docs/flagship/evaluation/RESEARCH_REPORT.md) · [Dataset/provenance card](docs/flagship/DATASET_CARD.md) · [Decision card](docs/flagship/DECISION_CARD.md) · [Phase 09 report](docs/flagship/phase-09.md)
 
-The Phase 01 browser suites use fixtures or an independent synthetic HTTP/SSE stub. Phase 02 adds a real local API/database journey; the Python suite covers authorization and atomicity. None of these establish provider quality or physical voice. Run mutating integration tests only against a disposable migrated/seeded database, never the shared live demo. [Phase 02 report](docs/flagship/phase-02.md) separates evidence and limitations.
+## Reliability, resources and release limits
 
-## Deployment
+On the M2/8 GB development machine, checks run serially under the [memory guard](docs/flagship/low-memory.md), with one worker, bounded Node heap and automatic test-service cleanup. Conservative defaults remain available; the explicitly selected moderate profile caps sampled project RSS at 1 GiB. Measurements exclude compressed/graphics/user-app memory and do not establish hosted capacity or desktop FPS. No heavy local model or collector is added.
 
-`Dockerfile` builds the frontend and serves it with FastAPI. `render.yaml` configures one Free web service. Add database and Gemini credentials as server secrets; use `/health` for health checks and `/ready` for dependency readiness.
+The [tested security update](docs/flagship/phase-09-hardening.md) upgrades FastAPI/Starlette/python-dotenv and local packaging tools. Fresh OSV audit of 32 installed Python versions and npm lockfile audit report zero known findings; `pip check` passes. Exact guards preserve the published API and sanitized errors. This does not establish OS/container security or production capacity. See the [threat model and dependency findings](docs/flagship/THREAT_MODEL.md). Physical microphone accuracy, sustained hosted load/cold starts, independent label review and semantic calibration remain unverified. Gap/incident grouping uses explicit lexical/taxonomy controls, not learned semantic inference.
 
-[Deployment guide](docs/phase-7/DEPLOYMENT.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
-## Selective uncertainty checkpoint
-
-The Evaluation Lab includes an offline shadow risk/coverage assessment and export. No calibration threshold qualified, so the runtime heuristic remains active. No calibrated confidence percentages are shown; human label review and fresh held-out validation remain pending. [Phase 05 results](docs/flagship/phase-05.md): 133 Python tests and 44 browser assertions pass, with serial RAM-guarded checks and cleanup.
-
-## Digital Twin checkpoint
-
-The Evaluation Lab now includes recorded scenario/repetition selection, expected/observed state, sanitized HTTP-step playback and export. Sixteen scripted families passed 48 controlled executions through real orchestration and isolated persistence; this is not live-model or independent pass^k evidence. [Phase 06](docs/flagship/phase-06.md) records limits, RAM safeguards and reproducible commands. No playback executes tools or a model.
-
-## Knowledge gap checkpoint
-
-The Evaluation Lab adds a synthetic gap queue with public-source comparison, local review history, merge/dismiss/address controls and versioned article-proposal export. Nothing is published. Real human policy review and candidate-specific evaluation remain pending. [Phase 07](docs/flagship/phase-07.md) reports all metrics and limitations: 144 Python tests and 55 browser checks pass; no model or new hosted service is needed.
-
-## Incident intelligence checkpoint
-
-The Evaluation Lab includes a seeded incident queue, observed/baseline rate timeline and local triage → simulated verification → explicit approval → feature/time-bound support response preview. Nothing is published or integrated into live conversations. [Phase 08](docs/flagship/phase-08.md) documents synthetic assumptions, remaining semantic/integration gaps, 152 passing Python tests and 66 browser checks. Runs remain serial and memory-guarded.
+The [secret-free CI workflow](.github/workflows/fixture-checks.yml) is manual-only until free Actions allowance is confirmed; no cloud run or deployment was triggered. [Existing deployment guide](docs/phase-7/DEPLOYMENT.md) is historical configuration, not approval to deploy this upgrade. Push/deploy/billing changes require explicit authorization. No license has been assigned to project code; [third-party notices](THIRD_PARTY_NOTICES.md) remain applicable.

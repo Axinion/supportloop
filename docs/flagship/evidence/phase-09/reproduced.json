@@ -1,0 +1,67 @@
+{
+  "approval": {
+    "candidate_sha256": "7679dca36b63f1adaa66ed61a752b299bae2684f53b2a5ca7c68fd9baad5fd65",
+    "evaluation_id": "fixture-gate-80ef3ee0851e59c3",
+    "review": "simulated fixture approval"
+  },
+  "baseline_chunks": 24,
+  "baseline_evaluation_id": "sl04-v1-postgres-final-0a065149",
+  "candidate_checks": {
+    "baseline_unchanged": true,
+    "public_canonical_source": true,
+    "tampered_citation_rejected": true
+  },
+  "candidate_id": "fixture-backup-guidance-v1",
+  "candidate_sha256": "7679dca36b63f1adaa66ed61a752b299bae2684f53b2a5ca7c68fd9baad5fd65",
+  "canonical_verified": true,
+  "checks": {
+    "baseline_hash": true,
+    "bounded_policy": true,
+    "fixture_date": true,
+    "gap_provenance": true,
+    "public_scope": true
+  },
+  "database_bytes_before": 38786739,
+  "document": {
+    "checksum": "1c752a8d149dcd77afd87d62852d06aae36bbeab53fd56eb697809152768395f",
+    "effective_from": "2026-11-28",
+    "effective_to": null,
+    "id": "DEMO-BACKUP",
+    "keywords": "backup retention clarification",
+    "precedence": 0,
+    "section": "Backup retention clarification",
+    "text": "This synthetic fixture does not define a backup retention duration. Ask simulated support for reviewed policy guidance before relying on a duration. This note grants no account permissions and changes no refund or confirmation rules.",
+    "tier": "public",
+    "title": "Fixture support guidance",
+    "topic": "support",
+    "version": 1
+  },
+  "evaluation_id": "fixture-gate-80ef3ee0851e59c3",
+  "events": [
+    "candidate",
+    "validated",
+    "evaluated",
+    "simulated approval",
+    "atomic ingest",
+    "canonical verify",
+    "restore prior version",
+    "transaction rollback"
+  ],
+  "gap_id": "gap-f5bddf722e6c",
+  "post_transaction_restored": true,
+  "prior_snapshot_sha256": "02b16097a25dc086375da1555fe83ff336a3853fd3df3058ffba531a5c0446d9",
+  "provenance": "real local SQL; synthetic fixture candidate and vectors; transaction forced rollback",
+  "provider_requests": 0,
+  "publication": "rehearsal only; no committed corpus change",
+  "real_human_review": "pending",
+  "released_chunks": 25,
+  "restored_chunks": 24,
+  "restored_snapshot_sha256": "02b16097a25dc086375da1555fe83ff336a3853fd3df3058ffba531a5c0446d9",
+  "scope": "candidate-specific schema/provenance checks; not held-out model evaluation",
+  "summary_ids": [
+    "G006",
+    "G009",
+    "G015"
+  ],
+  "tampered_citation_rejected": true
+}

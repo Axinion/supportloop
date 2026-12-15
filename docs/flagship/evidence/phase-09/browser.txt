@@ -1,0 +1,46 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 7000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Customer incident simulation hour', { exact: true })[22m
+[2m    - locator resolved to <input min="0" max="71" value="41" type="number" aria-label="Customer incident simulation hour"/>[22m
+[2m    - fill("71")[22m
+[2m  - attempting fill action[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m      - waiting 100ms[22m
+[2m    14 × waiting for element to be visible, enabled and editable[22m
+[2m       - element is not visible[22m
+[2m     - retrying fill action[22m
+[2m       - waiting 500ms[22m
+
+    at /Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/flagship/phase-09-browser.mjs:813:6 {
+  log: [
+    "  - waiting for getByLabel('Customer incident simulation hour', { exact: true })",
+    '    - locator resolved to <input min="0" max="71" value="41" type="number" aria-label="Customer incident simulation hour"/>',
+    '    - fill("71")',
+    '  - attempting fill action',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '      - waiting 100ms',
+    '    14 × waiting for element to be visible, enabled and editable',
+    '       - element is not visible',
+    '     - retrying fill action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.11.1

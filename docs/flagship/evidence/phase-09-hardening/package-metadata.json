@@ -1,0 +1,117 @@
+[
+  {
+    "package": "fastapi",
+    "version": "0.136.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.138.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.140.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.145.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2",
+      "opentelemetry-api>=1.44.0"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.150.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2",
+      "opentelemetry-api>=1.44.0"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.155.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2",
+      "opentelemetry-api>=1.44.0"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.160.0",
+    "requires_python": ">=3.10",
+    "dependencies": [
+      "starlette>=0.46.0",
+      "pydantic>=2.9.0",
+      "typing-extensions>=4.8.0",
+      "typing-inspection>=0.4.2",
+      "annotated-doc>=0.0.2",
+      "opentelemetry-api>=1.44.0"
+    ]
+  },
+  {
+    "package": "starlette",
+    "version": "1.10.0",
+    "requires_python": ">=3.11",
+    "dependencies": [
+      "anyio<5,>=4.0.0",
+      "typing-extensions>=4.10.0; python_version < \"3.13\""
+    ]
+  },
+  {
+    "package": "python-dotenv",
+    "version": "1.2.4",
+    "requires_python": ">=3.10",
+    "dependencies": []
+  },
+  {
+    "package": "pip",
+    "version": "26.3.1",
+    "requires_python": ">=3.10",
+    "dependencies": []
+  },
+  {
+    "package": "setuptools",
+    "version": "84.2.1",
+    "requires_python": ">=3.10",
+    "dependencies": []
+  }
+]
