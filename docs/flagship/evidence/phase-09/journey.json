@@ -1,0 +1,19 @@
+{
+  "provenance": "real local owned API/SQL with synthetic query and controlled embedding; no live model",
+  "trace_id": "dda80ab9-1738-48a6-81e2-a055e1f7bcb2",
+  "ticket_id": "d71b3aa8-8db3-4e79-abb5-3e2da0678a70",
+  "reason": "missing_evidence",
+  "decision": "clarify",
+  "new_case": {
+    "id": "SL09-backup-clarification",
+    "query": "Where is the LoopDesk backup retention policy documented?",
+    "expected_decision": "clarify",
+    "expected_sources": [],
+    "status": "proposed; not added to frozen benchmark",
+    "human_review": "pending"
+  },
+  "linked_gap": "gap-f5bddf722e6c",
+  "link_scope": "explicit fixture topic link; existing gap benchmark is not recomputed from this trace",
+  "provider_calls": 0,
+  "actions": 0
+}

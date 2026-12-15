@@ -1,0 +1,19 @@
+COMMAND: .local/toolchain/node_modules/.bin/node --experimental-vm-modules scripts/flagship/test-history.mjs
+PASS: 24-entry cap, deduplication/removal, expired/invalid pruning, metadata-only storage, malformed/unavailable storage fallback.
+(node:21883) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+COMMAND: .local/toolchain/node_modules/.bin/node scripts/phase-5/test-audio.mjs
+Passed resampling at three input rates, silent monitoring, and stale/gapped audio rejection.
+COMMAND: .local/toolchain/node_modules/.bin/node scripts/phase-6/test-voice-recovery.mjs
+file:///Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/phase-6/test-voice-recovery.mjs:114
+  const react = new vm.SyntheticModule(
+                ^
+
+TypeError: vm.SyntheticModule is not a constructor
+    at harness (file:///Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/phase-6/test-voice-recovery.mjs:114:17)
+    at file:///Users/mihirpandya/Documents/ChatGPT/Projects/SupportLoop/scripts/phase-6/test-voice-recovery.mjs:162:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:377:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:671:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.11.1

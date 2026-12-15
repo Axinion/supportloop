@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "fixture-backup-guidance-v1",
+  "provenance": "synthetic fixture only",
+  "baseline_sha256": "52434fa45215430659fe3feed2ee9971a3cebf2d7c985059e6e69630af1f3970",
+  "gap_id": "gap-f5bddf722e6c",
+  "summary_ids": [
+    "G006",
+    "G009",
+    "G015"
+  ],
+  "baseline_evaluation_id": "sl04-v1-postgres-final-0a065149",
+  "document": {
+    "id": "DEMO-BACKUP",
+    "version": 1,
+    "title": "Fixture support guidance",
+    "section": "Backup retention clarification",
+    "topic": "support",
+    "tier": "public",
+    "effective_from": "2026-11-28",
+    "effective_to": null,
+    "precedence": 0,
+    "keywords": "backup retention clarification",
+    "text": "This synthetic fixture does not define a backup retention duration. Ask simulated support for reviewed policy guidance before relying on a duration. This note grants no account permissions and changes no refund or confirmation rules."
+  }
+}

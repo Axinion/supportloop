@@ -1,0 +1,1 @@
+PASS: 85 evaluation browser assertions; 17 screenshots; zero API/external requests.

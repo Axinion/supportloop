@@ -1,0 +1,21 @@
+{
+  "provenance": "actual built UI + updated local FastAPI/Starlette + disposable DB; provider disabled",
+  "checks": [
+    "Updated API creates an owned session and loads customer UI",
+    "Customer handoff persists with current JSON/cookie contracts",
+    "Server-authorized role, assignment and takeover remain functional",
+    "Reviewed human reply persists once",
+    "Customer sees labeled human response",
+    "Customer cannot see the private note",
+    "Voice remains disabled during human takeover",
+    "Real updated FileResponse supports bounded ranges and keeps CSP",
+    "Updated real customer UI has no mobile overflow",
+    "No browser exceptions or external/provider requests"
+  ],
+  "screenshots": [
+    "agent-updated-framework.png",
+    "customer-updated-framework-mobile.png"
+  ],
+  "errors": [],
+  "external": []
+}

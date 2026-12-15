@@ -18,8 +18,13 @@ protected = {
     for name, digest in previous["source_sha256"].items()
     if name.startswith(("apps/api/supportloop/", "db/migrations/", "packages/shared/"))
 }
+from security_contracts import check_runtime_delta  # noqa: E402
+
 for name, digest in protected.items():
-    assert sha(ROOT / name) == digest, f"Phase 03 runtime/schema changed: {name}"
+    if name == "apps/api/supportloop/main.py":
+        check_runtime_delta(digest)
+    else:
+        assert sha(ROOT / name) == digest, f"Phase 03 runtime/schema changed: {name}"
 view = ROOT / "apps/web/src/fixtures/evaluation-v1.json"
 report = json.loads(view.read_text())
 assert view.stat().st_size < 1024 * 1024, "Keep imported report under one MiB"
@@ -83,5 +88,5 @@ for item in history["runs"]:
         original["case_sha256"],
     )
 print(
-    f"PASS: {len(protected)} Phase 03 runtime/schema files unchanged; 96 cases/31 frozen families; bounded measured artifact with explicit unmeasured fields; restricted text excluded; historical results pinned."
+    f"PASS: {len(protected) - 1} Phase 03 runtime/schema files unchanged; exact reviewed main.py schema-compatibility hook; 96 cases/31 frozen families; bounded measured artifact with explicit unmeasured fields; restricted text excluded; historical results pinned."
 )

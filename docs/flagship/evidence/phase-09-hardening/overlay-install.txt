@@ -1,0 +1,14 @@
+Collecting fastapi==0.140.0
+  Downloading fastapi-0.140.0-py3-none-any.whl.metadata (27 kB)
+Collecting starlette==1.3.1
+  Using cached starlette-1.3.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting python-dotenv==1.2.4
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting annotated-doc==0.0.4
+  Using cached annotated_doc-0.0.4-py3-none-any.whl.metadata (6.6 kB)
+Downloading fastapi-0.140.0-py3-none-any.whl (130 kB)
+Using cached starlette-1.3.1-py3-none-any.whl (73 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Using cached annotated_doc-0.0.4-py3-none-any.whl (5.3 kB)
+Installing collected packages: starlette, python-dotenv, fastapi, annotated-doc
+Successfully installed annotated-doc-0.0.4 fastapi-0.140.0 python-dotenv-1.2.4 starlette-1.3.1

@@ -5,13 +5,15 @@ COPY apps/web/package.json apps/web/package.json
 RUN npm ci
 COPY apps/web apps/web
 COPY packages/shared packages/shared
+COPY docs/flagship/evaluation/review-v1.json docs/flagship/evaluation/review-v1.json
 RUN npm run build
 
 FROM python:3.11.11-slim-bookworm
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY apps/api/requirements.txt apps/api/requirements.txt
-RUN pip install --no-cache-dir -r apps/api/requirements.txt
+COPY apps/api/requirements-tooling.txt apps/api/requirements-tooling.txt
+RUN python -m pip install --no-cache-dir --only-binary=:all: -r apps/api/requirements-tooling.txt && python -m pip install --no-cache-dir -r apps/api/requirements.txt
 COPY scripts/phase-5 scripts/phase-5
 RUN python scripts/phase-5/install-model.py --destination /app/assets
 COPY apps/api/supportloop apps/api/supportloop

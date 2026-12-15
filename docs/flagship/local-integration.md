@@ -55,3 +55,16 @@ Open `http://127.0.0.1:48240/`. The model is deliberately unconfigured. Request 
 With the build frozen and the API running, execute `node scripts/flagship/phase-02-browser.mjs`. Chrome is expected at `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`. Avoid running another Vite build during browser tests because it replaces `dist`. The fixture and synthetic-SSE browser suites use separate harnesses and do not prove backend authorization.
 
 Stop the API with Ctrl-C, then `.venv/bin/python scripts/flagship/local-db.py stop` when done. The harness does not delete data. Old local certificates or an occupied task port require explicit local maintenance rather than falling back to a remote database. Never check in `.local` credentials, binaries, database files or raw microphone audio.
+
+
+## Phase 09 security prerequisite
+
+After creating the project virtual environment, install the pinned packaging tools before application requirements:
+
+```sh
+.venv/bin/python -m pip install --only-binary=:all: -r apps/api/requirements-tooling.txt
+.venv/bin/python -m pip install -r apps/api/requirements-dev.txt
+.venv/bin/python -m pip check
+```
+
+The tested FastAPI/Starlette/python-dotenv security update and its exact contract compatibility are described in [the follow-up](phase-09-hardening.md). This does not upgrade a deployed or already-running API process; restart/deployment remain separate decisions. Do not repurpose the disposable integration harness for production.

@@ -96,6 +96,9 @@ def create_app(provider=None):
         redoc_url=None,
         openapi_url=None,
     )
+    from .schema_compat import preserve_validation_schema
+
+    preserve_validation_schema(app)
     origin = (
         os.getenv("APP_ORIGIN")
         or os.getenv("RENDER_EXTERNAL_URL")

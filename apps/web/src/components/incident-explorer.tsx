@@ -1,3 +1,4 @@
+import { readLoop, reviewNotice } from "../fixture-loop";
 import { useState } from "react";
 import RAW from "../fixtures/incidents-v1.json?raw";
 import { Button } from "./ui/button";
@@ -43,8 +44,12 @@ const original = [
 export function IncidentExplorer() {
   const [alerts, setAlerts] = useState(original);
   const [id, setId] = useState(original[0]?.id ?? "");
-  const [states, setStates] = useState<Record<string, string>>({});
-  const [approved, setApproved] = useState<Record<string, boolean>>({});
+  const [states, setStates] = useState<Record<string, string>>(() =>
+    Object.fromEntries(readLoop().notices.map((id) => [id, "verified_demo"])),
+  );
+  const [approved, setApproved] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(readLoop().notices.map((id) => [id, true])),
+  );
   const [checked, setChecked] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const [target, setTarget] = useState("");
@@ -53,8 +58,10 @@ export function IncidentExplorer() {
   const current = alerts.find((a) => a.id === id);
   const state = states[id] ?? "suspected";
   const locked = history.length >= 40;
+  const [storageError, setStorageError] = useState("");
   function transition(next: string) {
     if (!current || locked) return;
+    reviewNotice(id, false);
     setStates((s) => ({ ...s, [id]: next }));
     setApproved((a) => ({ ...a, [id]: false }));
     setChecked(false);
@@ -62,6 +69,13 @@ export function IncidentExplorer() {
   }
   function approve() {
     if (!current || state !== "verified_demo" || !checked || locked) return;
+    if (!reviewNotice(id, true)) {
+      setStorageError(
+        "Browser storage unavailable; cross-workspace notice was not saved.",
+      );
+      return;
+    }
+    setStorageError("");
     setApproved((a) => ({ ...a, [id]: true }));
     setHistory((h) => [
       ...h,
@@ -77,6 +91,8 @@ export function IncidentExplorer() {
       Math.abs(other.hour - current.hour) > 3
     )
       return;
+    reviewNotice(id, false);
+    reviewNotice(target, false);
     setAlerts((a) =>
       a
         .filter((x) => x.id !== id)
@@ -278,7 +294,8 @@ export function IncidentExplorer() {
           <p>
             Notice proposal: public tier, {current.feature} only, simulation
             hours {current.hour}–{current.hour + 6}. No account-policy override.
-            Nothing is published to the live app.
+            Approval carries this fixed notice to the offline customer/agent
+            context in this tab only. Nothing is published to the live app.
           </p>
           <label>
             <input
@@ -300,6 +317,8 @@ export function IncidentExplorer() {
             Incident state: {state}; notice{" "}
             {approved[id] ? "approved in simulation" : "not approved"}.
           </p>
+          <p role="status">{storageError}</p>
+          <a href="/?mode=fixture">Open offline customer and agent context</a>
           <h4>Agent context and customer response preview</h4>
           <p>
             Agent context:{" "}
