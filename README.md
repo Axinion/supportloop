@@ -21,7 +21,7 @@ The customer view uses deterministic public policy examples. The Lab reads recor
 
 ![Closed-loop fixture release](docs/flagship/evidence/phase-09/browser/closed-loop-release-desktop.png)
 
-[Step-by-step walkthrough](docs/flagship/DEMO.md) · [Reproduce checks](docs/flagship/REPRODUCIBILITY.md)
+[Step-by-step walkthrough](docs/flagship/DEMO.md) · [Reproduce checks](docs/flagship/REPRODUCIBILITY.md) · [Owner review pack](docs/flagship/review/PACK.md)
 
 ## What works
 
@@ -63,4 +63,4 @@ On the M2/8 GB development machine, checks run serially under the [memory guard]
 
 The [tested security update](docs/flagship/phase-09-hardening.md) upgrades FastAPI/Starlette/python-dotenv and local packaging tools. Fresh OSV audit of 32 installed Python versions and npm lockfile audit report zero known findings; `pip check` passes. Exact guards preserve the published API and sanitized errors. This does not establish OS/container security or production capacity. See the [threat model and dependency findings](docs/flagship/THREAT_MODEL.md). Physical microphone accuracy, sustained hosted load/cold starts, independent label review and semantic calibration remain unverified. Gap/incident grouping uses explicit lexical/taxonomy controls, not learned semantic inference.
 
-The [secret-free CI workflow](.github/workflows/fixture-checks.yml) is manual-only until free Actions allowance is confirmed; no cloud run or deployment was triggered. [Existing deployment guide](docs/phase-7/DEPLOYMENT.md) is historical configuration, not approval to deploy this upgrade. Push/deploy/billing changes require explicit authorization. No license has been assigned to project code; [third-party notices](THIRD_PARTY_NOTICES.md) remain applicable.
+The [secret-free CI workflow](.github/workflows/fixture-checks.yml) is manual-only, gated to standard public Ubuntu runners, with an optional Linux image/offline speech job and no image/cache/artifact upload. Repository visibility/free-runner policy was verified on December 16. The local [validation fixes](docs/flagship/phase-09-validation.md) repair excluded Docker input and invalid workflow YAML; no new cloud job was triggered and an actual image pass is still pending. [Existing deployment guide](docs/phase-7/DEPLOYMENT.md) is historical configuration, not approval to deploy this upgrade. Push/deploy/billing changes require explicit authorization. No license has been assigned to project code; [third-party notices](THIRD_PARTY_NOTICES.md) remain applicable.

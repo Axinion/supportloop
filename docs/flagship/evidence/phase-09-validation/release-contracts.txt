@@ -1,0 +1,1 @@
+PASS: release candidate/evaluation hash, public document, incident catalog and unevaluated synthetic journey provenance match; no API/DB/model.

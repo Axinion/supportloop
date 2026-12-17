@@ -1,0 +1,15 @@
+{
+  "observed_date": "2026-12-16",
+  "repository": "Axinion/supportloop",
+  "visibility": "public",
+  "visibility_source": "GitHub connector get_repo",
+  "local_head": "f6c0b894a1e3fbeebc26d1aee0c36586f2e5cb30",
+  "remote_main": "5d20c2dabc7ebe64f498640e709e4e2677ba170b",
+  "remote_main_tree_equal_to_baseline": true,
+  "workflow_registered": true,
+  "workflow_id": 454614713,
+  "workflow_registry_source": "read-only GitHub Actions REST API",
+  "workflow_dispatch_performed": false,
+  "public_standard_runner_policy": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+  "billing_settings_changed": false
+}

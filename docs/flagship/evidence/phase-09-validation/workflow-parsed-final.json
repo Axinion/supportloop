@@ -1,0 +1,175 @@
+{
+  "name": "Offline flagship checks",
+  "on": {
+    "workflow_dispatch": {
+      "inputs": {
+        "linux_container": {
+          "description": "Build Linux image and run offline speech smoke (no deployment)",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        }
+      }
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "fixture-checks-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "offline": {
+      "if": "github.event.repository.visibility == 'public'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 15,
+      "env": {
+        "GEMINI_API_KEY": "",
+        "GEMINI_FREE_CONFIRMED": "no",
+        "DATABASE_URL": "",
+        "NODE_OPTIONS": "--max-old-space-size=256 --v8-pool-size=1",
+        "UV_THREADPOOL_SIZE": "1",
+        "OMP_NUM_THREADS": "1",
+        "BASELINE_CHROME": "/usr/bin/google-chrome"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "with": {
+            "persist-credentials": false,
+            "fetch-depth": 0
+          }
+        },
+        {
+          "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "with": {
+            "node-version": "24.11.1",
+            "package-manager-cache": false
+          }
+        },
+        {
+          "uses": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "with": {
+            "python-version": "3.11"
+          }
+        },
+        {
+          "run": "npm ci"
+        },
+        {
+          "run": "python -m venv .venv"
+        },
+        {
+          "run": ".venv/bin/python -m pip install --only-binary=:all: -r apps/api/requirements-tooling.txt"
+        },
+        {
+          "run": ".venv/bin/python -m pip install -r apps/api/requirements-dev.txt"
+        },
+        {
+          "run": "node node_modules/typescript/bin/tsc --noEmit -p apps/web/tsconfig.json"
+        },
+        {
+          "run": "node node_modules/vite/bin/vite.js build apps/web --config apps/web/vite.config.ts"
+        },
+        {
+          "run": "npm run format:check"
+        },
+        {
+          "run": ".venv/bin/ruff check apps/api scripts/flagship"
+        },
+        {
+          "run": ".venv/bin/ruff format --check scripts/flagship"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/check-ui-contracts.py"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/check-evaluation.py"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/check-release.py"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/check-container-inputs.py"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/test-container-inputs.py"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/test-audit.py"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/check-baseline.py"
+        },
+        {
+          "run": ".venv/bin/python -m unittest discover -s apps/api/tests -p test_incidents.py -v"
+        },
+        {
+          "run": ".venv/bin/python -m unittest test_framework_security -v",
+          "env": {
+            "PYTHONPATH": "apps/api:apps/api/tests"
+          }
+        },
+        {
+          "run": ".venv/bin/python -m unittest test_fixture_release.ReleaseGateTests -v",
+          "env": {
+            "PYTHONPATH": "apps/api/tests"
+          }
+        },
+        {
+          "name": "Review-pack provenance (not human approval)",
+          "run": ".venv/bin/python scripts/flagship/review-pack.py --check"
+        },
+        {
+          "run": ".venv/bin/python scripts/flagship/test-review-pack.py"
+        },
+        {
+          "run": "node --experimental-vm-modules scripts/flagship/test-fixture-loop.mjs"
+        },
+        {
+          "run": "node --experimental-vm-modules scripts/flagship/test-history.mjs"
+        },
+        {
+          "run": "node scripts/flagship/phase-09-browser.mjs .local/ci-browser"
+        }
+      ]
+    },
+    "linux-container": {
+      "if": "inputs.linux_container && github.event.repository.visibility == 'public'",
+      "needs": "offline",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 25,
+      "env": {
+        "GEMINI_API_KEY": "",
+        "GEMINI_FREE_CONFIRMED": "no",
+        "DATABASE_URL": ""
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "with": {
+            "persist-credentials": false,
+            "fetch-depth": 0
+          }
+        },
+        {
+          "run": "python3 scripts/flagship/check-container-inputs.py"
+        },
+        {
+          "name": "Build image locally on this runner (no push)",
+          "run": "docker build --progress=plain --tag supportloop:validation ."
+        },
+        {
+          "name": "Run bounded offline Linux speech smoke",
+          "run": "timeout 90s docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,size=16m --memory=384m --cpus=1 --pids-limit=96 --cap-drop=ALL --security-opt=no-new-privileges supportloop:validation python scripts/phase-7/check-linux-runtime.py"
+        },
+        {
+          "name": "Remove local validation image",
+          "if": "always()",
+          "run": "docker image rm supportloop:validation || true"
+        }
+      ]
+    }
+  }
+}

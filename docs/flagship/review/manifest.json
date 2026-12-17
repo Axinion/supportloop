@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "pack_id": "review-039db70ab7a50973",
+  "input_sha256": {
+    "docs/flagship/evaluation/review-v1.json": "1cf932ca49c0b9d64564374bc2d2057598e60c8b54123375263466185a1f1016",
+    "knowledge/policies.json": "52434fa45215430659fe3feed2ee9971a3cebf2d7c985059e6e69630af1f3970",
+    "docs/flagship/release/candidate-v1.json": "4fc2f4d7d041f9e7db747f184875fef931c4ae3f6d3fba84ebbc96a69b2bdeee",
+    "apps/web/src/fixtures/notice-catalog.json": "1b407b773e8ba70df3da26e2db6e15a2f4babc4a2e8f15a9ddbb072f7ed4d826"
+  },
+  "case_ids": [
+    "SL04-001",
+    "SL04-004",
+    "SL04-010",
+    "SL04-013",
+    "SL04-016",
+    "SL04-019",
+    "SL04-022",
+    "SL04-025",
+    "SL04-028",
+    "SL04-034",
+    "SL04-037",
+    "SL04-040",
+    "SL04-046",
+    "SL04-052",
+    "SL04-055",
+    "SL04-064"
+  ],
+  "candidate_id": "fixture-backup-guidance-v1",
+  "notice_id": "rate-exports-41",
+  "approval_authority": "none; human entries are self-attested review metadata, never runtime/deployment authority"
+}

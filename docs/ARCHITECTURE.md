@@ -110,3 +110,12 @@ One exact Docker COPY addition includes the review artifact imported by the Lab;
 The tested security update uses FastAPI 0.140.0/Starlette 1.3.1/python-dotenv 1.2.4 and required annotated-doc 0.0.4. Build/local packaging tools are pinned separately and installed before application requirements. The existing fixed validation-error handler remains authoritative. A narrow `schema_compat` wrapper preserves the prior published ValidationError documentation by omitting new optional input/context fields; exact OpenAPI equality is verified. Contract guards pin the exact changes in dependencies, Docker bootstrapping and the main.py hook/new module; arbitrary drift still fails. No migration, API endpoint, citation/access/action policy or generated TypeScript change.
 
 Current local Python/npm advisory audits report zero known findings and 165 Python tests / 10 real API browser checks pass. The original Phase09 dependency-blocker narrative above is historical. Full container/OS audit and deployment validation remain pending. [Follow-up evidence](flagship/phase-09-hardening.md).
+
+
+## Phase 09 container-context and CI validation follow-up
+
+Dockerfile’s public review artifact must survive `.dockerignore`; the original blanket docs exclusion prevented that COPY. Ordered parent exceptions now include only that JSON, excluding other docs/evidence and nested environment/local configuration paths. Exact ignore bytes are pinned in the existing contract guard. The new standard-library preflight checks actual disk context entries, current COPY inputs, exclusions and symlinks for a restricted syntax subset; BuildKit remains authoritative and has not run locally.
+
+The manual Actions workflow now parses after fixing the unquoted pip colon-space scalar. It is gated to standard public Ubuntu runners; the optional Linux build/speech job runs after offline checks, pushes no image and uploads no cache/artifact. Runtime smoke is network-disabled, read-only, one CPU/384 MiB/90 seconds. Repository visibility, free-standard-public-runner policy and workflow registration were checked read-only. The prior branch and main failure records are retained; the main failure started no runner jobs. No new dispatch has occurred.
+
+The [hash-bound owner review pack](flagship/review/PACK.md) keeps 16 authored research cases and two policy/notice decisions pending, with public excerpts only. Its provenance checker never grants runtime or deployment authority. No app/dependency/corpus/API change in this follow-up. See [validation report](flagship/phase-09-validation.md).

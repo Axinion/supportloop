@@ -1,0 +1,5 @@
+{
+  "returncode": 1,
+  "expected_failure": true,
+  "scope": "actual YAML parse of baseline workflow, not a runner execution"
+}
