@@ -1,0 +1,1 @@
+PASS: YAML parsed; manual-only/public-standard-runner gates, opt-in serial Linux job, no cache/upload/deployment. Remote execution pending.

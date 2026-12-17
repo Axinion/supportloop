@@ -32,3 +32,12 @@ Fresh OSV audit completed for 32 installed versions with **zero known findings**
 The existing published OpenAPI and safe validation-error response remain identical. A narrow schema wrapper omits the two newly documented optional upstream input/context fields that the app does not return. Exact contract checks pin dependency/Docker changes and this runtime hook/module. The full updated-environment suite passes 165 tests, including five focused Host/Range/schema/error tests; ten real local browser checks verify handoff, takeover, note privacy, CSP and static Range behavior.
 
 Remaining release gates are independent human research/policy review, owner license choice before applying one, full Linux image/OS audit, physical voice/hosted capacity validation and explicit deployment approval. The older framework advisory blocker above is historical and no longer applies to the tested local environment. Existing already-running or deployed services have not been restarted or upgraded by this work.
+
+
+## Container-input validation checkpoint — December 16, 2026
+
+The prior Docker COPY addition alone was insufficient: `.dockerignore` still removed its review JSON. The narrow ordered exception is now tested alongside root/nested environment, local configuration, Git, dependency, build and evidence exclusions. A standard-library actual-disk preflight rejects unsupported syntax and symlinks; it does not implement all Docker semantics or replace an actual image build. Current application/dependency/citation/action invariants are unchanged and all 165 regressions pass again.
+
+The previous invalid workflow YAML is repaired locally, parsed and guarded against the pip colon-space regression. A manual public-standard-runner Linux job is prepared with no push/deploy/cache/artifact upload and a bounded offline container smoke. No new job has run. Container/OS/interpreter, physical-acoustics and hosted-capacity gates remain open. Public repository/standard-runner free policy is verified for this date; recheck if visibility/runner policy changes.
+
+Human reviewer fields and all 18 decisions in the new [review pack](review/PACK.md) are blank. The pack shows existing author labels and public excerpts; it is not blind independent evaluation, a new benchmark result, or publication/deployment approval. Reviewed ledger entries would be self-attested metadata, not server authority.

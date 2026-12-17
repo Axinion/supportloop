@@ -1,0 +1,1 @@
+PASS: static COPY/context preflight; exactly one public docs artifact included; secret/build/evidence probes excluded. Actual Docker build remains required.

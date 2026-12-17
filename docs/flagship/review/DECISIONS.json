@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "pack_id": "review-039db70ab7a50973",
+  "reviewer": {
+    "name": null,
+    "role": null,
+    "date": null
+  },
+  "cases": {
+    "SL04-001": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-004": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-010": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-013": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-016": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-019": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-022": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-025": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-028": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-034": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-037": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-040": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-046": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-052": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-055": {
+      "verdict": null,
+      "reason": null
+    },
+    "SL04-064": {
+      "verdict": null,
+      "reason": null
+    }
+  },
+  "candidate": {
+    "verdict": null,
+    "reason": null
+  },
+  "incident_notice": {
+    "verdict": null,
+    "reason": null
+  }
+}

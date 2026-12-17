@@ -1,0 +1,26 @@
+{
+  "scope": "static preflight for pinned repo patterns; not actual Docker/OS validation",
+  "copy_sources": [
+    "package.json",
+    "package-lock.json",
+    "apps/web/package.json",
+    "apps/web",
+    "packages/shared",
+    "docs/flagship/evaluation/review-v1.json",
+    "apps/api/requirements.txt",
+    "apps/api/requirements-tooling.txt",
+    "scripts/phase-5",
+    "apps/api/supportloop",
+    "fixtures",
+    "scripts/phase-0/corpus.json",
+    "scripts/phase-0/supabase-prod-ca-2021.crt",
+    "scripts/phase-7/check-linux-runtime.py"
+  ],
+  "included_file_count": 190,
+  "included_file_bytes": 2511428,
+  "docs_included": [
+    "docs/flagship/evaluation/review-v1.json"
+  ],
+  "dockerignore_sha256": "58ec70e290af6dd138cc039d506a88b60b707702bab12a27e408c80609d5a969",
+  "dockerfile_sha256": "55cabc6d4744e0f9b51bbd97d0d6554926f0b9dbeb9e1e698564c768a055d672"
+}

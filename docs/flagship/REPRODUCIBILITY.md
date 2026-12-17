@@ -22,7 +22,7 @@ SUPPORTLOOP_MEMORY_PROFILE=moderate .venv/bin/python scripts/flagship/low-memory
 
 Chrome must already be installed; set `BASELINE_CHROME` if using a different executable path. The browser script uses the built UI, one context/page and a loopback static server, then closes both in finally. Do not leave a preview running or run it alongside a DB suite. Conservative defaults remain unchanged; the explicit moderate profile uses a 1 GiB sampled ceiling, 256 MiB Node old heap and 20% reported headroom floor. See [resource limitations](low-memory.md). `npm run dev` provides the manual UI at `/?mode=fixture`; stop it when finished.
 
-The [manual-only CI workflow](../../.github/workflows/fixture-checks.yml) runs the offline checks without secrets or database access. It uses official Actions pinned to tag-resolved hashes, read-only permissions and no persisted checkout credentials. No GitHub run or free allowance has been verified; confirm allowance before manually dispatching. It does not deploy or grant approval. Local macOS memory-pressure tooling is intentionally not used on the Linux runner.
+The [manual-only CI workflow](../../.github/workflows/fixture-checks.yml) runs the offline checks without secrets or database access. It uses official Actions pinned to tag-resolved hashes, read-only permissions and no persisted checkout credentials. Public repository visibility and the standard public-runner free policy were verified December 16. The prior workflow has failed validation records; the repaired local workflow has not been dispatched. Obtain approval before pushing these fixes or dispatching against the selected remote ref. The opt-in Linux job adds no cache/artifact/image upload. It does not deploy or grant approval. Local macOS memory-pressure tooling is intentionally not used on the Linux runner.
 
 ## Real local API/SQL regression and rollback
 
@@ -58,3 +58,19 @@ SUPPORTLOOP_MEMORY_PROFILE=moderate SUPPORTLOOP_TEST_PORT=48241 .venv/bin/python
 ```
 
 The real API browser smoke uses one page/context and refuses any origin except the disposable loopback port48241. It runs separately from all other heavy checks and closes services afterward. No shared hosted database, model provider or production service is touched. The original 85-check public fixture walkthrough remains its earlier Phase 09 checkpoint, not newly rerun model evidence. Starlette emits a TestClient deprecation warning for the still-supported existing HTTPX adapter; HTTPX2 was not added solely to silence it.
+
+
+## Container-input and human-review preflight
+
+```sh
+.venv/bin/python scripts/flagship/check-container-inputs.py .local/container-inputs.json
+.venv/bin/python scripts/flagship/test-container-inputs.py
+.venv/bin/python scripts/flagship/review-pack.py --check docs/flagship/review
+.venv/bin/python scripts/flagship/test-review-pack.py
+```
+
+The context checker handles only this repo’s pinned restricted pattern/COPY syntax, walks actual disk entries with excluded directories pruned, and rejects unsupported syntax/symlinks. It verifies secret/build/evidence probes and that the review JSON is the only docs file included. It does not parse every Docker feature or establish that a Linux image builds. `.dockerignore` parent exceptions are deliberately ordered and pinned by the protected-contract guard.
+
+The human pack generator refuses to overwrite an existing folder. Use `review-pack.py --create FRESH_FOLDER` only to generate a new version; do not overwrite completed human decisions. `--check` verifies source/pack hashes and metadata, not actual reviewer independence or approval. Current 18 entries remain pending. Keep reviewer name/role/date and reasoned verdicts for human review; changes to frozen labels require versioning and a new protocol, not silent retuning.
+
+After explicit approval to commit/push and dispatch, the existing registered workflow can be selected by branch using `gh workflow run fixture-checks.yml --repo Axinion/supportloop --ref APPROVED_BRANCH -f linux_container=true`. Verify current public visibility/free policy first. No merge/deployment is part of that job. Container build is capped by a 25-minute job, followed by a 90-second offline smoke with 384 MiB/one CPU/read-only root and no network. Logs remain native CI logs; no upload/cache step is configured. Do not mark this gate passed until the actual run succeeds and its commit/platform/results are recorded. Full OS vulnerability and hosted-capacity validation are separate.

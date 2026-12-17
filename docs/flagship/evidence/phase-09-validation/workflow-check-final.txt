@@ -1,0 +1,1 @@
+PASS: parsed YAML; manual dispatch only, public standard Ubuntu runner, Linux input default false, serial jobs, no artifact/cache uploads or deployment. Not an Actions execution.

@@ -8,3 +8,14 @@ node_modules
 **/dist
 **/__pycache__
 docs
+**/.env
+**/.env.*
+.aws
+.codex
+!docs
+docs/*
+!docs/flagship
+docs/flagship/*
+!docs/flagship/evaluation
+docs/flagship/evaluation/*
+!docs/flagship/evaluation/review-v1.json

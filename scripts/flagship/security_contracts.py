@@ -43,6 +43,13 @@ def check_dependency_delta(baseline):
         )
     )
     assert (ROOT / "Dockerfile").read_text() == expected, "Unexpected Dockerfile change"
+    expected_ignore = (
+        original("f6c0b89", ".dockerignore")
+        + "**/.env\n**/.env.*\n.aws\n.codex\n!docs\ndocs/*\n!docs/flagship\ndocs/flagship/*\n!docs/flagship/evaluation\ndocs/flagship/evaluation/*\n!docs/flagship/evaluation/review-v1.json\n"
+    )
+    assert (ROOT / ".dockerignore").read_text() == expected_ignore, (
+        "Unexpected Docker context exception"
+    )
     return {"Dockerfile", "apps/api/requirements.txt"}
 
 
